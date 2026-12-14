@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { stylesheet } from "./stylesheet.mjs";
+import { vue35Declaration } from "./vue-declarations.mjs";
 import * as react from "@tideglass/react";
 import * as vue from "@tideglass/vue";
 
@@ -33,6 +34,9 @@ for (const family of ["vue", "react"]) {
         : [pattern];
     for (const file of declarations) {
       const data = readFileSync(dir + file, "utf8");
+      if (family === "vue" && file.endsWith(".d.ts")) {
+        assert.equal(vue35Declaration(file, data), data, file + " exceeds the Vue 3.5.0 type parameters");
+      }
       if (/\.d\.c?ts$/.test(file)) assert.doesNotMatch(data, /@tideglass\/(core|styles|motion)\b/, file);
     }
   }

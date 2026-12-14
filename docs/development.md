@@ -115,6 +115,12 @@ React 版沿用回调和 children，Vue 版使用事件和插槽。滑杆对应 
 4. 在[组件预览](preview.md#组件预览)打开 `index.html#TideLens`，检查拖动边界、回弹、键盘操作和减少动态效果。自动化测试使用模拟 DOM，不能替代真实浏览器的视觉检查。
 5. 需要重新分发时，从根目录执行 `npm.cmd pack -w @tideglass/react -w @tideglass/vue`。此命令只在本地生成压缩包。
 
+## Vue 3.5 类型兼容
+
+Vue 3.5.0 的 `DefineComponent` 接受 19 个类型参数。后续版本又增加了带默认值的 `TypeEl`。打包时，[声明处理脚本](../scripts/vue-declarations.mjs)只省略默认的第 20 个参数。遇到具体的元素类型或新增参数时，构建会提示检查声明，避免丢失类型信息。
+
+在仓库根目录运行 `npm run build` 和 `npm run check:dist`，再用 `npm pack -w @tideglass/vue` 生成安装包。测试最低版本时，在独立工程安装这个包和 `vue@3.5.0`，使用 `vue-tsc --noEmit --skipLibCheck false` 检查公开类型。
+
 ## 给组件添加预览
 
 在 [demos](../playground/src/demos) 对应分组里定义一个示例。把图标、说明、初始状态、双框架用法和 render 放在一起。通过 set 更新状态，用 schedule 安排下一步。每个示例保留一个定时器，重新安排或重置时清除上一个。新增分组时才需修改 [catalog.js](../playground/src/catalog.js)。
