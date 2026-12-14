@@ -1,0 +1,158 @@
+.source-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  gap: 15px;
+  padding: 24px 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+#source .heading,
+#source .copybar {
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+}
+#source h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 630;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.025em;
+}
+#dismiss {
+  background: var(--studio-soft);
+}
+#source p {
+  flex: none;
+  font-size: 14px;
+  line-height: 1.65;
+  max-height: 18vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+:is(#sourceFiles, #sourceTabs) {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 22px;
+  background: var(--studio-soft);
+}
+:is(#sourceFiles, #sourceTabs) button {
+  border-radius: 18px;
+  padding: 8px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+  outline-offset: 0;
+}
+#source button:hover {
+  background: var(--studio-soft);
+}
+#source :is(#sourceFiles, #sourceTabs) [aria-pressed="true"],
+#source #copy {
+  background: var(--studio-selected);
+  font-weight: 620;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.07);
+}
+#source pre {
+  margin: 0;
+  padding: 17px 19px;
+  white-space: pre;
+  min-width: 0;
+  min-height: 64px;
+  max-height: 53vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 17px;
+  background: var(--studio-well);
+  color: var(--studio-ink);
+  font:
+    14px/1.65 "Cascadia Code",
+    Consolas,
+    monospace;
+  tab-size: 2;
+  scrollbar-width: thin;
+  scrollbar-color: var(--studio-rule) transparent;
+}
+#source code {
+  font: inherit;
+}
+#copy {
+  flex: none;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+#copy svg {
+  width: 16px;
+}
+#msg {
+  font-size: 13px;
+}
+@media (max-width: 540px), (max-height: 550px) {
+  #source {
+    width: min(740px, 100vw - 20px);
+    border-radius: 24px;
+  }
+  .source-content {
+    gap: 11px;
+    padding: 16px;
+    max-height: calc(100dvh - 22px);
+  }
+  #source h2 {
+    font-size: 17px;
+  }
+  #source p,
+  #copy {
+    font-size: 13px;
+  }
+  #source pre {
+    padding: 13px;
+    font-size: 12px;
+    max-height: 58vh;
+    border-radius: 14px;
+  }
+  :is(#sourceFiles, #sourceTabs) button {
+    font-size: 12px;
+    padding: 8px 11px;
+    min-height: 35px;
+  }
+  #msg {
+    font-size: 12px;
+  }
+}
+@media (max-height: 415px) {
+  .source-content {
+    padding: 10px 14px;
+    gap: 6px;
+  }
+  #source p {
+    max-height: 3.3em;
+  }
+  #source pre {
+    min-height: 42px;
+    padding: 9px;
+  }
+  :is(#sourceFiles, #sourceTabs) button {
+    min-height: 30px;
+    padding: 5px 9px;
+  }
+  #source #copy {
+    height: 35px;
+  }
+}
+@media (forced-colors: active) {
+  #source button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

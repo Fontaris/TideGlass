@@ -1,0 +1,106 @@
+.tg-motion-anchor {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  vertical-align: middle;
+  transform-origin: center;
+}
+.tg-flight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: drop-shadow(0 5px 4px rgb(0 0 0/0.3));
+}
+.tg-flight:not([data-water])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: var(--tg-flight-shape, scale(0));
+  background: rgb(var(--tg-wash, 128 128 128) / 0.19);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px) contrast(1.25);
+  box-shadow: 0 4px 10px rgb(0 0 0/0.16);
+}
+.tg-flight .tg-water {
+  color: transparent;
+}
+.tg-number {
+  display: inline-block;
+  position: relative;
+  vertical-align: baseline;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tg-number bdi {
+  display: inline-flex;
+  align-items: baseline;
+  direction: ltr;
+}
+.tg-number .tg-digit {
+  display: inline-block;
+  overflow: hidden;
+  overflow: clip;
+  line-height: 1.18;
+}
+.tg-number .tg-reel {
+  display: block;
+  position: relative;
+}
+.tg-number .tg-reel[data-from]::before {
+  content: attr(data-from);
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--tg-from));
+}
+button.tg-press-surface.tg-action {
+  gap: 10px;
+  justify-content: center;
+  min-height: 48px;
+  font-weight: 600;
+  padding-inline: 20px;
+}
+button.tg-action[aria-disabled="true"] {
+  cursor: default;
+}
+button.tg-action[aria-disabled="true"][data-state="pending"] {
+  cursor: progress;
+}
+.tg-action svg {
+  width: 1.3em;
+  height: 1.3em;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.tg-action-cancel {
+  font-weight: 500;
+  border-inline-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  padding-inline-start: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-action[data-state="pending"] svg {
+    animation: tg-orbit-spin 0.94s linear infinite;
+  }
+  .tg-action[data-state="success"] path {
+    stroke-dasharray: 1;
+    animation: tg-ink 0.36s ease-out both;
+  }
+  .tg-action[data-state="success"] svg {
+    animation: tg-settle 0.52s;
+  }
+  .tg-action[data-state="error"] svg {
+    animation: tg-deny 0.38s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-flight {
+    display: none;
+  }
+}

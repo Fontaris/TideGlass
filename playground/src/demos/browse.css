@@ -1,0 +1,131 @@
+.collection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(390px, 94cqw);
+  max-height: 97cqh;
+  padding: 4px;
+  overflow: auto;
+  scrollbar-width: thin;
+  color: var(--lg-foreground);
+}
+.collection > * {
+  flex: none;
+}
+.collection .tg-filters {
+  justify-content: center;
+}
+.collection .tg-carousel {
+  gap: 14px;
+}
+.itinerary.tg-plaque {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-direction: column;
+  padding: 14px 22px;
+  gap: 8px;
+  border-radius: 26px;
+  min-height: 206px;
+}
+.trip-heading,
+.trip-tags,
+.trip-results > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.trip-heading small,
+.trip-results small {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.itinerary .trip-remove {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.trip-remove svg {
+  fill: currentColor;
+  width: 19px;
+}
+.itinerary.tg-plaque strong {
+  font-size: 27px;
+  letter-spacing: 0.04em;
+}
+.itinerary p {
+  line-height: 1.7;
+  font-size: 14px;
+}
+.itinerary .trip-tags {
+  margin-top: auto;
+  font-size: 13px;
+}
+.trip-tags > span {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+.itinerary .trip-tags button {
+  min-height: 42px;
+  flex: none;
+  padding: 0 12px;
+  border-radius: 24px;
+  background: var(--lg-highlight);
+}
+.collection .trip-results {
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.trip-results > span {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 6px;
+}
+.trip-results > div {
+  min-height: 36px;
+}
+.trip-results > div + div {
+  border-block-start: 1px solid var(--lg-separator);
+}
+.collection .single-trip {
+  width: 100%;
+  gap: 10px;
+}
+.single-trip .mini {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+@container (height < 470px) {
+  .collection {
+    gap: 9px;
+  }
+  .collection .tg-carousel {
+    gap: 8px;
+  }
+  .itinerary.tg-plaque {
+    gap: 4px;
+    min-height: 165px;
+    padding-block: 8px;
+  }
+  .itinerary.tg-plaque strong {
+    font-size: 21px;
+  }
+}
+@container (width < 340px) {
+  .collection .tg-filters {
+    gap: 5px;
+  }
+  .collection .tg-filters button.tg-filter {
+    padding-inline: 10px;
+  }
+  .itinerary.tg-plaque {
+    padding-inline: 16px;
+  }
+}

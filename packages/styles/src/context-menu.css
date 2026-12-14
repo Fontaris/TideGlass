@@ -1,0 +1,58 @@
+@media (pointer: coarse) {
+  .lg-context-menu {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.lg-menu-card.lg-context-menu-card {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  width: max-content;
+  min-width: 200px;
+  max-width: min(320px, 100vw - 16px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  outline: none;
+}
+
+.lg-context-menu-card .lg-menu-surface {
+  right: auto;
+  left: 0;
+}
+
+.lg-context-menu-card[data-x="end"] .lg-menu-surface {
+  right: 0;
+  left: auto;
+}
+
+.lg-context-menu-card[data-y="end"] .lg-menu-surface {
+  top: auto;
+  bottom: 0;
+}
+
+.lg-context-menu-card .lg-menu-content {
+  transform-origin: 0 0;
+}
+
+.lg-context-menu-card[data-x="end"] .lg-menu-content {
+  transform-origin: 100% 0;
+}
+
+.lg-context-menu-card[data-y="end"] .lg-menu-content {
+  transform-origin: 0 100%;
+}
+
+.lg-context-menu-card[data-x="end"][data-y="end"] .lg-menu-content {
+  transform-origin: 100% 100%;
+}
+
+.lg-context-menu-card[data-phase="ahead"] {
+  top: 0;
+  left: 0;
+}

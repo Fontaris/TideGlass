@@ -1,0 +1,187 @@
+.tg-bead-demo {
+  gap: 45px;
+}
+.tg-inbox-demo {
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 23px 34px;
+}
+
+.scene-ImageCompare .tg-before {
+  filter: grayscale(1);
+}
+.scene-Magnifier .tg-loupe-text {
+  background: var(--panel);
+  line-height: 1.75;
+  font-size: clamp(14px, 3cqw, 18px);
+}
+.tg-route-demo {
+  padding: 10px 6px 10px 16px;
+  border-radius: 29px;
+  width: min(320px, 100%);
+}
+.tg-stop-demo {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 26px 14px 8px;
+}
+.tg-stop-demo small {
+  margin-left: auto;
+  font-size: 13px;
+  opacity: 0.8;
+}
+.tg-index-demo {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 4vw, 40px);
+  width: min(332px, 95%);
+}
+.tg-place-demo {
+  border-radius: 32px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.tg-place-demo div {
+  padding: 23px;
+  display: grid;
+  gap: 10px;
+  font-size: 17px;
+}
+.tg-place-demo strong {
+  font-size: 44px;
+  font-weight: 540;
+  margin-bottom: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-place-demo div {
+    animation: tg-stop-in 0.32s cubic-bezier(0.2, 1.23, 0.3, 1);
+  }
+  @keyframes tg-stop-in {
+    from {
+      opacity: 0.25;
+      transform: translateY(8px) scale(0.97);
+    }
+  }
+}
+
+.scene-RippleTransition .tg-feature,
+.tg-wash-wrap,
+.tg-thread-demo {
+  width: min(332px, 100%);
+}
+.tg-thread-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tg-thread-demo .tg-feature:last-child {
+  align-self: end;
+}
+.tg-wash-wrap {
+  gap: 30px;
+}
+.tg-wash-demo {
+  display: grid;
+  gap: 9px;
+  justify-items: start;
+  text-align: start;
+  padding: 28px;
+  width: 100%;
+  border-radius: 28px;
+}
+button.tg-wash-demo {
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.tg-wash-demo strong {
+  font-size: 22px;
+  font-weight: 600;
+}
+.tg-wash-demo svg {
+  margin-bottom: 24px;
+}
+.tg-wash-demo span {
+  font-size: 13px;
+  opacity: 0.8;
+  letter-spacing: 0.04em;
+}
+
+.tg-player-mini {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 13px 22px;
+}
+.tg-player-info {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+.tg-player-info small {
+  opacity: 0.74;
+}
+.tg-player-art {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 46px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 15px;
+}
+.tg-player-mini button.tg-morph {
+  width: 43px;
+  height: 43px;
+}
+.tg-player-mini button.tg-morph span {
+  width: 19px;
+  height: 19px;
+}
+.tg-diary {
+  padding: 5px 14px 8px;
+  margin-top: 9px;
+  border-radius: 26px;
+}
+.tg-diary > div {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 17px 9px;
+  font-size: 16px;
+  text-align: left;
+  font-weight: 600;
+}
+.tg-diary small {
+  font-size: 12px;
+  opacity: 0.61;
+}
+.tg-lock-demo {
+  width: min(360px, 100%);
+  position: relative;
+}
+.tg-lock-toast {
+  position: absolute;
+  inset: 40% auto auto 50%;
+  translate: -50%;
+  font-size: 14px;
+  border-radius: 26px;
+  backdrop-filter: blur(16px);
+  background: var(--panel);
+  padding: 9px 18px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-lock-toast {
+    animation: tg-state-in 0.3s;
+  }
+}

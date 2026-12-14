@@ -1,0 +1,365 @@
+.tg-range {
+  box-sizing: border-box;
+  width: min(380px, 100%);
+  padding: 0 23px;
+  color: var(--lg-foreground);
+}
+.tg-range-rail {
+  position: relative;
+  height: 52px;
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+}
+.tg-range-line {
+  position: absolute;
+  inset: calc(50% - 4px) 0 auto;
+  height: 8px;
+  border-radius: 20px;
+  background: currentColor;
+  opacity: 0.24;
+}
+.tg-range-line.tg-range-fill {
+  opacity: 0.84;
+}
+.tg-range-slot {
+  position: absolute;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  border-radius: 50%;
+}
+.tg-range-slot:focus {
+  z-index: 2;
+}
+.tg-range-bead.lg-glass,
+.tg-clock-dot.lg-glass {
+  --lg-glass-bend: 1.8;
+  --lg-glass-depth: 0.5;
+  --lg-glass-zoom: 1.35;
+  --lg-rim-shine: 0;
+  width: 40px;
+  height: 36px;
+  border-radius: 32px;
+  box-shadow: 0 5px 12px #0003;
+  display: grid;
+  place-items: center;
+  transition: scale 0.4s cubic-bezier(0.22, 1.65, 0.3, 1);
+}
+.tg-range-bead [data-grip] {
+  width: 3px;
+  height: 16px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.76;
+}
+.tg-range-rail[data-tracking] .tg-range-slot:focus .tg-range-bead {
+  scale: 1.27 1.15;
+}
+.tg-range[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.tg-range-slot:focus-visible,
+.tg-dial:focus-visible,
+.tg-merge:focus-visible,
+.tg-launch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.tg-clock.tg-plaque {
+  flex-direction: column;
+  width: min(268px, 100%);
+  padding: 22px 20px;
+  gap: 18px;
+  border-radius: 42px;
+}
+.tg-dial {
+  position: relative;
+  width: min(100%, var(--tg-dial-size, 208px));
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  border-radius: 50%;
+  container-type: inline-size;
+}
+.tg-dial[aria-disabled="true"] {
+  cursor: default;
+}
+.tg-dial svg,
+.tg-needle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tg-dial svg {
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: currentColor;
+}
+.tg-needle .tg-clock-dot {
+  position: absolute;
+  left: 50%;
+  top: 3.5%;
+  translate: -50% -50%;
+  width: 13%;
+  height: 13%;
+}
+.tg-dial[data-tracking] .tg-clock-dot {
+  scale: 1.4;
+}
+.tg-clock .tg-dial strong {
+  font-size: clamp(16px, 16cqw, 36px);
+  line-height: 1.3;
+  font-weight: 580;
+  letter-spacing: -0.04em;
+}
+.tg-clock-actions {
+  display: flex;
+  gap: 14px;
+  max-width: 100%;
+}
+.tg-clock-actions button.tg-inline-action {
+  min-width: 86px;
+}
+.tg-clock-actions button:last-child {
+  font-weight: 700;
+}
+.tg-merge {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.55;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  border-radius: 60px;
+}
+.tg-merge[data-tracking] {
+  cursor: grabbing;
+}
+.tg-merge .tg-water {
+  color: transparent;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.15));
+}
+.tg-merge-fallback {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--tg-contour, circle(15%));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 4px)) saturate(1.22);
+  backdrop-filter: blur(var(--lg-blur, 4px)) saturate(1.22);
+  background: var(--lg-glass, rgb(0 0 0 / 0.05));
+  pointer-events: none;
+}
+.tg-merge:not([data-water]) {
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.15));
+}
+@media (forced-colors: active) {
+  .tg-merge-fallback {
+    background: CanvasText;
+  }
+}
+.tg-merge[data-water] .tg-merge-fallback {
+  display: none;
+}
+
+.tg-dock-host {
+  width: fit-content;
+  max-width: 100%;
+  padding-top: 32px;
+}
+.tg-plaque.tg-dock {
+  padding: 9px 10px 8px;
+  gap: 2px;
+  width: 100%;
+  border-radius: 34px;
+}
+.tg-plaque.tg-dock button {
+  min-width: 0;
+  flex: 1 1 62px;
+  width: 62px;
+  height: 64px;
+  position: relative;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 1;
+}
+.tg-dock button > span {
+  display: grid;
+  place-items: center;
+  width: min(45px, 94%);
+  height: 42px;
+  border-radius: 18px;
+  transform: translateY(calc(-23px * var(--tg-lift, 0))) scale(calc(1 + 0.38 * var(--tg-lift, 0)));
+  font-size: 19px;
+  font-weight: 650;
+}
+.tg-dock button[aria-pressed="true"] span {
+  background: color-mix(in srgb, currentColor 17%, transparent);
+}
+.tg-dock button[aria-pressed="true"] small {
+  font-weight: 750;
+}
+.tg-dock button small {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.tg-dock button :is(img, svg) {
+  width: 25px;
+  height: 25px;
+}
+.tg-dock button:hover,
+.tg-dock button:focus-visible {
+  z-index: 2;
+}
+
+.tg-surface-host {
+  max-width: 100%;
+}
+.tg-launch {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 28px;
+  max-width: 100%;
+}
+.tg-summary.tg-plaque {
+  padding: 12px 18px;
+  gap: 14px;
+  min-height: 54px;
+}
+.tg-summary:has(img) {
+  padding: 9px 18px 9px 9px;
+}
+.tg-summary img {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+.tg-summary svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tg-bubble,
+.tg-surface-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  width: min(280px, calc(100vw - 24px));
+  max-height: none;
+  z-index: 100;
+}
+.tg-bubble[data-closing] {
+  pointer-events: none;
+}
+.tg-bubble[data-stretching] .tg-surface-body {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.tg-bubble[data-stretching] :is(.tg-surface-heading, .tg-surface-content) {
+  opacity: var(--tg-reveal);
+}
+.tg-bubble[data-stretching]::before {
+  content: "";
+  position: absolute;
+  inset: -90px 0;
+  clip-path: var(--tg-neck, inset(100%));
+  background: var(--lg-glass);
+  -webkit-backdrop-filter: blur(var(--lg-blur, 3px)) brightness(1.06);
+  backdrop-filter: blur(var(--lg-blur, 3px)) brightness(1.06);
+  opacity: var(--tg-neck-alpha, 0);
+  pointer-events: none;
+}
+.tg-launch[aria-expanded="true"] .tg-summary svg {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-summary svg {
+    transition: rotate 0.4s cubic-bezier(0.2, 1.35, 0.32, 1);
+  }
+}
+
+.tg-surface-dialog {
+  inset: 0;
+  margin: auto;
+  width: min(386px, calc(100vw - 32px));
+}
+.tg-surface-dialog::backdrop {
+  background: rgb(3 10 24 / 0.22);
+}
+.tg-plaque.tg-surface-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  max-height: calc(100dvh - 32px);
+  animation: none;
+}
+.tg-cover {
+  width: 100%;
+  height: min(28dvh, 205px);
+  object-fit: cover;
+  flex-shrink: 1;
+  min-height: 0;
+}
+.tg-surface-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 0 22px;
+  gap: 8px;
+}
+.tg-surface-heading button.tg-action {
+  font-size: 23px;
+}
+.tg-surface-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px 22px 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-merge-fallback,
+  .tg-range-bead.lg-glass,
+  .tg-clock-dot.lg-glass {
+    transition: none;
+  }
+}
+
+@media not (forced-colors: active) {
+  .tg-range-rail[data-tracking] .tg-range-slot:focus,
+  .tg-merge[data-tracking]:focus,
+  .tg-dial[data-tracking]:focus,
+  .tg-pull-view[data-pulling]:focus {
+    outline: none;
+  }
+}

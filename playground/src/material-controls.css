@@ -1,0 +1,142 @@
+#material h2 {
+  font-size: 17px;
+  font-weight: 630;
+}
+#hideTune {
+  margin-right: -8px;
+}
+#appearance {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+#appearance span {
+  margin-right: auto;
+}
+#appearance button {
+  padding: 4px 13px;
+  border-radius: 9px;
+  color: var(--sub);
+}
+#appearance button[aria-pressed="true"] {
+  color: var(--ink);
+}
+#presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--faint);
+  border-radius: 12px;
+  padding: 3px;
+  margin: 8px 0 10px;
+}
+#presets button {
+  font-size: 13px;
+  height: 29px;
+  flex: 1;
+  border-radius: 9px;
+}
+#material .dye-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+#tint {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 28px;
+  height: 23px;
+}
+#neutral {
+  margin-left: auto;
+  border-radius: 18px;
+  padding: 4px 12px;
+  background: var(--faint);
+}
+#neutral[aria-pressed="true"] {
+  background: var(--active);
+}
+#ranges > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  row-gap: 4px;
+  font-size: 13px;
+  margin: 0 1px 10px;
+}
+#ranges output {
+  text-align: right;
+  font-weight: 530;
+  font-variant-numeric: tabular-nums;
+}
+#ranges input[type="range"] {
+  grid-column: 1/-1;
+  margin: 0;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--key) var(--pct), var(--rule) var(--pct)) left center/100% 4px no-repeat;
+}
+#ranges input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  box-shadow:
+    0 1px 6px #15244555,
+    0 0 0 1px #22466022;
+}
+#ranges input[type="range"]::-moz-range-thumb {
+  border: 0;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  background: white;
+  box-shadow: 0 1px 6px #15244555;
+}
+.sample-toggle,
+#resetMaterial {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sample-toggle {
+  margin: 6px 0 13px;
+}
+.sample-toggle input {
+  margin: 0;
+  accent-color: #356edd;
+  width: 16px;
+  height: 16px;
+}
+#resetMaterial {
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+#resetMaterial svg {
+  width: 15px;
+}
+:is(#library, #kinds, .choice, #presets, #appearance) button {
+  isolation: isolate;
+  position: relative;
+}
+.selection-plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--active);
+  box-shadow: 0 1px 4px #04153717;
+}

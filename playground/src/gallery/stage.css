@@ -1,0 +1,184 @@
+#preview {
+  display: grid;
+  place-items: center;
+  color: var(--lg-foreground);
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  --scale: 1;
+  margin-top: 22px;
+}
+.scene {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  container-type: size;
+  zoom: var(--scale);
+  --tg-face-size: 112px;
+  --tg-loader-size: 132px;
+  --tg-bright-height: 240px;
+  --tg-bright-width: 90px;
+  --tg-track-height: 34px;
+  --lg-on: #2466f1;
+  --lg-fill: #2867fc;
+  --lg-rail: #27377435;
+  --lg-glass-clear: var(--glass);
+}
+.scene-TideLens {
+  zoom: 1;
+  --tg-diameter: calc(182px * var(--scale));
+}
+
+.grip {
+  width: 27px;
+  height: 27px;
+  background: radial-gradient(circle, currentColor 1.45px, transparent 1.8px) center/9px 9px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.scene .volume {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(456px, 96cqw);
+  padding: 26px 32px;
+  --lg-glass-clear: var(--glass);
+  --lg-blur: 11px;
+  --lg-glass-bend: 1.55;
+  border-radius: 48px;
+}
+.scene .volume output {
+  font-size: 18px;
+  min-width: 3.1em;
+  text-align: right;
+}
+.scene output {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 22px;
+}
+.scene .volume .lg-slider {
+  flex: 1;
+  min-width: 0;
+}
+#preview[data-theme="dark"] .scene {
+  --lg-fill: #ecfbff;
+  --lg-rail: #d9e2ff55;
+  --lg-on: #32b89e;
+}
+.scene-Dialog .lg-dialog {
+  --lg-fill: #116baa;
+}
+.scene .lg-dialog .lg-button[data-variant="filled"] {
+  background-color: #1160ae;
+  color: white;
+}
+.scene .lg-button {
+  font-weight: 600;
+}
+.scene :is(.tg-meter, .tg-bright, .tg-lazy-surface) {
+  --lg-glass-clear: var(--glass);
+}
+.dimmed :is(.title, #identifier, .description, .bright-controls output) {
+  color: white;
+  text-shadow: 0 1px 6px #102448aa;
+}
+#preview[data-theme="dark"] .scene :is(.hint, .large, output) {
+  text-shadow: 0 1px 5px #061e42aa;
+}
+.scene .tg-bright[data-disabled] {
+  opacity: 0.45;
+}
+.scene .lg-segmented {
+  --lg-tab-width: min(106px, 28cqw);
+  --lg-segment-track: #20347622;
+}
+.bright-controls,
+.inline,
+.loaded {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.bright-controls output {
+  position: absolute;
+  left: calc(50% + 65px);
+}
+.large {
+  gap: 18px;
+  font-size: 17px;
+  font-weight: 560;
+}
+.stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 22px;
+}
+.wide {
+  width: min(380px, 90cqw);
+}
+.mini {
+  border: 1px solid var(--rim);
+  background: var(--panel);
+  border-radius: 22px;
+  padding: 8px 17px;
+  font-weight: 520;
+  font-size: 14px;
+  backdrop-filter: blur(15px);
+}
+.hint {
+  font-size: 15px;
+  font-weight: 540;
+}
+.scene-LazyReveal .loaded {
+  justify-content: flex-start;
+  gap: 14px;
+  text-align: start;
+}
+.scene-LazyReveal .loaded .caption {
+  gap: 3px;
+}
+.scene-LazyReveal .loaded .hint {
+  color: inherit;
+  opacity: 0.82;
+}
+.scene-LazyReveal .lazy-actions {
+  flex-wrap: wrap;
+  gap: clamp(6px, 2cqw, 12px);
+}
+.scene-LazyReveal .lazy-actions .lg-button {
+  font-size: clamp(12px, 3.6cqw, 14px);
+  min-height: 38px;
+  padding-inline: clamp(9px, 2.9cqw, 17px);
+}
+.caption {
+  display: grid;
+}
+.caption .hint {
+  color: var(--sub);
+  font-size: 13px;
+}
+@container (max-width:360px) {
+  .scene .volume {
+    padding: 18px 20px;
+    gap: 10px;
+  }
+  .scene .volume output {
+    font-size: 15px;
+  }
+  .scene .volume > svg {
+    width: 21px;
+  }
+  .scene .mini {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .scene .bright-controls output {
+    position: static;
+    font-size: 17px;
+  }
+}

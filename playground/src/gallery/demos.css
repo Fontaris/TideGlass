@@ -1,0 +1,153 @@
+.scene .form-options {
+  display: grid;
+  gap: 16px;
+  min-width: min(230px, 85cqw);
+  padding: 22px 26px;
+  border-radius: 26px;
+  --lg-fill: #387af5;
+}
+.scene .form-options label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+}
+.scene .form-options > :first-child {
+  border-bottom: 1px solid #8898b44d;
+  padding-bottom: 14px;
+}
+.scene .form-options .lg-radio-group {
+  gap: 16px;
+  font-size: 15px;
+}
+.scene :is(.lg-input, .lg-select, .lg-combobox, .tg-result) {
+  max-width: min(350px, 92cqw);
+}
+.scene .lg-select {
+  min-width: min(180px, 85cqw);
+}
+.scene .tg-result {
+  min-width: min(194px, 92cqw);
+}
+
+.demo-center {
+  display: grid;
+  place-items: center;
+}
+.scene :is(.tg-plaque, .badge-host, .scroll-demo) {
+  max-width: 92cqw;
+}
+.scene .stack > .inline {
+  flex-wrap: wrap;
+  max-width: 100%;
+  justify-content: center;
+}
+.scene .tg-card-body p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 14px 0 0;
+}
+.scene .tg-card-body .lg-button {
+  display: flex;
+  gap: 6px;
+}
+.scene .badge-host {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 25px;
+  border-radius: 36px;
+  font-size: 18px;
+  font-weight: 550;
+}
+.scene .badge-host .tg-badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.scene .scroll-demo {
+  display: flex;
+  flex-direction: column;
+  width: min(320px, 88cqw);
+  height: min(305px, 80cqh);
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 8px 12px;
+}
+.scene .scroll-demo .lg-scroll {
+  min-height: 0;
+}
+.scene .chapter-list {
+  margin: 0;
+  padding: 12px 18px;
+  list-style: none;
+  font:
+    550 16px/1.4 system-ui,
+    sans-serif;
+}
+.scene .chapter-list li {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  min-height: 47px;
+}
+.scene .chapter-list li + li {
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.scene .chapter-list small {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.68;
+}
+.sidebar-demo {
+  width: min(490px, 94cqw);
+  height: min(270px, 80cqh);
+  border-radius: 26px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.sidebar-demo .lg-sidebar-wrapper {
+  min-height: 0;
+  height: 100%;
+  --lg-sidebar-width: 174px;
+}
+.sidebar-demo .lg-sidebar-inset {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+.sidebar-demo .section-title {
+  align-self: center;
+  margin: auto;
+  font-size: 21px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-demo .section-title {
+    animation: tg-section-in 0.26s cubic-bezier(0.2, 0.82, 0.25, 1);
+  }
+}
+@keyframes tg-section-in {
+  from {
+    opacity: 0.15;
+    transform: translateY(7px);
+  }
+}
+.scene-NowPlaying .tg-art {
+  background: linear-gradient(145deg, #ffb29b, #6557ab 58%, #163159);
+  color: white;
+}
+.scene .tg-volume .lg-slider {
+  width: auto;
+}
+@container (max-height: 300px) {
+  .scene .tg-empty {
+    padding: 12px;
+    gap: 2px;
+  }
+  .scene .tg-player {
+    padding: 12px;
+    gap: 8px;
+  }
+  .scene .tg-card .tg-card-body {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@tideglass/core",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "fontaris",
+  "private": true,
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "devDependencies": {
+    "@tideglass/motion": "1.0.0"
+  }
+}

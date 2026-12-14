@@ -1,0 +1,389 @@
+.tg-island-wrap {
+  display: grid;
+  justify-items: center;
+  width: min(354px, 100%);
+}
+.tg-plaque.tg-island {
+  width: min(226px, 100%);
+  padding: 6px;
+  gap: 0;
+  border-radius: 34px;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  transition: width 0.48s cubic-bezier(0.2, 1.4, 0.34, 1);
+}
+.tg-island[data-open="true"] {
+  width: 100%;
+}
+.tg-plaque.tg-island > button {
+  min-height: 46px;
+  gap: 12px;
+  padding: 0 13px 0 8px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.3, 1);
+}
+.tg-island > button[data-holding] {
+  transform: scale(0.94);
+}
+.tg-island > button img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.tg-island > button strong {
+  font-size: 15px;
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tg-island > button span {
+  flex: none;
+  font-weight: 600;
+}
+.tg-island-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.44s cubic-bezier(0.2, 1.16, 0.35, 1),
+    opacity 0.22s,
+    visibility 0.25s;
+}
+.tg-island-body > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.tg-island[data-open="true"] .tg-island-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.tg-pulse {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+  padding-inline: 4px;
+}
+.tg-pulse i {
+  width: 3px;
+  height: 11px;
+  border-radius: 6px;
+  background: currentColor;
+  animation: tg-pulse 0.65s ease-in-out infinite alternate;
+}
+.tg-pulse i:nth-child(even) {
+  height: 19px;
+  animation-delay: -0.36s;
+}
+.tg-pulse i:nth-child(3) {
+  height: 24px;
+  animation-delay: -0.21s;
+}
+@keyframes tg-pulse {
+  from {
+    transform: scaleY(0.38);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.tg-swipe {
+  width: min(366px, 100%);
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  --tg-reveal: min(88px, 35%);
+}
+.tg-swipe-front.tg-plaque {
+  position: relative;
+  padding: 14px 12px 14px 20px;
+  min-height: 78px;
+  justify-content: space-between;
+  width: calc(100% + var(--tg-slide, 0px));
+  transition: width 0.38s cubic-bezier(0.19, 1.34, 0.36, 1);
+}
+.tg-swipe-front > div {
+  min-width: 0;
+}
+.tg-swipe[data-open="true"] .tg-swipe-front {
+  width: calc(100% + var(--tg-slide, calc(-1 * var(--tg-reveal))));
+}
+.tg-swipe .tg-remove {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: calc(var(--tg-reveal) - 8px);
+  height: 58px;
+  cursor: pointer;
+  border-radius: 24px;
+  border: 0;
+  font:
+    600 15px system-ui,
+    sans-serif;
+  background: #b32039;
+  color: white;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 1.4, 0.38, 1),
+    opacity 0.22s;
+  transform: translateY(-50%);
+}
+.tg-swipe .tg-remove:disabled {
+  opacity: var(--tg-reveal-fraction, 0);
+  pointer-events: none;
+  transform: translateY(-50%) scale(var(--tg-reveal-fraction, 0.4));
+}
+.tg-swipe[data-dragging] .tg-remove,
+.tg-swipe[data-dragging] .tg-swipe-front,
+.tg-view-frame[data-dragging] img {
+  transition: none;
+}
+.tg-action-list {
+  display: grid;
+  text-align: center;
+  gap: 4px;
+  color: var(--lg-foreground);
+}
+.tg-action-list p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  opacity: 0.78;
+}
+.tg-action-list button {
+  color: inherit;
+  background: transparent;
+  font:
+    500 17px system-ui,
+    sans-serif;
+  min-height: 48px;
+  border: 0;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 1.55, 0.28, 1);
+}
+.tg-action-list button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.tg-action-list button:last-child,
+.tg-action-list button:enabled:hover {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.tg-action-list button:last-child {
+  font-weight: 650;
+  margin-top: 8px;
+}
+.tg-action-list button:enabled:active {
+  transform: scale(0.96);
+}
+.tg-action-list [data-destructive] {
+  color: #a00726;
+  font-weight: 650;
+}
+[data-theme="dark"] .tg-action-list [data-destructive] {
+  color: #ffd1d3;
+  text-shadow: 0 1px 3px #55001588;
+}
+
+.tg-seek {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.tg-seek-track {
+  --tg-seek-size: 21px;
+  height: 36px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.tg-seek-line {
+  position: absolute;
+  inset-inline: calc(var(--tg-seek-size) / 2);
+  height: 5px;
+  pointer-events: none;
+}
+.tg-seek-line::before,
+.tg-seek-buffer,
+.tg-seek-played {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  border-radius: 10px;
+  opacity: 0.17;
+}
+.tg-seek-buffer {
+  opacity: 0.32;
+}
+.tg-seek-played {
+  opacity: 0.94;
+}
+.tg-seek-line .tg-seek-thumb {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--tg-seek-size);
+  height: 17px;
+  border-radius: 99px;
+  --lg-glass-zoom: 1.25;
+}
+.tg-seek-thumb:dir(rtl) {
+  translate: 50% -50%;
+}
+.tg-seek-track:has(input:disabled) .tg-seek-thumb {
+  display: none;
+}
+.tg-seek-track:has(input:enabled:active) .tg-seek-line {
+  height: 8px;
+}
+.tg-seek-track:has(input:enabled:active) .tg-seek-thumb {
+  scale: 1.38 1.29;
+}
+.tg-seek-track input {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  touch-action: pan-y;
+}
+.tg-seek-track input:disabled {
+  cursor: default;
+}
+.tg-seek-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--tg-seek-size);
+  height: var(--tg-seek-size);
+  background: transparent;
+}
+.tg-seek-track input::-moz-range-thumb {
+  width: var(--tg-seek-size);
+  height: var(--tg-seek-size);
+  background: transparent;
+  border: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-seek-line {
+    transition: height 0.3s cubic-bezier(0.2, 1.4, 0.36, 1);
+  }
+  .tg-seek-line .tg-seek-thumb {
+    transition: scale 0.36s cubic-bezier(0.2, 1.58, 0.32, 1);
+  }
+}
+@media (forced-colors: active) {
+  .tg-seek-line::before {
+    background: CanvasText;
+    opacity: 1;
+  }
+  .tg-seek-line .tg-seek-thumb {
+    background: Highlight;
+    outline: 2px solid ButtonText;
+  }
+}
+.tg-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+dialog.tg-viewer {
+  box-sizing: border-box;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  color: white;
+  background: transparent;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+.tg-viewer::backdrop {
+  background: rgb(4 6 10 / 0.87);
+  backdrop-filter: blur(14px);
+}
+.tg-view-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  overflow: hidden;
+}
+.tg-view-frame img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100dvh;
+  object-fit: contain;
+  cursor: zoom-in;
+  transform: translateX(var(--tg-shift, 0));
+  transition: transform 0.38s cubic-bezier(0.2, 1.38, 0.35, 1);
+}
+.tg-view-frame[data-zoom="true"] {
+  display: block;
+  touch-action: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.tg-view-frame[data-zoom="true"] img {
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+.tg-plaque.tg-view-bar {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  padding: 7px;
+  gap: 5px;
+  color: white;
+  --lg-foreground: white;
+  font-size: 18px;
+  background: rgb(0 0 0 / 0.34);
+}
+.tg-view-bar span {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.tg-view-bar .tg-action:first-child,
+.tg-view-bar .tg-action:last-child,
+.tg-view-bar .tg-action:nth-child(3) {
+  font-size: 26px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-pulse i {
+    animation: none;
+  }
+  .tg-island,
+  .tg-island-body,
+  .tg-island > button,
+  .tg-swipe-front,
+  .tg-remove,
+  .tg-view-frame img,
+  .tg-action-list button {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,171 @@
+.tg-feature[data-feature="ScrollIndicator"] {
+  width: 100%;
+}
+.tg-scroll-frame {
+  position: relative;
+}
+.tg-scroll-view {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 16px;
+}
+.tg-scroll-view::-webkit-scrollbar {
+  display: none;
+}
+.tg-scroll-inner {
+  display: flow-root;
+}
+.tg-scroll-lane {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  inset-inline-end: 0;
+  width: 22px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  border-radius: 14px;
+}
+.tg-scroll-lane .tg-scroll-nub {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 5px;
+  width: 8px;
+  min-height: 0;
+  border-radius: 20px;
+  cursor: grab;
+  scale: 0.53 1;
+  transform-origin: 50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.tg-scroll-nub::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0.29;
+}
+.tg-scroll-lane:is([data-held], [data-active], :focus-visible, :hover) .tg-scroll-nub,
+.tg-scroll-frame:is(:hover, :focus-within, [data-always]) .tg-scroll-nub {
+  opacity: 1;
+}
+.tg-scroll-lane:is([data-held], :focus-visible, :hover) .tg-scroll-nub {
+  scale: 1.18 1;
+}
+.tg-scroll-lane[data-held] {
+  cursor: grabbing;
+}
+@media not (forced-colors: active) {
+  .lg-scroll[data-soften] > .lg-scroller {
+    scrollbar-width: none;
+    width: 18px;
+  }
+  .lg-scroll[data-soften] > .lg-scroller::-webkit-scrollbar {
+    display: none;
+  }
+  .lg-scroller > i {
+    position: absolute;
+    top: 0;
+    pointer-events: none;
+  }
+  .lg-scroller > .tg-scroll-lane {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    inset-inline-end: auto;
+    width: 100%;
+    height: 100%;
+  }
+  .lg-scroll:is(:hover, :focus-within) > .lg-scroller .tg-scroll-nub {
+    opacity: 1;
+  }
+}
+.tg-feature .tg-index-strip {
+  display: grid;
+  position: relative;
+  width: 34px;
+  grid-template-rows: repeat(var(--tg-rows), minmax(16px, 1fr));
+  height: clamp(42px, calc(var(--tg-rows) * 28px), min(490px, 68dvh));
+  padding: 0;
+  border-radius: 26px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tg-index-strip [role="option"] {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  font-size: 12px;
+  opacity: 0.74;
+}
+.tg-index-strip [aria-selected="true"] {
+  opacity: 1;
+  font-weight: 750;
+  scale: 1.16;
+}
+.tg-index-strip .tg-index-hover {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: -80px;
+  top: calc((var(--tg-at) + 0.5) * 100% / var(--tg-rows));
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+  pointer-events: none;
+  font-size: 24px;
+  opacity: 0;
+  transform: translate(48px, -50%) scale(0.28, 0.44);
+}
+.tg-index-strip[data-right] .tg-index-hover {
+  left: calc(100% + 18px);
+  transform: translate(-48px, -50%) scale(0.28, 0.44);
+}
+.tg-index-strip[data-active] .tg-index-hover {
+  opacity: 1;
+  transform: translate(0, -50%) scale(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-scroll-nub {
+    transition:
+      opacity 0.22s,
+      scale 0.32s cubic-bezier(0.2, 1.4, 0.26, 1);
+  }
+  .tg-index-hover {
+    transition:
+      top 0.23s var(--tg-settle),
+      transform 0.37s var(--tg-settle),
+      opacity 0.19s;
+  }
+  .tg-index-strip[data-tracking] .tg-index-hover {
+    transition-duration: 0.075s, 0.37s, 0.19s;
+  }
+  .tg-index-strip [role="option"] {
+    transition:
+      scale 0.24s var(--tg-settle),
+      opacity 0.18s;
+  }
+}
+@media (forced-colors: active) {
+  .tg-scroll-view {
+    scrollbar-width: auto;
+  }
+  .tg-scroll-view::-webkit-scrollbar {
+    display: initial;
+  }
+  .tg-scroll-lane {
+    display: none;
+  }
+  .tg-index-strip [aria-selected="true"] {
+    text-decoration: underline;
+  }
+}
+
+.tg-index-strip[data-active] .tg-index-hover {
+  box-shadow: 0 7px 22px rgb(0 0 0 / 0.19);
+}

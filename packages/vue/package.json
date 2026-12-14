@@ -1,0 +1,70 @@
+{
+  "name": "@tideglass/vue",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "fontaris",
+  "description": "TideGlass liquid glass components for Vue",
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vitejs/plugin-vue-jsx": "5.1.6",
+    "@vue/test-utils": "2.6.0",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "3.2.7",
+    "vue": "3.5.46",
+    "vue-tsc": "3.3.14",
+    "@tideglass/motion": "1.0.0",
+    "@tideglass/core": "1.0.0",
+    "@tideglass/styles": "1.0.0"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json --rootDir src && node ../../scripts/copy-css.mjs && node ../../scripts/motion-entry.mjs",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "sideEffects": [
+    "*.css",
+    "./dist/tideglass-vue.js",
+    "./dist/styles.css"
+  ],
+  "main": "./dist/tideglass-vue.js",
+  "module": "./dist/tideglass-vue.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/tideglass-vue.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./motion": {
+      "import": {
+        "types": "./dist/motion.d.ts",
+        "default": "./dist/motion.js"
+      }
+    }
+  },
+  "files": [
+    "dist/index.d.ts",
+    "dist/contracts.d.ts",
+    "dist/styles.css",
+    "dist/tideglass-vue.js",
+    "dist/components/*.d.ts",
+    "dist/internal/menu-rows.d.ts",
+    "dist/motion.js",
+    "dist/motion.d.ts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fontaris/TideGlass.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/Fontaris/TideGlass#readme",
+  "bugs": {
+    "url": "https://github.com/Fontaris/TideGlass/issues"
+  }
+}

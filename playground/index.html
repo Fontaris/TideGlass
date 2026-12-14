@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>TideGlass · 组件预览</title>
+  </head>
+  <body>
+    <div id="backdrop" aria-hidden="true"></div>
+    <div id="exposure" aria-hidden="true"></div>
+    <button class="scrim" aria-label="关闭组件菜单" tabindex="-1" hidden></button>
+    <aside id="sidebar" class="pane" aria-label="组件目录">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="t" x1="0" y1="0" x2=".5" y2="1">
+              <stop stop-color="#34cef7" />
+              <stop offset="1" stop-color="#3448ef" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#t)"
+            d="M2 17C5 6 11 4 21 6Q33 9 39 4C36 15 28 17 19 15Q8 12 2 17M2 29C4 19 10 16 19 18Q25 20 32 18C27 28 20 25 16 29Q12 31 11 37L2 37Z"
+          /></svg
+        >TideGlass
+        <button class="icon" data-icon="panel" id="collapse" aria-label="收起目录" title="收起目录"></button>
+      </div>
+      <label class="search"
+        ><span data-icon="search"></span
+        ><input
+          type="search"
+          aria-label="搜索组件"
+          placeholder="搜索组件"
+          id="filter"
+          autocomplete="off"
+          aria-controls="library"
+          aria-keyshortcuts="/"
+        /><kbd>/</kbd></label
+      >
+      <div id="kinds" role="group" aria-label="组件范围">
+        <button data-kind="all" aria-pressed="true">全部 <span></span></button>
+        <button data-kind="motion" aria-pressed="false">动效 <span></span></button>
+      </div>
+      <div id="matchCount" role="status" aria-live="polite"></div>
+      <nav id="library" aria-label="组件列表"></nav>
+      <div id="empty" hidden>未找到组件<button>清空搜索</button></div>
+      <div class="links">
+        <a id="showcase" data-preview title="动效演示" href="./showcase.html" data-icon="play">动效演示</a>
+        <button id="guide" title="接入指南" data-icon="book" aria-haspopup="dialog" aria-controls="source">
+          接入指南
+        </button>
+        <a id="about" data-preview title="关于 TideGlass" href="./about.html" data-icon="info">关于</a>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <button
+          class="icon pane"
+          data-icon="panel"
+          id="expand"
+          aria-label="打开目录"
+          title="打开目录"
+          aria-controls="sidebar"
+        ></button>
+        <div class="title">
+          <h1></h1>
+          <span id="identifier"></span>
+        </div>
+        <div class="choice pane" role="group" aria-label="选择框架">
+          <button data-kit="react" aria-label="React" aria-pressed="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="-13 -13 26 26"
+              stroke="currentColor"
+              stroke-width="1.35"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse rx="12" ry="4.8" />
+              <ellipse rx="12" ry="4.8" transform="rotate(60)" />
+              <ellipse rx="12" ry="4.8" transform="rotate(120)" />
+              <circle r="2" fill="currentColor" /></svg
+            ><span>React</span>
+          </button>
+          <button data-kit="vue" aria-label="Vue" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#29b886" d="M0 3h7l9 15 9-15h7L16 30z" />
+              <path fill="currentColor" d="M7 3h6l3 5 3-5h6L16 18z" /></svg
+            ><span>Vue</span>
+          </button>
+        </div>
+        <button
+          id="tune"
+          class="pane"
+          data-icon="tune"
+          aria-controls="material"
+          aria-expanded="false"
+          aria-label="调节材质"
+        >
+          <span>材质</span>
+        </button>
+        <button id="code" aria-haspopup="dialog" aria-controls="source" data-icon="code" aria-label="查看代码">
+          <span>查看代码</span>
+        </button>
+      </header>
+      <div class="workspace">
+        <div id="preview" data-theme="dark">
+          <div id="sample" hidden tabindex="0" aria-label="滚动文字测试层"></div>
+          <div id="mount"></div>
+        </div>
+        <section class="pane" id="material" hidden aria-labelledby="materialHeading"></section>
+      </div>
+      <div class="bottom">
+        <div class="description"><span id="hint"></span></div>
+        <div class="dock pane" role="group" aria-label="预览工具">
+          <div id="backgroundTools"></div>
+          <b></b>
+          <button class="icon" id="smaller" data-icon="minus" aria-label="缩小" title="缩小"></button>
+          <button id="zoom" aria-label="恢复原始大小" title="恢复原始大小">100%</button>
+          <button class="icon" id="larger" data-icon="plus" aria-label="放大" title="放大"></button>
+          <b></b>
+          <button class="icon" id="reset" data-icon="reset" aria-label="重置组件" title="重置组件"></button>
+          <button class="icon" id="focus" data-icon="focus" aria-label="专注预览" title="专注预览"></button>
+        </div>
+      </div>
+      <button
+        id="restore"
+        class="icon pane"
+        data-icon="restore"
+        aria-label="退出专注预览"
+        title="退出专注预览 (Esc)"
+        hidden
+      ></button>
+    </main>
+    <dialog
+      id="source"
+      closedby="any"
+      class="studio-surface"
+      aria-labelledby="sourceTitle"
+      aria-describedby="description"
+    >
+      <div class="studio-lens" aria-hidden="true"></div>
+      <div class="source-content">
+        <div class="heading">
+          <h2 id="sourceTitle"></h2>
+          <button class="icon" data-icon="close" aria-label="关闭" id="dismiss"></button>
+        </div>
+        <div id="sourceTabs" role="group" aria-label="代码范围">
+          <button type="button" id="exampleTab">组件代码</button>
+          <button type="button" id="materialTab">全局材质</button>
+        </div>
+        <p id="description"></p>
+        <div id="sourceFiles" role="group" aria-label="示例文件" hidden></div>
+        <pre tabindex="0" aria-label="代码"><code></code></pre>
+        <div class="copybar">
+          <span id="msg" role="status"></span><button id="copy" data-icon="copy"><span>复制代码</span></button>
+        </div>
+      </div>
+    </dialog>
+    <script type="module" src="./src/gallery.js"></script>
+  </body>
+</html>

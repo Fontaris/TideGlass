@@ -1,0 +1,272 @@
+.tg-recorder {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.tg-recorder button.tg-record-button {
+  touch-action: none;
+  font-size: 16px;
+  font-weight: 600;
+  min-width: min(223px, 74vw);
+  padding-block: 17px;
+  border-radius: 50px;
+}
+.tg-recorder .tg-voice-pop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 17px 21px;
+  border-radius: 36px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(52px) scale(0.35, 0.22);
+  pointer-events: none;
+}
+.tg-recorder[data-live] .tg-voice-pop {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.tg-recorder[data-cancel] .tg-voice-pop {
+  transform: translateY(-18px) scale(0.96, 1.05);
+}
+.tg-recorder[data-cancel] .tg-record-button {
+  opacity: 0.71;
+}
+.tg-record-meter {
+  width: min(122px, 32vw);
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.tg-record-meter i {
+  display: block;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.83;
+  border-radius: 20px;
+}
+.tg-message {
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+  transform-origin: 95% 95%;
+  font-size: 16px;
+}
+.tg-message[data-side="incoming"] {
+  justify-items: start;
+  transform-origin: 5% 95%;
+}
+.tg-message .tg-chat-text {
+  padding: 13px 19px;
+  max-width: min(336px, 100%);
+  overflow-wrap: anywhere;
+  border-radius: 26px 26px 8px 26px;
+}
+.tg-message[data-side="incoming"] .tg-chat-text {
+  border-radius: 26px 26px 26px 8px;
+}
+.tg-chat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 24px;
+  margin-inline: 9px;
+  font-size: 13px;
+}
+.tg-chat-meta .tg-plain {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button.tg-collect {
+  min-width: 131px;
+  border-radius: 36px;
+  gap: 10px;
+}
+.tg-collect .tg-bookmark-icon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.tg-bookmark-icon :is(i, svg) {
+  position: absolute;
+  inset: 0;
+}
+.tg-bookmark-icon svg:nth-child(2) {
+  opacity: 0;
+  scale: 0.45;
+}
+.tg-bookmark-icon i {
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.tg-bookmark-icon i::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+}
+.tg-collect[aria-pressed="true"] .tg-bookmark-icon svg:first-child {
+  scale: 0.46;
+  opacity: 0;
+}
+.tg-collect[aria-pressed="true"] .tg-bookmark-icon svg:nth-child(2) {
+  fill: currentColor;
+  opacity: 1;
+  scale: 1;
+}
+.tg-feature button.tg-morph {
+  --tg-transport-size: 30px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 0;
+}
+.tg-magnetic {
+  display: flex;
+  align-items: start;
+  gap: clamp(20px, 6vw, 64px);
+  text-align: center;
+}
+.tg-drop-start,
+.tg-drop-end {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.tg-drop-start {
+  position: relative;
+  z-index: 2;
+}
+.tg-drop-guide {
+  height: 68px;
+  display: grid;
+  align-items: center;
+  opacity: 0.55;
+}
+.tg-feature .tg-drop-target,
+.tg-feature button.tg-drop-drag {
+  height: 68px;
+  width: 68px;
+  border-radius: 23px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.tg-feature button.tg-drop-drag {
+  cursor: grab;
+  touch-action: none;
+}
+.tg-magnetic .tg-mark {
+  width: 30px;
+  height: 30px;
+}
+.tg-magnetic[data-drag] .tg-drop-drag {
+  border-radius: 50%;
+  cursor: grabbing;
+}
+.tg-magnetic[data-near] .tg-drop-drag {
+  scale: 0.76;
+}
+.tg-magnetic[data-near] .tg-drop-target {
+  scale: 1.23 1.16;
+  border-radius: 50%;
+}
+.tg-magnetic[data-near] :is(.tg-drop-guide, .tg-drop-target .tg-mark) {
+  opacity: 0;
+}
+.tg-feature[data-feature="LiquidSteps"] {
+  width: min(440px, 100%);
+}
+.tg-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tg-count), minmax(0, 1fr));
+  isolation: isolate;
+}
+.tg-steps-line {
+  position: absolute;
+  top: 22px;
+  inset-inline: calc(50% / var(--tg-count));
+  height: 3px;
+  pointer-events: none;
+}
+.tg-step-path {
+  position: absolute;
+  inset: 0;
+  mask-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 19px,
+    #000 19px calc(100% / (var(--tg-count) - 1) - 19px),
+    transparent calc(100% / (var(--tg-count) - 1) - 19px) calc(100% / (var(--tg-count) - 1))
+  );
+}
+.tg-step-path::before,
+.tg-step-path > i {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.22;
+}
+.tg-step-path > i {
+  width: var(--tg-span);
+  opacity: 0.68;
+}
+.tg-steps-line .tg-step-current {
+  position: absolute;
+  top: 50%;
+  left: var(--tg-span);
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.tg-feature button.tg-step {
+  position: relative;
+  display: grid;
+  gap: 9px;
+  justify-items: center;
+  text-align: center;
+  align-content: start;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.tg-step-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+}
+.tg-step-icon .tg-mark {
+  position: absolute;
+  opacity: 0;
+  scale: 0.3;
+}
+.tg-step[data-past] .tg-mark {
+  opacity: 1;
+  scale: 1;
+}
+.tg-step[data-past] .tg-step-icon span {
+  opacity: 0;
+  scale: 0.42;
+}
+.tg-step:not([data-past], [aria-current="step"]) {
+  opacity: 0.66;
+}
+.tg-steps[data-finished] .tg-step-current {
+  scale: 0.5;
+  opacity: 0;
+}

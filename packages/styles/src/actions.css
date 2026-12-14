@@ -1,0 +1,211 @@
+.tg-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  color: var(--lg-foreground);
+}
+.tg-tabs-strip.tg-plaque {
+  padding: 4px;
+  border-radius: 999px;
+  min-width: 0;
+}
+.tg-tabs-strip [role="tablist"] {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  border-radius: inherit;
+  isolation: isolate;
+}
+.tg-tabs-strip [role="tablist"]::-webkit-scrollbar {
+  display: none;
+}
+.tg-tabs-strip [data-marker] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  box-shadow: 0 3px 10px rgb(0 0 0/0.07);
+  pointer-events: none;
+}
+.tg-tabs-strip.tg-plaque [role="tab"] {
+  position: relative;
+  min-height: 42px;
+  min-width: max-content;
+  padding: 0 17px;
+  flex: 1 0 auto;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.tg-tabs-strip.tg-plaque [role="tab"]:focus-visible {
+  outline-offset: -3px;
+}
+.tg-tabs-strip [aria-selected="false"]:enabled {
+  opacity: 0.82;
+}
+.tg-tabs [role="tabpanel"] {
+  outline-offset: 3px;
+  min-width: 0;
+}
+.tg-tabs [role="tabpanel"][hidden],
+.tg-floating[hidden] {
+  display: none !important;
+}
+.tg-tip-host,
+.tg-menu-host {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+}
+.tg-floating {
+  display: block;
+  position: absolute;
+  inset: auto;
+  z-index: 1000;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--lg-foreground);
+  max-width: calc(100vw - 20px);
+  transform-origin: var(--tg-tip, 50%) 0;
+}
+.tg-floating[popover] {
+  position: fixed;
+}
+.tg-floating[data-side="above"] {
+  transform-origin: var(--tg-tip, 50%) 100%;
+}
+.tg-tip {
+  width: max-content;
+  max-width: min(288px, calc(100vw - 20px));
+}
+.tg-tip::before {
+  content: "";
+  position: absolute;
+  inset: -13px 0;
+  pointer-events: auto;
+}
+.tg-tip .tg-tip-text {
+  padding: 10px 15px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+button.tg-press-surface {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  border: none;
+  border-radius: 24px;
+  min-height: 48px;
+  padding: 16px 21px;
+  color: var(--lg-foreground);
+  font:
+    500 15px/1.4 system-ui,
+    sans-serif;
+  max-width: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button.tg-press-surface:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+button.tg-press-surface:focus-visible,
+.tg-tip-host:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+button.tg-press-surface[data-pressed] {
+  background-color: var(--lg-glass-active);
+}
+button.tg-hold-button {
+  touch-action: none;
+  border-radius: 30px;
+  gap: 22px;
+}
+.tg-hold-button svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+.tg-hold-card.lg-menu-card {
+  width: min(234px, calc(100vw - 20px));
+  outline: none;
+  right: auto;
+}
+.tg-hold-card .lg-menu-content {
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tg-hold-card .lg-menu-item {
+  min-height: 44px;
+  font-size: 15px;
+}
+.tg-stretch.tg-plaque {
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+}
+.tg-stretch-view {
+  width: 100%;
+  height: var(--tg-list-height, 255px);
+  overflow: auto;
+  border-radius: inherit;
+}
+.tg-stretch-items {
+  display: flow-root;
+  padding: 10px 18px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.tg-stretch-view[data-enabled] {
+  overscroll-behavior-y: contain;
+}
+.tg-stretch-view[data-stretching] {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-tabs-strip [data-marker][data-ready] {
+    transition:
+      transform 0.38s cubic-bezier(0.2, 1.26, 0.36, 1),
+      width 0.29s cubic-bezier(0.2, 1.17, 0.36, 1);
+  }
+  .tg-tabs [role="tabpanel"]:not([hidden]) {
+    animation: tg-reveal-panel 0.32s cubic-bezier(0.22, 1.23, 0.35, 1);
+  }
+  @keyframes tg-reveal-panel {
+    from {
+      opacity: 0.1;
+      translate: 0 5px;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .tg-tabs-strip [role="tab"][aria-selected="true"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .tg-floating,
+  button.tg-press-surface,
+  .tg-file-drop {
+    outline: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,199 @@
+.tg-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.tg-filters button.tg-filter {
+  gap: 6px;
+  padding: 0 13px;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 24px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.tg-filter small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.tg-filter > span[aria-hidden="true"] {
+  font-size: 16px;
+  width: 1em;
+  display: grid;
+  place-items: center;
+  opacity: 0.72;
+}
+.tg-filter[aria-pressed="true"] > span[aria-hidden="true"] {
+  opacity: 1;
+  font-weight: 700;
+}
+.tg-filter[aria-pressed="true"] > span:first-of-type {
+  font-weight: 650;
+}
+.tg-tokens {
+  display: grid;
+  gap: 7px;
+  width: min(100%, 430px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.tg-token-box.tg-plaque {
+  padding: 6px 10px;
+  gap: 4px 6px;
+  flex-wrap: wrap;
+  min-height: 56px;
+}
+.tg-token-box input[type="text"] {
+  display: block;
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  flex: 1 0 8em;
+  max-width: 100%;
+  width: 0;
+  min-width: 0;
+  padding: 0 9px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+.tg-token-box:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.tg-token-box input::placeholder {
+  color: inherit;
+  opacity: 0.8;
+}
+.tg-token-box button[data-token] {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 5px 9px 5px 13px;
+  max-width: 100%;
+  background: var(--lg-highlight);
+  border-radius: 22px;
+}
+.tg-token-box [data-token] span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tg-token-box .tg-symbol {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.tg-token-message {
+  font:
+    500 13px/1.4 system-ui,
+    sans-serif;
+  color: var(--lg-foreground);
+  overflow-wrap: anywhere;
+  padding: 0 14px;
+  min-height: 1.4em;
+}
+.tg-undo-host {
+  width: fit-content;
+  max-width: 100%;
+}
+.tg-plaque.tg-undo {
+  padding: 6px 8px 6px 18px;
+  gap: 4px;
+  border-radius: 29px;
+}
+.tg-undo [role="status"] {
+  flex: 1;
+  min-width: 0;
+  margin-inline-end: 8px;
+}
+.tg-undo button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 24px;
+}
+.tg-undo .tg-undo-action {
+  padding-inline: 13px;
+  font-weight: 650;
+  background: var(--lg-highlight);
+}
+.tg-undo .tg-symbol {
+  width: 18px;
+}
+.tg-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  min-width: 0;
+}
+.tg-carousel-view,
+.tg-pages,
+.tg-pages button {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.tg-carousel-view {
+  width: 100%;
+  overflow: hidden;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--tg-carousel-radius, 26px);
+  cursor: grab;
+}
+.tg-carousel-view:focus-visible {
+  outline: 2px solid var(--lg-foreground);
+  outline-offset: 3px;
+}
+.tg-carousel-page {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  translate: calc(var(--tg-slot) * var(--tg-direction, 1) * (100% + 12px) + var(--tg-drag, 0px)) 0;
+}
+.tg-carousel-view:dir(rtl) {
+  --tg-direction: -1;
+}
+.tg-carousel-page[aria-hidden="true"] {
+  pointer-events: none;
+}
+.tg-carousel-view[data-scrubbing],
+.tg-pages[data-scrubbing] button {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-carousel-view:not([data-scrubbing]) .tg-carousel-page {
+    transition: translate 0.43s cubic-bezier(0.22, 1.13, 0.33, 1);
+  }
+  .tg-carousel:has(.tg-pages[data-scrubbing]) .tg-carousel-page,
+  .tg-pages[data-scrubbing] button span {
+    transition: none;
+  }
+  .tg-undo,
+  .tg-token-box [data-token],
+  .tg-filter[aria-pressed="true"] > span[aria-hidden="true"] {
+    animation: tg-settle 0.39s;
+  }
+  .tg-pages button[aria-current] span {
+    animation: tg-settle 0.32s;
+  }
+  .tg-pages[data-scrubbing] button span {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .tg-filter,
+  .tg-token-box button,
+  .tg-undo button {
+    border: 1px solid ButtonText;
+  }
+}

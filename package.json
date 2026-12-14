@@ -1,0 +1,41 @@
+{
+  "name": "tideglass",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "author": "fontaris",
+  "workspaces": [
+    "packages/*",
+    "playground"
+  ],
+  "scripts": {
+    "build": "npm run build -w @tideglass/react && npm run build -w @tideglass/vue && npm run build -w @tideglass/playground",
+    "test": "npm run test -w @tideglass/react && npm run test -w @tideglass/vue",
+    "typecheck": "npm run typecheck -w @tideglass/react && npm run typecheck -w @tideglass/vue",
+    "dev": "npm run build -w @tideglass/react -w @tideglass/vue && npm run dev -w @tideglass/playground",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "verify": "npm run check:format && npm run check:architecture && npm run typecheck && npm run build && npm run check:dist && npm run check:examples && npm test && npm run test -w @tideglass/playground",
+    "docs:examples": "node scripts/examples.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:examples": "node scripts/examples.mjs --check && npm run check:docs && node scripts/check-examples.mjs",
+    "docs:inventory": "node scripts/inventory.mjs --write",
+    "check:dist": "node scripts/check.mjs && node scripts/inventory.mjs && tsc --ignoreConfig --noEmit --lib DOM,ES2022 --target ES2022 --module ESNext --moduleResolution bundler --strict scripts/consumer.ts",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,css}\" \"playground/**/*.{ts,tsx,vue,js,mjs,css,html}\" \"scripts/*.{mjs,ts}\"",
+    "check:format": "prettier --check \"packages/**/*.{ts,tsx,css}\" \"playground/**/*.{ts,tsx,vue,js,mjs,css,html}\" \"scripts/*.{mjs,ts}\""
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.5.3",
+    "typescript": "6.0.3"
+  },
+  "license": "MIT",
+  "description": "Liquid glass components and motion for React and Vue",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fontaris/TideGlass.git"
+  },
+  "prettier": {
+    "printWidth": 120
+  }
+}

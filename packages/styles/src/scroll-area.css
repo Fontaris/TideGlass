@@ -1,0 +1,170 @@
+.lg-scroll {
+  --lg-scroll-around: var(--lg-glass);
+}
+
+@supports (color: rgb(from red r g b / calc(alpha * 2))) {
+  .lg-scroll[data-soften="filter"] > :not(.lg-scroll-edge) {
+    --lg-glass: rgb(from var(--lg-scroll-around) r g b / calc(alpha * (2 - alpha)));
+  }
+}
+
+.lg-scroll-edge {
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+  height: var(--lg-edge-top-size);
+  pointer-events: none;
+}
+
+.lg-scroll[data-soften="backdrop"][data-under] > .lg-scroll-edge:not([data-foot]),
+.lg-scroll[data-soften="backdrop"][data-over] > .lg-scroll-edge[data-foot] {
+  display: block;
+}
+
+.lg-scroll-edge[data-foot] {
+  inset: auto 0 0;
+  height: var(--lg-edge-bottom-size);
+}
+
+.lg-sheet-scroll {
+  border-radius: inherit;
+}
+
+.lg-sheet-scroll > .lg-scroll-edge {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.lg-scroll-edge > i {
+  --lg-edge-blur: 2px;
+  --lg-edge-end: 100%;
+  --lg-edge-mask: linear-gradient(to bottom, #000 calc(var(--lg-edge-end) - 40%), transparent var(--lg-edge-end));
+  position: absolute;
+  inset: 0;
+  opacity: var(--lg-edge-top);
+  -webkit-backdrop-filter: blur(var(--lg-edge-blur));
+  backdrop-filter: blur(var(--lg-edge-blur));
+  -webkit-mask-image: var(--lg-edge-mask);
+  mask-image: var(--lg-edge-mask);
+}
+
+.lg-scroll-edge[data-foot] > i {
+  --lg-edge-mask: linear-gradient(to top, #000 calc(var(--lg-edge-end) - 40%), transparent var(--lg-edge-end));
+  opacity: var(--lg-edge-bottom);
+}
+
+.lg-scroll-edge:not([data-bar], [data-foot])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: calc(0.7 * var(--lg-edge-top));
+  background: linear-gradient(to bottom, var(--lg-scroll-around), transparent 90%);
+}
+
+.lg-scroll-edge > i:nth-child(2) {
+  --lg-edge-blur: 4px;
+  --lg-edge-end: 92%;
+}
+
+.lg-scroll-edge > i:nth-child(3) {
+  --lg-edge-blur: 6px;
+  --lg-edge-end: 82%;
+}
+
+.lg-scroll-edge > i:nth-child(4) {
+  --lg-edge-blur: 10px;
+  --lg-edge-end: 70%;
+}
+
+.lg-scroll[data-soften="backdrop"]:has(> .lg-scroll-edge[data-bar]) > :first-child {
+  --lg-edge-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--lg-edge-top-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--lg-edge-top-size)),
+    #000 var(--lg-edge-top-size)
+  );
+  -webkit-mask-image: var(--lg-edge-fade);
+  mask-image: var(--lg-edge-fade);
+}
+
+.lg-scroll[data-soften="backdrop"][data-foot] > :first-child {
+  --lg-edge-fade: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--lg-edge-bottom-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--lg-edge-bottom-size)),
+    #000 var(--lg-edge-bottom-size)
+  );
+  -webkit-mask-image: var(--lg-edge-fade);
+  mask-image: var(--lg-edge-fade);
+}
+
+.lg-scroll[data-soften="backdrop"][data-foot]:has(> .lg-scroll-edge[data-bar]) > :first-child {
+  --lg-edge-fade: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.4) 0,
+    rgb(0 0 0 / 0.5) calc(0.6 * var(--lg-edge-top-size)),
+    rgb(0 0 0 / 0.8) calc(0.85 * var(--lg-edge-top-size)),
+    #000 var(--lg-edge-top-size),
+    #000 calc(100% - var(--lg-edge-bottom-size)),
+    rgb(0 0 0 / 0.8) calc(100% - 0.85 * var(--lg-edge-bottom-size)),
+    rgb(0 0 0 / 0.5) calc(100% - 0.6 * var(--lg-edge-bottom-size)),
+    rgb(0 0 0 / 0.4) 100%
+  );
+}
+
+.lg-scroll[data-soften] > :first-child {
+  scrollbar-width: none;
+}
+
+.lg-scroll[data-soften] > :first-child::-webkit-scrollbar {
+  display: none;
+}
+
+.lg-scroller {
+  position: absolute;
+  inset-block: var(--lg-edge-top-size) var(--lg-edge-bottom-size);
+  inset-inline-end: 0;
+  display: none;
+  min-width: 16px;
+  overflow: hidden scroll;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 33%, transparent) transparent;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+.lg-scroll[data-soften] > .lg-scroller {
+  display: block;
+}
+
+.lg-scroller > i {
+  display: block;
+  width: 1px;
+}
+
+.lg-scroll[data-soften] > :first-child {
+  margin-inline-end: var(--lg-scroll-gutter, 0px);
+}
+
+.lg-scroll-area {
+  flex: 1;
+}
+
+.lg-scroll-view {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+.lg-scroll-area[data-bar] > .lg-scroll-view {
+  padding-top: var(--lg-edge-top-size);
+  scroll-padding-top: var(--lg-edge-top-size);
+}
+
+.lg-scroll-area[data-foot] > .lg-scroll-view {
+  padding-bottom: var(--lg-edge-bottom-size);
+  scroll-padding-bottom: var(--lg-edge-bottom-size);
+}

@@ -1,0 +1,395 @@
+.tg-tether {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(var(--tg-diameter, 128px), 75%, 75cqh);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tg-tether[data-held] {
+  cursor: grabbing;
+}
+.tg-tether:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+.tg-tether > .tg-lens {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  --lg-glass-depth: 0.52;
+  --lg-glass-bend: 1.8;
+  --lg-glass-dispersion: 1.6;
+  --lg-glass-zoom: var(--tg-zoom, 1.32);
+  --lg-glass-clear: transparent;
+  --lg-blur: 0px;
+  --lg-filter: saturate(1.06);
+  --lg-rim-shine: var(--tg-glint, 0);
+}
+
+.tg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.tg-meter,
+.tg-face,
+.tg-bright,
+.tg-lazy-surface {
+  --lg-glass-clear: rgb(234 248 255 / 0.12);
+  --lg-rim-shine: var(--tg-glint, 0);
+  --lg-glass-bend: 1.45;
+  --lg-glass-dispersion: 1.15;
+  --lg-blur: 2px;
+  box-sizing: border-box;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 8px 20px #00133636;
+}
+.tg-meter {
+  position: relative;
+  width: 100%;
+  height: var(--tg-track-height, 18px);
+  border-radius: 999px;
+}
+.tg-fill {
+  --ink: var(--tg-accent, transparent);
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--ink);
+  transition: width 360ms cubic-bezier(0.18, 0.86, 0.26, 1);
+}
+.tg-meter[data-mode="busy"] .tg-fill {
+  animation: tg-sweep 1.8s ease-in-out infinite;
+}
+.tg-meter[data-paused] .tg-fill {
+  animation-play-state: paused;
+}
+.tg-meter[data-mode="complete"] .tg-fill {
+  --ink: var(--tg-complete, transparent);
+}
+
+@keyframes tg-sweep {
+  0%,
+  100% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(172%);
+  }
+}
+
+.tg-orbit {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--tg-loader-size, 72px);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.tg-rotor {
+  position: absolute;
+  inset: 0;
+  animation: tg-spin 2.45s linear infinite;
+}
+.tg-rotor i {
+  position: absolute;
+  width: 44%;
+  aspect-ratio: 1;
+  inset: 28%;
+  border-radius: 50%;
+  background: var(--tg-droplet, transparent);
+  animation: tg-breathe 1.65s cubic-bezier(0.4, 0, 0.4, 1) infinite;
+  transform: rotate(var(--turn)) translateY(-62%);
+}
+.tg-rotor i:first-child {
+  --turn: 0deg;
+}
+.tg-rotor i:nth-child(2) {
+  --turn: 120deg;
+  animation-delay: -0.14s;
+}
+.tg-rotor i:last-child {
+  --turn: 240deg;
+  animation-delay: -0.28s;
+}
+.tg-orbit[data-paused] :is(.tg-rotor, i) {
+  animation-play-state: paused;
+}
+@keyframes tg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tg-breathe {
+  0%,
+  100% {
+    transform: rotate(var(--turn)) translateY(-64%) scale(1);
+  }
+  48% {
+    transform: rotate(var(--turn)) translateY(-12%) scale(0.9, 1.26);
+  }
+}
+
+.tg-face {
+  display: grid;
+  place-items: center;
+  width: var(--tg-face-size, 100px);
+  aspect-ratio: 1;
+  color: inherit;
+  border-radius: 32%;
+  transition:
+    border-radius 0.42s,
+    color 0.28s,
+    box-shadow 0.3s;
+}
+.tg-face svg {
+  width: 83%;
+  overflow: visible;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px #001a5030);
+}
+.tg-face .tg-smile,
+.tg-face .tg-frame {
+  transform-origin: center;
+  transition:
+    transform 0.32s,
+    opacity 0.2s;
+}
+.tg-face:is([data-state="success"], [data-state="error"]) {
+  border-radius: 50%;
+}
+.tg-face:is([data-state="success"], [data-state="error"]) :is(.tg-smile, .tg-frame) {
+  opacity: 0;
+  transform: scale(0.45);
+}
+.tg-face[data-state="success"] {
+  animation: tg-pop 0.55s both;
+}
+.tg-face[data-state="error"] {
+  animation: tg-shake 0.4s;
+}
+.tg-outcome {
+  stroke-width: 7;
+  stroke-dasharray: 1;
+  animation: tg-check 0.42s 0.1s ease-out both;
+}
+.tg-scan {
+  position: absolute;
+  inset: 19% 12% auto;
+  height: 2px;
+  background: #b9faff;
+  box-shadow: 0 0 14px 3px #91faf9;
+  animation: tg-scan 1.12s ease-in-out alternate infinite;
+}
+@keyframes tg-scan {
+  to {
+    top: 81%;
+  }
+}
+@keyframes tg-pop {
+  0% {
+    scale: 0.82;
+  }
+  56% {
+    scale: 1.12;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes tg-shake {
+  25%,
+  75% {
+    translate: -5px;
+  }
+  50% {
+    translate: 5px;
+  }
+}
+@keyframes tg-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tg-bright {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--tg-bright-width, 72px);
+  height: var(--tg-bright-height, 182px);
+  border-radius: 999px;
+  transition: scale 0.22s ease-out;
+}
+.tg-bright[data-disabled] {
+  opacity: 0.5;
+}
+.tg-bright:has(input:focus-visible) {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.tg-bright input {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  opacity: 0;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.tg-bright input:disabled {
+  cursor: not-allowed;
+}
+.tg-pool {
+  position: absolute;
+  inset: auto 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 999px;
+  background: var(--tg-water-color, transparent);
+  transition: height 0.2s ease-out;
+}
+.tg-bright:active .tg-pool {
+  transition-duration: 50ms;
+}
+.tg-bright svg {
+  position: absolute;
+  width: 46%;
+  left: 27%;
+  bottom: 12%;
+  fill: currentColor;
+  stroke: currentColor;
+  color: white;
+  filter: drop-shadow(0 2px 4px #0c234c88);
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: transform 0.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-bright,
+  .tg-pool,
+  .tg-bright svg,
+  .tg-face,
+  .tg-face *,
+  .tg-rotor,
+  .tg-rotor i,
+  .tg-meter .tg-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+  .tg-meter[data-mode="busy"] .tg-fill {
+    transform: translateX(82%);
+  }
+}
+
+.tg-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 14px 20px 14px 14px;
+  border-radius: 28px;
+  color: var(--lg-foreground);
+  font:
+    550 16px/1.5 system-ui,
+    sans-serif;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.tg-result.lg-glass[data-rim] {
+  box-shadow: 0 10px 28px #00173429;
+}
+.tg-result > .lg-button {
+  flex: none;
+  margin-inline-start: auto;
+}
+.tg-fill,
+.tg-pool,
+.tg-rotor i {
+  backdrop-filter: blur(3px) contrast(1.12);
+}
+:is(.tg-meter, .tg-bright).lg-glass[data-rim] {
+  box-shadow: none;
+}
+.tg-bright .tg-water {
+  --tg-pigment: var(--tg-water-color, transparent);
+}
+.tg-meter .tg-water {
+  --tg-pigment: var(--tg-accent, transparent);
+}
+.tg-meter[data-mode="complete"] .tg-water {
+  --tg-pigment: var(--tg-complete, transparent);
+}
+.tg-orbit .tg-water {
+  --tg-pigment: var(--tg-droplet, transparent);
+}
+.tg-water {
+  color: var(--tg-pigment, transparent);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+[data-water] > :is(.tg-pool, .tg-fill, .tg-rotor) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tg-bright, .lg-input, .lg-select, .lg-checkbox, .lg-radio input, .lg-stepper button) {
+    transition: scale 0.35s cubic-bezier(0.18, 1.75, 0.36, 1);
+  }
+  .tg-bright:active:not([data-disabled]) {
+    scale: 1.065 0.975;
+  }
+  :is(.lg-input, .lg-select):focus-within {
+    scale: 1.025;
+  }
+  .lg-stepper button:active:not(:disabled) {
+    scale: 0.89;
+  }
+  .tg-result,
+  .tg-face[data-state="idle"] {
+    animation: tg-settle 0.44s both;
+  }
+  @keyframes tg-settle {
+    from {
+      scale: 0.94 1.04;
+    }
+    55% {
+      scale: 1.025 0.985;
+    }
+    to {
+      scale: 1;
+    }
+  }
+}

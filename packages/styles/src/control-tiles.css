@@ -1,0 +1,161 @@
+.tg-cc-connect {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  padding: 3.55cqw;
+  gap: 2.45cqw;
+  --glyph: 7.3cqw;
+}
+.tg-cc[data-layout="ios18"] .tg-cc-connect {
+  padding: 4cqw;
+  gap: 2.95cqw;
+}
+.tg-cc .tg-cc-connect .tg-cc-network,
+.tg-cc-mini span {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.tg-cc-mini {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.1cqw;
+  padding: 0.3cqw;
+  --glyph: 4.05cqw;
+}
+.tg-cc .tg-cc-connect :is(.tg-cc-network[aria-pressed="true"], span[data-on="true"]) {
+  background: #1684ff;
+  color: white;
+}
+.tg-cc .tg-cc-connect [data-control="airplane"][aria-pressed="true"] {
+  background: #f89520;
+}
+.tg-cc .tg-cc-connect .tg-cc-mini span[data-on="true"]:is([data-control="cellular"], [data-control="hotspot"]) {
+  background: #25c961;
+}
+.tg-cc .tg-cc-player {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3.7cqw 4.1cqw 3.3cqw;
+}
+.tg-cc-player-top,
+.tg-cc-transport,
+.tg-cc-now,
+.tg-cc-time,
+.tg-cc-loudness,
+.tg-cc-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.1cqw;
+}
+.tg-cc-cover {
+  display: grid;
+  place-items: center;
+  width: 12cqw;
+  height: 12cqw;
+  border-radius: 2.75cqw;
+  color: white;
+  --glyph: 5.6cqw;
+  background:
+    radial-gradient(ellipse at 72% 22%, #fff4a9 0%, #ffbd83 15%, transparent 48%),
+    linear-gradient(150deg, #664998 12%, #ea8b89 48%, #55318c 49%, #0e325c 76%, #9cbfcd);
+  box-shadow: 0 0.5cqw 1.7cqw #0015262b;
+}
+.tg-cc-cover[data-cover="1"] {
+  filter: hue-rotate(192deg);
+}
+.tg-cc-cover[data-cover="2"] {
+  filter: hue-rotate(57deg);
+}
+.tg-cc .tg-cc-frame .tg-cc-output {
+  width: 9.4cqw;
+  height: 9.4cqw;
+  --glyph: 5.5cqw;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.tg-cc .tg-cc-frame .tg-cc-output[aria-pressed="true"] {
+  background: #1684ff;
+  color: white;
+}
+.tg-cc .tg-cc-player .tg-cc-track {
+  width: 100%;
+  justify-items: start;
+  justify-content: start;
+  line-height: 1.5;
+  font-size: 3.9cqw;
+  font-weight: 640;
+}
+.tg-cc-player .tg-cc-transport {
+  --glyph: 5.5cqw;
+}
+.tg-cc-transport button {
+  width: 28%;
+  height: 8.4cqw;
+}
+.tg-cc-transport button:nth-child(2) {
+  --tg-transport-size: 6.25cqw;
+}
+.tg-cc-prev .tg-cc-icon {
+  transform: scaleX(-1);
+}
+.tg-cc-rooms {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, var(--block));
+}
+.tg-cc-house {
+  grid-column: span 2;
+  border-radius: var(--radius);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.4cqw;
+}
+.tg-cc .tg-cc-frame .tg-cc-house button {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 99px;
+  padding: 2.6cqw 5cqw;
+}
+.tg-cc-room,
+.tg-cc-room > button {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+}
+.tg-cc .tg-cc-frame .tg-cc-edits button:first-child {
+  min-width: 29cqw;
+}
+.tg-cc .tg-cc-edits .tg-cc-pair {
+  font-size: 3.4cqw;
+}
+.tg-cc .tg-cc-edits .tg-cc-pair .tg-cc-icon {
+  --glyph: 4.3cqw;
+}
+.tg-cc-device {
+  display: grid;
+  gap: 1.4cqw;
+  justify-items: start;
+  width: 73%;
+  --glyph: 9cqw;
+}
+.tg-cc-device > .tg-cc-icon {
+  margin-bottom: 4cqw;
+}
+.tg-cc .tg-cc-room button[aria-pressed="true"] .tg-cc-icon {
+  color: #eb9608;
+  filter: none;
+}
+.tg-cc-room .tg-cc-device .tg-cc-label,
+.tg-cc-room small {
+  white-space: nowrap;
+}
+.tg-cc .tg-cc-frame small {
+  font-size: 3.45cqw;
+  opacity: 0.79;
+}

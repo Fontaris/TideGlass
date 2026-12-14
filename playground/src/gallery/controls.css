@@ -1,0 +1,223 @@
+.scene .tg-controls:not(.tg-cc) {
+  width: min(334px, 92cqw);
+}
+.cc-studio {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.cc-modes {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 22px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 14px #0118341c;
+}
+.cc-modes button {
+  height: 30px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 56px;
+  padding-inline: 13px;
+  color: var(--sub);
+}
+.cc-modes button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--ink);
+}
+.cc-examples {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  gap: clamp(10px, 6cqw, 72px);
+  width: 100%;
+  min-height: 0;
+}
+.cc-example[hidden] {
+  display: none;
+}
+.cc-example {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  flex: none;
+  scroll-snap-align: center;
+}
+.cc-example .tg-controls.tg-cc {
+  width: min(95cqw, calc(66cqh - 32px), 416px);
+}
+.cc-caption {
+  font-size: 14px;
+  font-weight: 660;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 5px #071d442b;
+}
+.cc-studio[data-mode="compare"] .tg-controls.tg-cc {
+  width: min(46cqw, calc(66cqh - 49px), 398px);
+}
+@container (max-width:565px) {
+  .cc-studio[data-mode="compare"] .cc-examples {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: 5cqw;
+    scrollbar-width: none;
+  }
+  .cc-studio[data-mode="compare"] .tg-controls.tg-cc {
+    width: min(88cqw, calc(66cqh - 50px), 355px);
+  }
+  .cc-modes button {
+    font-size: 12px;
+    padding-inline: 10px;
+    min-width: 0;
+  }
+}
+@container (max-height:405px) {
+  .cc-studio {
+    gap: 4px;
+  }
+  .cc-modes button {
+    height: 24px;
+    font-size: 11px;
+  }
+  .cc-example .tg-controls.tg-cc {
+    width: min(96cqw, calc(66cqh - 24px));
+  }
+}
+.notice-slot {
+  min-height: 70px;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.scene .tg-refresh {
+  --tg-list-height: min(240px, 60cqh);
+}
+@container (max-height:340px) {
+  .scene .tg-picker {
+    --tg-row: 30px;
+    font-size: 15px;
+    padding-block: 4px;
+  }
+  .scene-TimePicker output,
+  .scene-DatePicker output {
+    display: none;
+  }
+  .scene .tg-controls {
+    gap: 6px;
+  }
+  .scene .tg-tiles {
+    gap: 6px;
+  }
+  .scene .tg-controls:not(.tg-cc) .tg-bright {
+    min-height: 110px;
+  }
+  .scene .tg-controls .tg-network,
+  .scene .tg-controls .tg-volume {
+    padding-block: 4px;
+  }
+  .scene .tg-controls .tg-disclosure > button {
+    min-height: 38px;
+    padding-block: 5px;
+  }
+}
+
+.scene .island-timer {
+  display: grid;
+  gap: 14px;
+  padding: 10px 16px 16px;
+}
+.scene .island-timer progress {
+  width: 100%;
+  height: 5px;
+  border: 0;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  appearance: none;
+  border-radius: 8px;
+  overflow: hidden;
+  color: inherit;
+}
+.scene .island-timer progress::-webkit-progress-bar {
+  background: transparent;
+}
+.scene .island-timer progress::-webkit-progress-value {
+  background: currentColor;
+  border-radius: 8px;
+}
+.scene .island-timer progress::-moz-progress-bar {
+  background: currentColor;
+  border-radius: 8px;
+}
+.scene .island-timer .inline {
+  justify-content: center;
+  gap: 14px;
+}
+.scene .tg-island .island-timer .mini {
+  min-width: 96px;
+  min-height: 42px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.scene .time-demo {
+  width: 100%;
+}
+.scene-MusicPlayer .tg-player {
+  width: min(350px, 100%);
+  gap: 12px;
+  padding: 22px 26px;
+}
+.scene-MusicPlayer .tg-art {
+  width: 84px;
+}
+.scene .photo-strip {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+.scene .photo-strip button {
+  border-radius: 19px;
+  overflow: hidden;
+}
+.scene .photo-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  transition: transform 0.38s cubic-bezier(0.25, 1.38, 0.3, 1);
+}
+.scene .photo-strip button:hover img {
+  transform: scale(1.08);
+}
+.scene-SwipeActions .stack {
+  gap: 10px;
+}
+.scene-ContextMenu .badge-host {
+  user-select: none;
+  cursor: context-menu;
+}
+@container (height < 330px) {
+  .scene-MusicPlayer .tg-player {
+    padding: 10px 20px;
+    gap: 3px;
+  }
+  .scene-MusicPlayer .tg-art {
+    width: 52px;
+  }
+  .scene-SwipeActions .tg-swipe-front {
+    padding-block: 5px;
+    min-height: 58px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .photo-strip img {
+    transition: none;
+  }
+}

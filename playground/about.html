@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>关于 TideGlass</title>
+  </head>
+  <body>
+    <div id="paper" aria-hidden="true"></div>
+    <header class="studio-header"></header>
+    <main>
+      <article class="studio-surface" aria-labelledby="project">
+        <div class="studio-lens" aria-hidden="true"></div>
+        <div class="intro">
+          <h1 id="project">
+            <svg width="52" height="52" viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M2 17C5 6 11 4 21 6Q33 9 39 4C36 15 28 17 19 15Q8 12 2 17M2 29C4 19 10 16 19 18Q25 20 32 18C27 28 20 25 16 29Q12 31 11 37L2 37Z"
+              />
+            </svg>
+            TideGlass
+          </h1>
+          <p class="lead">为 React 和 Vue 打造的液态玻璃组件库</p>
+          <p class="summary">
+            从按钮、滑杆到弹窗和底部导航，所有组件共用一套玻璃材质。拖动时，背景随玻璃曲面折射。松手时，玻璃像水滴一样轻轻回弹。
+          </p>
+          <nav class="project-links" aria-label="开源项目">
+            <a
+              id="repository"
+              href="https://github.com/Fontaris/TideGlass"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-icon="external"
+              aria-label="在 GitHub 查看 TideGlass 源码（新窗口打开）"
+              >GitHub</a
+            >
+            <button id="license-trigger" type="button" data-icon="book" aria-haspopup="dialog" aria-controls="license">
+              MIT 协议
+            </button>
+          </nav>
+        </div>
+        <section aria-labelledby="developer">
+          <div class="profile">
+            <img id="avatar" width="76" height="76" alt="fontaris 的 QQ 头像" referrerpolicy="no-referrer" />
+            <div>
+              <p>开发者</p>
+              <h2 id="developer">fontaris</h2>
+            </div>
+          </div>
+          <dl>
+            <div class="contact">
+              <dt data-icon="chat">QQ <span role="status"></span></dt>
+              <dd>
+                <span id="qq">61553868</span>
+                <button type="button" aria-label="复制 QQ 号" title="复制 QQ 号" data-icon="copy"></button>
+              </dd>
+            </div>
+            <div class="contact">
+              <dt data-icon="mail">邮箱 <span role="status"></span></dt>
+              <dd>
+                <a id="email" href="mailto:fontarisx@gmail.com">fontarisx@gmail.com</a>
+                <button type="button" aria-label="复制邮箱" title="复制邮箱" data-icon="copy"></button>
+              </dd>
+            </div>
+          </dl>
+        </section>
+      </article>
+    </main>
+    <dialog id="license" class="studio-surface" aria-labelledby="license-title" closedby="any">
+      <div class="studio-lens" aria-hidden="true"></div>
+      <div class="license-content">
+        <div class="license-header">
+          <h2 id="license-title">MIT 开源协议</h2>
+          <button type="button" id="license-dismiss" data-icon="close" aria-label="关闭协议" autofocus></button>
+        </div>
+        <div id="license-text" tabindex="0" role="region" lang="en" aria-labelledby="license-title"></div>
+      </div>
+    </dialog>
+    <script type="module" src="./src/about.js"></script>
+  </body>
+</html>

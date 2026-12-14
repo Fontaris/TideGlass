@@ -1,0 +1,235 @@
+#sidebar {
+  width: clamp(226px, 19vw, 274px);
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  position: relative;
+  border-radius: 26px;
+  padding: 18px 13px 12px;
+  z-index: 4;
+}
+.brand,
+.search,
+header,
+.choice,
+.title,
+.dock,
+.heading,
+.copybar {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  padding: 0 1px 0 8px;
+  gap: 9px;
+  font-weight: 680;
+  font-size: 23px;
+  line-height: 1.1;
+  letter-spacing: -0.9px;
+}
+.brand button {
+  margin-left: auto;
+  color: var(--sub);
+}
+[data-theme="dark"] .brand > svg {
+  filter: brightness(1.6) saturate(0.65);
+}
+.search {
+  margin: 20px 4px 4px;
+  border-radius: 13px;
+  gap: 8px;
+  padding: 0 10px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--soft);
+  border: 1px solid var(--rim);
+  background: var(--faint);
+}
+.search input {
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  padding: 0;
+  outline: none;
+  color: var(--ink);
+}
+.search:focus-within {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.search svg {
+  width: 17px;
+}
+.search input::placeholder {
+  color: var(--soft);
+}
+kbd {
+  font:
+    13px/18px "Segoe UI",
+    sans-serif;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  text-align: center;
+  min-width: 19px;
+}
+.search:focus-within kbd {
+  display: none;
+}
+#library {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  margin: 0;
+  padding: 0 3px 10px;
+}
+#library h2 {
+  font-weight: 520;
+  color: var(--soft);
+  font-size: 12px;
+  margin: clamp(15px, 2.35vh, 26px) 12px 6px;
+  letter-spacing: 0.7px;
+}
+#library button {
+  height: clamp(35px, 4.8vh, 46px);
+  border-radius: 12px;
+  width: 100%;
+  padding: 0 13px;
+  gap: 13px;
+  justify-content: flex-start;
+  font-size: 15px;
+  font-weight: 480;
+}
+#library button svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+}
+#library button:not([aria-current]):hover {
+  background: var(--hover);
+}
+#library button[aria-current] {
+  color: var(--blue);
+  font-weight: 610;
+}
+#library button[aria-current]:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-left: auto;
+}
+#empty {
+  text-align: center;
+  font-size: 14px;
+  padding-top: 25px;
+}
+#empty button {
+  display: block;
+  margin: 12px auto;
+  color: var(--blue);
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.links > * {
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--sub);
+  border-radius: 10px;
+  gap: 5px;
+  padding: 6px 0;
+  white-space: nowrap;
+}
+.links svg {
+  width: 18px;
+  height: 18px;
+}
+main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 10px clamp(8px, 1.55vw, 32px);
+}
+header {
+  gap: 14px;
+  height: 46px;
+}
+.title {
+  gap: 13px;
+  align-items: baseline;
+}
+h1 {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.4px;
+  font-weight: 640;
+}
+#identifier {
+  font-size: 15px;
+  letter-spacing: 0.15px;
+  color: var(--sub);
+  font-weight: 500;
+}
+[data-theme="dark"] .title,
+[data-theme="dark"] .description {
+  text-shadow: 0 1px 6px #10244877;
+}
+.choice {
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 25px;
+  gap: 2px;
+}
+.choice button {
+  font-size: 14px;
+  gap: 7px;
+  min-width: 87px;
+  padding: 0 13px;
+  height: 34px;
+  border-radius: 20px;
+  font-weight: 550;
+  color: var(--sub);
+}
+.choice button:not([aria-pressed="true"]):hover {
+  background: var(--hover);
+}
+.choice button[aria-pressed="true"] {
+  color: var(--ink);
+}
+[data-kit="react"] svg {
+  color: #088dd1;
+}
+[data-theme="dark"] [data-kit="react"] svg {
+  color: #7deaff;
+}
+#code {
+  border-radius: 25px;
+  padding: 0 19px;
+  height: 42px;
+  font-weight: 540;
+  font-size: 14px;
+  background: #213049;
+  color: white;
+  box-shadow: 0 3px 8px #0e2a5220;
+}
+[data-theme="dark"] #code {
+  background: #f2f7ff;
+  color: #102443;
+}
+#code:hover {
+  opacity: 0.88;
+}
+#code svg {
+  width: 18px;
+}
+body[data-tideglass-material][data-theme] {
+  color: var(--ink);
+}

@@ -1,0 +1,167 @@
+.tg-upload.tg-plaque,
+.tg-transfer.tg-plaque {
+  width: min(460px, 100%);
+  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 18px;
+}
+.tg-transfer-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 62px;
+}
+.tg-transfer-main {
+  flex: 1;
+  min-width: 0;
+  --tg-track-height: 12px;
+}
+.tg-transfer-main strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.65;
+}
+.tg-transfer-meta {
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: baseline;
+  gap: 2px 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.86;
+}
+.tg-transfer-meta > span:last-child:not(:first-child) {
+  margin-inline-start: auto;
+}
+.tg-transfer-main > .tg-meter {
+  margin-block: 8px 3px;
+}
+.tg-transfer-row[data-state="success"] strong::before {
+  content: "✓";
+  margin-inline-end: 0.5em;
+}
+.tg-transfer-row[data-state="error"] [role="status"] {
+  font-weight: 650;
+}
+.tg-plaque .tg-transfer-row .tg-transfer-action {
+  width: 40px;
+  height: 40px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.tg-plaque .tg-transfer-row .tg-transfer-action:hover:enabled,
+.tg-plaque .tg-start-all:hover:enabled,
+.tg-file-drop[data-dragging] {
+  background: color-mix(in srgb, currentColor 19%, transparent);
+}
+.tg-transfer-action svg,
+.tg-file-pick svg,
+.tg-copy button > svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.tg-file-drop {
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  position: relative;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.tg-file-drop small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.83;
+}
+.tg-upload .tg-file-drop .tg-file-pick {
+  width: 100%;
+  gap: 9px;
+  min-height: 38px;
+  font-weight: 650;
+}
+.tg-upload .tg-file-drop .tg-file-pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.tg-upload .tg-file-drop .tg-file-pick:focus-visible {
+  outline-offset: 0;
+}
+.tg-file-errors {
+  font-size: 13px;
+  line-height: 1.65;
+  max-height: 5em;
+  overflow: auto;
+}
+.tg-upload ul.tg-file-list {
+  list-style: none;
+  padding: 2px 4px;
+  margin: 0;
+  max-height: var(--tg-files-height, 280px);
+  overflow: auto;
+}
+.tg-file-list li + li {
+  border-block-start: 1px solid var(--lg-separator);
+}
+.tg-file-list .tg-transfer-row {
+  padding-block: 5px;
+}
+.tg-upload.tg-plaque .tg-start-all {
+  background: var(--lg-highlight);
+  min-height: 44px;
+}
+.tg-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--lg-foreground);
+  max-width: 100%;
+}
+.tg-copy .lg-button {
+  gap: 8px;
+}
+.tg-copy .lg-button[data-loading] > svg {
+  display: none;
+}
+.tg-copy-help {
+  font:
+    500 14px/1.5 system-ui,
+    sans-serif;
+  text-align: center;
+}
+.tg-copy textarea {
+  border: none;
+  resize: vertical;
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+  padding: 12px;
+  color: inherit;
+  background: rgb(var(--tg-wash) / 0.72);
+  border-radius: 16px;
+  box-sizing: border-box;
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-copy[data-state="success"] svg {
+    animation: tg-settle 0.42s;
+  }
+  .tg-file-drop {
+    transition:
+      background-color 0.18s,
+      scale 0.32s cubic-bezier(0.17, 1.4, 0.38, 1);
+  }
+  .tg-file-drop[data-dragging] {
+    scale: 1.025;
+  }
+}

@@ -1,0 +1,105 @@
+.files-demo {
+  width: min(418px, 92cqw);
+  max-height: 97cqh;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.files-demo .tg-upload {
+  --tg-files-height: clamp(90px, calc(90cqh - 302px), 240px);
+}
+.files-demo .tg-tabs {
+  gap: 14px;
+}
+.queue-panel,
+.files-done {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  align-items: stretch;
+}
+.queue-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding-inline: 10px;
+}
+.queue-tools small {
+  font-size: 13px;
+  text-shadow: 0 1px 4px rgb(0 0 0/0.3);
+}
+.queue-tools .mini {
+  font-size: 13px;
+}
+.files-done.tg-plaque {
+  min-height: 190px;
+  justify-content: center;
+  align-items: center;
+  overflow-wrap: anywhere;
+  max-height: calc(92cqh - 70px);
+  overflow: auto;
+}
+.files-done > div {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.press-demo strong,
+.press-demo small {
+  display: block;
+  text-align: start;
+}
+.press-demo small {
+  margin-top: 3px;
+  opacity: 0.8;
+}
+.press-demo[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.scene-EdgeStretch .tg-stretch {
+  --tg-list-height: min(296px, 80cqh);
+}
+.stop-row {
+  display: flex;
+  align-items: center;
+  min-height: 54px;
+  gap: 16px;
+}
+.stop-row small {
+  opacity: 0.8;
+}
+.stop-row small:last-child {
+  margin-inline-start: auto;
+}
+.journey-card.tg-plaque {
+  min-height: 160px;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  text-align: center;
+}
+.journey-card strong {
+  font-size: 20px;
+}
+.journey-card span {
+  font-size: 14px;
+}
+@container (height<400px) {
+  .files-demo .tg-upload {
+    padding: 11px;
+    gap: 6px;
+    --tg-files-height: clamp(74px, calc(95cqh - 230px), 145px);
+  }
+  .files-demo .tg-file-drop {
+    padding: 4px;
+  }
+  .files-demo .queue-panel,
+  .files-demo .tg-tabs {
+    gap: 7px;
+  }
+  .files-demo .tg-start-all {
+    min-height: 36px;
+  }
+}

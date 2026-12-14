@@ -1,0 +1,161 @@
+:is(.lg-button, .lg-input, .lg-select, .lg-stepper, .lg-segmented, .lg-dialog)[data-size="sm"] {
+  --lg-control-size: 28px;
+  --lg-control-pad: 12px;
+  --lg-control-font: 13px;
+}
+
+:is(.lg-button, .lg-input, .lg-select, .lg-stepper, .lg-segmented, .lg-dialog)[data-size="md"] {
+  --lg-control-size: 32px;
+  --lg-control-pad: 14px;
+  --lg-control-font: 13px;
+}
+
+:is(.lg-button, .lg-input, .lg-select, .lg-stepper, .lg-segmented, .lg-dialog)[data-size="lg"] {
+  --lg-control-size: 40px;
+  --lg-control-pad: 16px;
+  --lg-control-font: 14px;
+}
+
+.lg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--lg-control-size, 40px);
+  padding: 0 var(--lg-control-pad, 16px);
+  border: 0;
+  border-radius: calc(var(--lg-control-size, 40px) / 2);
+  color: var(--lg-foreground);
+  font: inherit;
+  font-size: var(--lg-control-font, 14px);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 200ms ease;
+  --lg-glass: var(--lg-field-glass);
+  --lg-glass-active: var(--lg-field-glass-active);
+  --lg-saturate: var(--lg-field-saturate);
+  --lg-gain: var(--lg-field-gain);
+  --lg-rim-shine: var(--lg-field-shine);
+  --lg-rim-lit: along;
+}
+
+.lg-button.lg-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--lg-field-inner),
+    0 0 0 0.5px var(--lg-field-outline),
+    1.5px 0 0 -0.5px var(--lg-field-shade),
+    -1.5px 0 0 -0.5px var(--lg-field-shade),
+    0 1px 3px var(--lg-drop);
+}
+
+.lg-button[data-icon] {
+  padding-left: calc(var(--lg-control-pad, 16px) - 4px);
+}
+
+.lg-button[data-icon="only"] {
+  width: var(--lg-control-size, 40px);
+  padding: 0;
+}
+
+.lg-button > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.lg-button[data-tint] {
+  background-color: var(--lg-glass);
+}
+
+.lg-button:is(:active, [data-pressed]) {
+  background-color: var(--lg-glass-active);
+  transition-duration: 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lg-button:hover {
+    background-color: var(--lg-glass-active);
+  }
+}
+
+.lg-button:disabled {
+  background-color: var(--lg-glass);
+  opacity: 0.35;
+  cursor: default;
+}
+
+.lg-button[data-destructive]:not([data-tint]) {
+  --lg-tint: var(--lg-destructive);
+}
+
+.lg-button:is([data-tint], [data-destructive]) {
+  color: var(--lg-tint);
+}
+
+.lg-button[data-variant="filled"] {
+  --lg-button-fill: var(--lg-tint, var(--lg-fill));
+  color: #fff;
+}
+
+.lg-button[data-destructive]:not([data-variant="filled"]) {
+  --lg-button-fill: color-mix(in srgb, var(--lg-tint) 86%, transparent);
+  color: #fff;
+}
+
+.lg-button:is([data-variant="filled"], [data-destructive]),
+.lg-button:is([data-variant="filled"], [data-destructive]):disabled {
+  background-color: var(--lg-button-fill);
+}
+
+.lg-button:is([data-variant="filled"], [data-destructive]):is(:active, [data-pressed]) {
+  background-color: color-mix(in srgb, var(--lg-button-fill) 85%, #000);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lg-button:is([data-variant="filled"], [data-destructive]):hover {
+    background-color: color-mix(in srgb, var(--lg-button-fill) 88%, #fff);
+  }
+
+  .lg-button:is([data-variant="filled"], [data-destructive]):hover:is(:active, [data-pressed]) {
+    background-color: color-mix(in srgb, var(--lg-button-fill) 85%, #000);
+  }
+}
+
+.lg-button[data-morphing] {
+  justify-content: flex-start;
+  overflow: clip;
+  white-space: nowrap;
+}
+
+.lg-button-spinner {
+  opacity: var(--lg-spin, 1);
+  scale: calc(0.5 + 0.5 * var(--lg-spin, 1));
+}
+
+.lg-button-spinner[data-slide] {
+  margin-inline-end: calc((var(--lg-spin, 1) - 1) * 20px);
+}
+
+.lg-button.lg-button[data-loading] {
+  cursor: default;
+}
+
+.lg-button.lg-button[data-loading]:not([data-variant="filled"], [data-destructive]) {
+  background-color: var(--lg-glass);
+}
+
+.lg-button.lg-button[data-loading]:is([data-variant="filled"], [data-destructive]) {
+  background-color: var(--lg-button-fill);
+}
+
+.lg-button:focus-visible,
+.lg-tab:focus-visible,
+.lg-switch:focus-visible,
+.lg-menu-item:focus-visible {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}

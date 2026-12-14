@@ -1,0 +1,63 @@
+@media (forced-colors: active) {
+  .lg-checkbox,
+  .lg-radio input {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background: none;
+    box-shadow: none;
+  }
+
+  .lg-progress {
+    border: 1px solid CanvasText;
+    forced-color-adjust: none;
+    background: Canvas;
+  }
+
+  .lg-combobox-card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .lg-combobox-option[data-active] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .lg-progress-fill {
+    background: Highlight;
+  }
+
+  .lg-switch,
+  .lg-slider,
+  .lg-segmented,
+  .lg-tab-bar {
+    forced-color-adjust: none;
+  }
+
+  .lg-switch,
+  .lg-segmented,
+  .lg-tab-bar {
+    outline: 1px solid ButtonText;
+  }
+
+  .lg-switch:focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  .lg-tab:focus-visible,
+  .lg-slider:has(input:focus-visible) .lg-slider-thumb {
+    outline-color: Highlight;
+  }
+}
+
+.lg-glass.lg-glass[data-within] {
+  --lg-glass: var(--lg-within);
+  --lg-glass-active: var(--lg-within-active);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.lg-segmented > .lg-tab-bar-glass[data-within] {
+  background-image: var(--lg-rim, none);
+}

@@ -1,0 +1,121 @@
+@media (prefers-reduced-motion: no-preference) {
+  .tg-recorder .tg-voice-pop {
+    transition:
+      transform 0.36s var(--tg-settle),
+      opacity 0.21s,
+      visibility 0s 0.36s;
+  }
+  .tg-recorder[data-live] .tg-voice-pop {
+    transition-delay: 0s;
+  }
+  .tg-record-meter i {
+    transition: height 0.085s;
+  }
+  .tg-recorder[data-live] .tg-record-meter[data-demo] i {
+    animation: tg-speaking 0.73s ease-in-out infinite alternate;
+  }
+  @keyframes tg-speaking {
+    0%,
+    88% {
+      scale: 1 0.3;
+    }
+    28% {
+      scale: 1 1.29;
+    }
+    57% {
+      scale: 1 0.54;
+    }
+    72% {
+      scale: 1 1;
+    }
+  }
+  .tg-message {
+    animation: tg-message-arrive 0.53s cubic-bezier(0.16, 1.04, 0.26, 1.06);
+  }
+  @keyframes tg-message-arrive {
+    0% {
+      transform: translateY(44px) scale(0.23, 0.56);
+      opacity: 0.1;
+    }
+    70% {
+      transform: translateY(-2px) scale(1.03, 0.97);
+    }
+  }
+  .tg-chat-meta span,
+  .tg-collect > span:nth-child(2) {
+    animation: tg-state-in 0.26s var(--tg-settle);
+  }
+  @keyframes tg-state-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .tg-bookmark-icon svg,
+  .tg-step-icon :is(svg, span) {
+    transition:
+      opacity 0.15s,
+      scale 0.45s cubic-bezier(0.16, 1.6, 0.26, 1);
+  }
+  .tg-collect[aria-pressed="true"] i::before {
+    animation: tg-save-rays 0.52s ease-out;
+  }
+  @keyframes tg-save-rays {
+    from {
+      translate: 0 6px;
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.92;
+    }
+    to {
+      translate: 0 -17px;
+      opacity: 0;
+    }
+  }
+  .tg-magnetic :is(.tg-drop-target, .tg-drop-drag) {
+    transition:
+      border-radius 0.35s,
+      scale 0.32s cubic-bezier(0.18, 1.42, 0.31, 1);
+  }
+  .tg-magnetic :is(.tg-drop-guide, .tg-drop-target .tg-mark) {
+    transition: opacity 0.17s;
+  }
+  .tg-step-current {
+    transition:
+      left 0.48s var(--tg-settle),
+      scale 0.24s,
+      opacity 0.25s;
+  }
+  .tg-step-path > i {
+    transition: width 0.48s var(--tg-settle);
+  }
+}
+.tg-feature:is([data-feature="RippleTransition"], [data-feature="Dissolve"]) {
+  width: 100%;
+}
+.tg-feature .tg-wash {
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tg-dissolve {
+  position: relative;
+}
+.tg-dissolve[aria-hidden="true"] .tg-dissolve-content {
+  opacity: 0;
+}
+.tg-spray {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tg-spray i {
+  position: absolute;
+  opacity: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lg-glass);
+  backdrop-filter: blur(var(--lg-blur, 3px)) saturate(1.35);
+  box-shadow: 0 5px 10px #0002;
+}

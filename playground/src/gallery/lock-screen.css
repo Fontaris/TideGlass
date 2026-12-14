@@ -1,0 +1,102 @@
+.lock-scene {
+  width: min(91cqw, 68cqh, 418px);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(10px, 3.4cqh, 25px);
+}
+.lock-face {
+  display: grid;
+  justify-items: center;
+  gap: 1.45cqh;
+  margin-bottom: min(6cqh, 38px);
+}
+.lock-face > strong {
+  font-size: clamp(14px, 3.2cqh, 20px);
+  letter-spacing: 0.025em;
+  font-weight: 600;
+}
+.lock-face .lock-clock {
+  font-size: min(45cqw, 32cqh, 202px);
+}
+.lock-face .lock-word {
+  font-size: min(16cqw, 12cqh, 74px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.lock-scene .tg-player {
+  width: 100%;
+  gap: 4px;
+  padding: 16px 21px 10px;
+  border-radius: 32px;
+}
+.lock-scene .tg-art {
+  width: clamp(38px, 9cqh, 54px);
+  border-radius: 12px;
+}
+.lock-scene .tg-track strong {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.lock-scene .tg-track span {
+  font-size: 15px;
+  opacity: 0.76;
+}
+.lock-scene .tg-transport {
+  gap: 12px;
+  justify-content: center;
+}
+.lock-scene .tg-transport button {
+  background: none;
+}
+.lock-shortcuts {
+  display: flex;
+  width: 84%;
+  justify-content: space-between;
+}
+.lock-shortcuts .lg-button {
+  width: clamp(45px, 9cqh, 59px);
+  height: clamp(45px, 9cqh, 59px);
+  border-radius: 50%;
+}
+.lock-shortcuts .lg-button[aria-pressed="true"] svg {
+  stroke-width: 2.65;
+}
+@container (max-height: 505px) {
+  .lock-face {
+    margin-bottom: 0;
+    gap: 4px;
+  }
+  .lock-scene {
+    width: min(94cqw, 340px);
+    gap: 7px;
+  }
+  .lock-face .lock-clock {
+    font-size: min(39cqw, 26cqh, 133px);
+  }
+  .lock-scene .tg-player {
+    padding: 10px 19px 4px;
+    gap: 0;
+  }
+  .lock-scene .tg-player .tg-play {
+    height: 40px;
+  }
+}
+@container (max-height: 360px) and (min-width: 570px) {
+  .lock-scene {
+    width: min(94cqw, 700px);
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    align-items: center;
+  }
+  .lock-scene .lock-shortcuts {
+    grid-column: 1/-1;
+    width: 60%;
+  }
+  .lock-face .lock-clock {
+    font-size: min(21cqw, 45cqh, 149px);
+  }
+  .lock-face .lock-word {
+    font-size: min(8cqw, 52px);
+  }
+}

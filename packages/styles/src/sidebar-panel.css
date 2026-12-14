@@ -1,0 +1,191 @@
+.lg-sidebar-panel.lg-glass {
+  --lg-blur: 16px;
+  background-color: var(--lg-sidebar-glass);
+  position: sticky;
+  top: var(--lg-sidebar-inset, 0px);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--lg-sidebar-width, 240px);
+  max-height: calc(100svh - 2 * var(--lg-sidebar-inset, 0px));
+  border-radius: var(--lg-sidebar-radius, 16px);
+  color: var(--lg-foreground);
+  font-size: 13px;
+  line-height: 1.25;
+  outline: none;
+  transition:
+    width var(--lg-sidebar-ease),
+    translate var(--lg-sidebar-ease),
+    visibility 0s;
+}
+
+.lg-sidebar-wrapper > .lg-sidebar > .lg-sidebar-panel.lg-glass {
+  align-self: flex-start;
+  height: 100%;
+}
+
+.lg-sidebar[data-state="collapsed"][data-collapsible="offcanvas"] .lg-sidebar-panel {
+  visibility: hidden;
+  transition-delay: 0s, 0s, 330ms;
+}
+
+.lg-sidebar[data-state="collapsed"][data-collapsible="icon"] .lg-sidebar-panel {
+  width: var(--lg-sidebar-width-icon, 50px);
+}
+
+.lg-sidebar[data-mobile],
+.lg-sidebar[data-mobile][data-state="collapsed"][data-collapsible] {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  justify-content: flex-start;
+  width: auto;
+  margin: 0;
+  padding: var(--lg-sidebar-inset, 0px);
+  pointer-events: none;
+  transition: none;
+}
+
+.lg-sidebar[data-mobile][data-side="end"],
+.lg-sidebar[data-mobile][data-state="collapsed"][data-collapsible][data-side="end"] {
+  justify-content: flex-end;
+}
+
+.lg-sidebar[data-mobile] .lg-sidebar-panel.lg-glass {
+  width: min(var(--lg-sidebar-width-mobile, 280px), 100%);
+  pointer-events: auto;
+  transition:
+    translate var(--lg-sidebar-ease),
+    visibility 0s;
+}
+
+.lg-sidebar[data-mobile][data-state="collapsed"] > .lg-sidebar-panel.lg-glass {
+  visibility: hidden;
+  pointer-events: none;
+  translate: calc(-100% - var(--lg-sidebar-inset, 0px)) 0;
+  transition-delay: 0s, 350ms;
+}
+
+.lg-sidebar[data-mobile][data-state="collapsed"][data-side="end"] .lg-sidebar-panel.lg-glass,
+.lg-sidebar[data-mobile][data-state="collapsed"]:dir(rtl) .lg-sidebar-panel.lg-glass {
+  translate: calc(100% + var(--lg-sidebar-inset, 0px)) 0;
+}
+
+.lg-sidebar[data-mobile][data-state="collapsed"][data-side="end"]:dir(rtl) .lg-sidebar-panel.lg-glass {
+  translate: calc(-100% - var(--lg-sidebar-inset, 0px)) 0;
+}
+
+@supports not selector(:dir(rtl)) {
+  .lg-sidebar[data-mobile][data-state="collapsed"]:is([dir="rtl"], [dir="rtl"] *) .lg-sidebar-panel.lg-glass {
+    translate: calc(100% + var(--lg-sidebar-inset, 0px)) 0;
+  }
+
+  .lg-sidebar[data-mobile][data-state="collapsed"][data-side="end"]:is([dir="rtl"], [dir="rtl"] *)
+    .lg-sidebar-panel.lg-glass {
+    translate: calc(-100% - var(--lg-sidebar-inset, 0px)) 0;
+  }
+}
+
+.lg-sidebar-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.2);
+  pointer-events: auto;
+  transition: opacity 300ms var(--lg-ease);
+}
+
+.lg-sidebar[data-state="collapsed"] .lg-sidebar-scrim {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lg-sidebar-header,
+.lg-sidebar-footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.lg-sidebar-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 10px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+}
+
+.lg-sidebar-header + .lg-sidebar-content {
+  padding-top: 0;
+}
+
+.lg-sidebar-panel:has(> .lg-scroll-area[data-bar]) > .lg-sidebar-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+.lg-sidebar-panel:has(> .lg-scroll-area[data-foot]) > .lg-sidebar-footer {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+}
+
+.lg-sidebar-panel > .lg-scroll-area > .lg-scroll-view > .lg-sidebar-content {
+  flex: none;
+  overflow: visible;
+}
+
+.lg-sidebar-panel > .lg-scroll-area[data-bar] > .lg-scroll-view > .lg-sidebar-content {
+  padding-top: 0;
+}
+
+.lg-sidebar-panel > .lg-scroll-area {
+  border-radius: inherit;
+}
+
+.lg-sidebar-panel > .lg-scroll-area > .lg-scroll-edge {
+  overflow: hidden;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.lg-sidebar-panel > .lg-scroll-area > .lg-scroll-edge[data-foot] {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+.lg-sidebar-panel.lg-glass:has(> .lg-scroll-area[data-soften="backdrop"]) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;
+  background-image: none;
+}
+
+.lg-sidebar-panel.lg-glass:has(> .lg-scroll-area[data-soften="backdrop"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--lg-sidebar-glass);
+  background-image: var(--lg-rim, none);
+  background-size: 100% 100%;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 3px)) var(--lg-filter, var(--lg-finish));
+  backdrop-filter: blur(var(--lg-blur, 3px)) var(--lg-filter, var(--lg-finish));
+  pointer-events: none;
+}
+
+.lg-sidebar-panel > .lg-scroll-area > .lg-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
+}

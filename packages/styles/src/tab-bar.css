@@ -1,0 +1,363 @@
+.lg-tab-bar {
+  --lg-tab-width: 84px;
+  --lg-tab-height: 32px;
+  --lg-tab-inset: 4px;
+  --lg-thumb-inset: 0px;
+  --lg-lens-grow-x: 27px;
+  --lg-lens-grow-y: 20px;
+  position: relative;
+  display: inline-flex;
+  padding: var(--lg-tab-inset);
+  border-radius: calc(var(--lg-tab-height) / 2 + var(--lg-tab-inset));
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lg-tab-bar-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+:is(.lg-tab-bar, .lg-segmented) > .lg-tab-bar-glass {
+  --lg-glass: var(--lg-field-glass);
+  --lg-saturate: var(--lg-field-saturate);
+  --lg-gain: var(--lg-field-gain);
+  --lg-rim-shine: var(--lg-field-shine);
+  --lg-rim-lit: along;
+}
+
+:is(.lg-tab-bar, .lg-segmented) > .lg-tab-bar-glass.lg-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--lg-field-inner),
+    0 0 0 0.5px var(--lg-field-outline),
+    1.5px 0 0 -0.5px var(--lg-field-shade),
+    -1.5px 0 0 -0.5px var(--lg-field-shade),
+    0 1px 3px var(--lg-drop);
+}
+
+.lg-tab-bar-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 260px at var(--lg-x, 20%) 50%,
+    rgb(255 255 255 / 0.09),
+    rgb(255 255 255 / 0.045) 60%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+:is(.lg-tab-bar, .lg-segmented)[data-lifted] .lg-tab-bar-glass::before {
+  opacity: 1;
+  transition-duration: 120ms;
+}
+
+.lg-tab-labels {
+  --lg-room-x: calc(var(--lg-lens-grow-x) / 2 + 4px);
+  --lg-room-y: calc(var(--lg-lens-grow-y) / 2 + 4px);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin: calc(var(--lg-room-y) * -1) calc(var(--lg-room-x) * -1);
+  padding: var(--lg-room-y) var(--lg-room-x);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.lg-tab-lensed {
+  position: absolute;
+  top: var(--lg-tab-inset);
+  left: var(--lg-tab-inset);
+  color: var(--lg-tab-selected, var(--lg-foreground));
+  visibility: hidden;
+}
+
+:is(.lg-tab-bar, .lg-segmented)[data-lensing] .lg-tab-tint {
+  visibility: hidden;
+}
+
+.lg-tab,
+.lg-tab-copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--lg-tab-width);
+  height: var(--lg-tab-height);
+  font: inherit;
+  font-size: 14px;
+}
+
+.lg-tab {
+  position: relative;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--lg-tab-height) / 2);
+  color: var(--lg-muted);
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-touch-callout: none;
+  transition: color 200ms ease;
+}
+
+.lg-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.lg-tab-face {
+  display: contents;
+}
+
+.lg-tab-bar:not([data-away]) .lg-tab[data-selected] > .lg-tab-face {
+  color: transparent;
+}
+
+.lg-tab-text {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+.lg-tab-bar[data-icons] {
+  --lg-tab-width: 72px;
+  --lg-tab-height: 52px;
+  --lg-lens-grow-x: 24px;
+  --lg-lens-grow-y: 16px;
+  --lg-tab-selected: color-mix(in srgb, var(--lg-fill), var(--lg-tab-vivid));
+}
+
+.lg-tab-bar[data-icons] :is(.lg-tab, .lg-tab-copy) {
+  flex-direction: column;
+  gap: 1px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.lg-tab-bar[data-icons] .lg-tab {
+  color: var(--lg-foreground);
+}
+
+.lg-tab-icon {
+  display: flex;
+}
+
+.lg-tab-icon > svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lg-tab:hover {
+    color: var(--lg-foreground);
+  }
+}
+
+.lg-tab-lens,
+.lg-tab-tint,
+.lg-segmented-thumb {
+  position: absolute;
+  top: calc(var(--lg-tab-inset) + var(--lg-thumb-inset));
+  left: calc(var(--lg-tab-inset) + var(--lg-thumb-inset));
+  width: calc(var(--lg-tab-width) - 2 * var(--lg-thumb-inset));
+  height: calc(var(--lg-tab-height) - 2 * var(--lg-thumb-inset));
+  border-radius: calc(var(--lg-tab-height) / 2 - var(--lg-thumb-inset));
+  pointer-events: none;
+  transform: translateX(calc(var(--lg-tab-width) * var(--lg-index, 0)));
+  transition: opacity 140ms ease;
+  will-change: transform;
+}
+
+.lg-tab-tint {
+  z-index: 1;
+  overflow: hidden;
+  color: var(--lg-tab-selected, var(--lg-foreground));
+}
+
+.lg-tab-row {
+  display: flex;
+  height: var(--lg-tab-height);
+  margin: calc(var(--lg-thumb-inset) * -1) 0 0 calc(var(--lg-thumb-inset) * -1);
+  transform: translateX(calc(var(--lg-tab-width) * var(--lg-index, 0) * -1));
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.lg-tab-lens.lg-glass {
+  z-index: 2;
+  background-color: transparent;
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 calc(7px / var(--lg-lift-y, 1)) calc(11px / var(--lg-lift-y, 1))
+    color-mix(in srgb, var(--lg-lens-drop) calc(var(--lg-lift, 0) * 100%), transparent);
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.lg-tab-bar[data-lifted] .lg-tab-lens.lg-glass {
+  background-color: var(--lg-lens);
+  transition-duration: 100ms;
+}
+
+.lg-tab-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-selection);
+  transition: opacity 140ms ease;
+}
+
+.lg-tab-bar .lg-tab-lens::before {
+  background: var(--lg-tab-selection);
+}
+
+.lg-tab-bar .lg-tab-tint {
+  background-color: var(--lg-tab-well);
+  transition:
+    opacity 140ms ease,
+    background-color 140ms ease;
+}
+
+.lg-tab-bar[data-lifted] .lg-tab-tint {
+  background-color: transparent;
+  transition-duration: 100ms;
+}
+
+.lg-tab-bar[data-lensing] .lg-tab-tint {
+  visibility: visible;
+}
+
+.lg-tab-bar[data-lensing] .lg-tab-row {
+  visibility: hidden;
+}
+
+.lg-tab-bar .lg-tab-lensed {
+  z-index: 2;
+}
+
+.lg-tab-lens[data-pressed]::after {
+  opacity: 0.2;
+}
+
+.lg-tab-bar[data-lifted] .lg-tab-lens::before {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+
+.lg-tab-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--lg-lift, 0);
+}
+
+:is(.lg-tab-bar, .lg-segmented)[data-refracting] .lg-tab-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-rim, none) 0 0 / 100% 100%;
+  opacity: var(--tg-glint, 0);
+}
+
+:is(.lg-tab-bar, .lg-segmented)[data-refracting][data-light] .lg-tab-rim::before {
+  background-image: var(--lg-rim-bright, var(--lg-rim, none));
+}
+
+.lg-segmented[data-refracting][data-light] .lg-tab-lens.lg-glass,
+.lg-tab-bar[data-under][data-light] .lg-tab-lens.lg-glass {
+  z-index: 0;
+}
+
+.lg-tab-bar[data-under][data-light] .lg-tab-lens.lg-glass {
+  -webkit-backdrop-filter: var(--lg-filter, none);
+  backdrop-filter: var(--lg-filter, none);
+}
+
+.lg-segmented[data-refracting][data-light] .lg-tab-rim {
+  -webkit-backdrop-filter: var(--lg-filter, none);
+  backdrop-filter: var(--lg-filter, none);
+}
+
+.lg-tab-bar[data-light] .lg-tab-lens::before {
+  opacity: var(--lg-rest, 1);
+  transition: none;
+}
+
+.lg-tab-bar[data-light] .lg-tab-lens.lg-glass {
+  background-color: color-mix(in srgb, var(--lg-lens) calc(var(--lg-under, 0) * 100%), transparent);
+  transition: opacity 140ms ease;
+}
+
+:is(.lg-tab-bar, .lg-segmented)[data-hidden] :is(.lg-tab-lens, .lg-tab-tint, .lg-segmented-thumb),
+:is(.lg-tab-bar, .lg-segmented):not([data-ready]):not(:has([data-selected]))
+  :is(.lg-tab-lens, .lg-tab-tint, .lg-segmented-thumb) {
+  opacity: 0;
+}
+
+.lg-segmented {
+  --lg-tab-width: 84px;
+  --lg-tab-height: var(--lg-control-size, 32px);
+  --lg-tab-inset: 0px;
+  --lg-thumb-inset: 2px;
+  --lg-lens-grow-x: 24px;
+  --lg-lens-grow-y: 16px;
+  --lg-tab-selected: var(--lg-segment-label);
+  position: relative;
+  display: inline-flex;
+  border-radius: calc(var(--lg-tab-height) / 2);
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lg-segmented > .lg-tab-bar-glass {
+  background-image: var(--lg-rim, none), linear-gradient(var(--lg-segment-track) 0 0);
+}
+
+.lg-segmented :is(.lg-tab, .lg-tab-copy) {
+  font-size: 13px;
+}
+
+.lg-segmented .lg-tab,
+.lg-segmented .lg-tab:hover {
+  color: var(--lg-segment-label);
+}
+
+.lg-segmented :is(.lg-tab, .lg-tab-copy)[data-selected] {
+  font-weight: 500;
+}
+
+.lg-segmented .lg-tab-tint {
+  display: none;
+}
+
+.lg-segmented-thumb {
+  background: var(--lg-segment-thumb);
+}
+
+.lg-segmented[data-lifted] .lg-segmented-thumb {
+  opacity: 0;
+  transition-duration: 100ms;
+}
+
+.lg-segmented .lg-tab-lens::before {
+  content: none;
+}
+
+.lg-segmented[data-lifted] .lg-tab-lens.lg-glass {
+  background-color: var(--lg-segment-lens);
+  transition-duration: 100ms;
+}

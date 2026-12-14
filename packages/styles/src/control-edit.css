@@ -1,0 +1,190 @@
+.tg-cc-chips,
+.tg-cc-edits {
+  display: flex;
+  justify-content: center;
+  gap: 2cqw;
+}
+.tg-cc .tg-cc-chips button,
+.tg-cc .tg-cc-edits button,
+.tg-cc .tg-cc-shutdown button {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 999px;
+  padding: 3cqw 4cqw;
+  font-size: 3.55cqw;
+}
+.tg-cc-shutdown {
+  display: grid;
+  justify-items: center;
+  gap: 5cqw;
+  padding-block: 9cqw;
+  --glyph: 13cqw;
+}
+.tg-cc-empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+.tg-cc .tg-cc-slot button[data-move] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+.tg-cc [data-resize] {
+  touch-action: none;
+}
+.tg-cc-slot [data-move][aria-pressed="true"] {
+  outline: 2px dashed currentColor;
+  outline-offset: 2px;
+}
+.tg-cc[data-editing] .tg-cc-widget {
+  pointer-events: none;
+}
+.tg-cc[data-detail="add"] .tg-cc-frame {
+  touch-action: manipulation;
+}
+.tg-cc-library {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.tg-cc[data-editing] .tg-cc-page:not([data-overflow]) {
+  overflow: visible;
+}
+.tg-cc-frame:has(.tg-cc-page[data-overflow]) {
+  touch-action: manipulation;
+}
+.tg-cc-page[data-overflow] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  padding: 1.8cqw;
+  margin: -1.8cqw;
+  width: calc(var(--tile-grid) + 5cqw);
+  height: calc(var(--rows) + 3.6cqw);
+}
+.tg-cc .tg-cc-edits {
+  margin-inline: auto;
+  align-items: center;
+  white-space: nowrap;
+}
+.tg-cc .tg-cc-edits button {
+  padding: 2cqw 2.8cqw;
+  min-width: 24cqw;
+  height: 9cqw;
+  background: color-mix(in srgb, rgb(var(--tg-wash)) 85%, transparent);
+  box-shadow: 0 2px 9px #1112;
+}
+.tg-cc .tg-cc-slot :is(.tg-cc-remove, .tg-cc-resize) {
+  position: absolute;
+  width: 7cqw;
+  height: 7cqw;
+  --glyph: 4cqw;
+  border-radius: 50%;
+  z-index: 1;
+}
+.tg-cc .tg-cc-slot .tg-cc-remove {
+  top: -1cqw;
+  left: -1cqw;
+  background: var(--lg-foreground);
+  color: rgb(var(--tg-wash));
+}
+.tg-cc .tg-cc-slot .tg-cc-resize {
+  right: -1cqw;
+  bottom: -1cqw;
+  cursor: ew-resize;
+  --glyph: 6.6cqw;
+}
+.tg-cc-resize svg {
+  stroke-width: 3.3;
+}
+.tg-cc-slot[data-target] {
+  outline: 2px dashed currentColor;
+}
+.tg-cc-slot[data-moving] {
+  z-index: 3;
+  cursor: grabbing;
+}
+.tg-cc-message:not(:empty) {
+  position: absolute;
+  left: 50%;
+  bottom: 3cqw;
+  translate: -50% 0;
+  background: rgb(var(--tg-wash) / 0.93);
+  color: var(--lg-foreground);
+  padding: 3cqw 6cqw;
+  border-radius: 99px;
+  pointer-events: none;
+  font-size: 3.6cqw;
+  z-index: 4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-cc-page {
+    animation: tg-cc-open 0.39s cubic-bezier(0.22, 1.42, 0.32, 1);
+  }
+  .tg-cc :is(.tg-cc-page, .tg-cc-header, .tg-cc-pages) {
+    transition:
+      opacity 0.21s ease-out,
+      visibility 0s;
+  }
+  .tg-cc[data-detail] :is(.tg-cc-page, .tg-cc-header, .tg-cc-pages) {
+    opacity: 0;
+    transition:
+      opacity 0.16s ease-in,
+      visibility 0s 0.16s;
+  }
+  .tg-cc-remove,
+  .tg-cc-resize,
+  .tg-cc-message:not(:empty) {
+    animation: tg-cc-lift 0.32s cubic-bezier(0.23, 1.28, 0.32, 1);
+  }
+  @keyframes tg-cc-lift {
+    from {
+      opacity: 0;
+      scale: 0.76 0.85;
+    }
+  }
+  .tg-cc-pages .tg-cc-icon {
+    transition:
+      width 0.26s ease-out,
+      height 0.26s ease-out;
+  }
+  .tg-cc .tg-cc-frame button,
+  .tg-cc-tile,
+  .tg-cc [data-control] {
+    transition:
+      scale 0.34s cubic-bezier(0.2, 1.55, 0.25, 1),
+      background-color 0.18s,
+      opacity 0.18s,
+      color 0.18s;
+  }
+  .tg-cc .tg-cc-frame button:active {
+    scale: 0.89;
+  }
+  .tg-cc .tg-cc-tile:active {
+    scale: 1.07 0.97;
+  }
+  @keyframes tg-cc-open {
+    from {
+      opacity: 0;
+      scale: 0.91;
+      translate: 0 3cqw;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .tg-cc .tg-cc-frame button {
+    border: 1px solid ButtonText;
+  }
+  .tg-cc .tg-cc-frame button[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+  }
+}

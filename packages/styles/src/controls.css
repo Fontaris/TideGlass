@@ -1,0 +1,153 @@
+.lg-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  height: var(--lg-control-size, 40px);
+  padding: 0 var(--lg-control-pad, 14px);
+  border-radius: calc(var(--lg-control-size, 40px) / 2);
+  color: var(--lg-foreground);
+  --lg-glass: var(--lg-field-glass);
+  --lg-saturate: var(--lg-field-saturate);
+  --lg-gain: var(--lg-field-gain);
+  --lg-rim-shine: var(--lg-field-shine);
+  --lg-rim-lit: along;
+}
+
+.lg-input.lg-glass[data-rim] {
+  box-shadow:
+    inset 0 4px 10px var(--lg-field-inner),
+    0 0 0 0.5px var(--lg-field-outline),
+    1.5px 0 0 -0.5px var(--lg-field-shade),
+    -1.5px 0 0 -0.5px var(--lg-field-shade),
+    0 1px 3px var(--lg-drop);
+}
+
+.lg-input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-size: var(--lg-control-font, 14px);
+}
+
+.lg-input input::placeholder {
+  color: var(--lg-placeholder);
+}
+
+.lg-input input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.lg-input-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--lg-placeholder);
+  opacity: var(--lg-vibrant-icon);
+}
+
+.lg-input-icon {
+  display: grid;
+  place-items: center;
+}
+
+.lg-input-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lg-input[data-drawn] input:placeholder-shown,
+.lg-input[data-drawn] .lg-input-icon {
+  mix-blend-mode: var(--lg-vibrant-blend);
+}
+
+.lg-input[data-drawn] input:placeholder-shown {
+  caret-color: var(--lg-vibrant);
+}
+
+.lg-input[data-drawn] input::placeholder,
+.lg-input[data-drawn] .lg-input-icon {
+  color: var(--lg-vibrant);
+}
+
+.lg-input[data-focus-ring] {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}
+
+.lg-input-trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--lg-placeholder);
+  font-size: 12px;
+}
+
+.lg-input-trailing kbd {
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  color: var(--lg-muted);
+  background: var(--lg-within);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, currentColor 30%, transparent);
+  font:
+    500 12px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+.lg-input-trailing:has(> kbd:only-child) {
+  margin-inline-end: -4px;
+}
+
+.lg-input-clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: min(32px, 100%);
+  margin-inline-end: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--lg-input-clear);
+  background: none;
+  cursor: pointer;
+}
+
+.lg-input-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lg-input-clear:active {
+  color: var(--lg-foreground);
+}
+
+.lg-input:has(input:disabled) {
+  color: var(--lg-placeholder);
+}
+
+.lg-input input:disabled {
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.lg-input:has(input:disabled) .lg-input-icon,
+.lg-input input:disabled::placeholder {
+  opacity: 0.5;
+}

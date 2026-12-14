@@ -1,0 +1,273 @@
+#backgroundTools,
+#backgroundTools button,
+#wallpapers button,
+#wallpapers .wp-heading,
+#wallpapers .wp-local {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#backgroundTools[hidden],
+#backgroundTools [hidden],
+#wallpapers [hidden] {
+  display: none;
+}
+#backgroundTools button,
+#wallpapers button {
+  border: none;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#backgroundTools button {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 560;
+  height: 36px;
+  border-radius: 22px;
+}
+#backgroundTools #changeBackground {
+  gap: 7px;
+  padding: 3px 9px 3px 4px;
+}
+#changeBackground i,
+.wp-options i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#changeBackground i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+#changeBackground :is(img, canvas),
+.wp-options :is(img, canvas) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#changeBackground svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.1;
+}
+header #changeBackground svg {
+  transform: rotate(180deg);
+}
+#drift {
+  width: 34px;
+}
+#backgroundTools button:hover,
+#backgroundTools [aria-expanded="true"] {
+  background: var(--hover, #fff3);
+}
+
+#wallpapers {
+  --wp-muted: #304362;
+  --wp-soft: #38568615;
+  --wp-accent: #225cdf;
+  position: fixed;
+  inset: auto;
+  width: min(388px, 100vw - 20px);
+  max-width: none;
+  max-height: calc(100dvh - 20px);
+  margin: 0;
+  padding: 14px 17px 16px;
+  border-radius: 28px;
+  border: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #132344;
+  background: #f5f9ffe8;
+  box-shadow:
+    0 16px 60px #0b153844,
+    0 2px 10px #10204020;
+  -webkit-backdrop-filter: blur(32px) saturate(125%);
+  backdrop-filter: blur(32px) saturate(125%);
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+[data-theme="dark"] #wallpapers {
+  --wp-muted: #c8d8ec;
+  --wp-soft: #edf3ff20;
+  --wp-accent: #91dcff;
+  color: #f5f9ff;
+  background: #101e34d9;
+}
+#wallpapers::backdrop {
+  background: #05152f33;
+}
+#wallpapers .wp-heading {
+  justify-content: space-between;
+  margin: 0 0 10px 4px;
+}
+#wallpaperTitle {
+  font-size: 17px;
+  font-weight: 620;
+  margin: 0;
+}
+#wallpapers .wp-heading button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--wp-soft);
+}
+#wallpapers .wp-heading svg {
+  width: 17px;
+  height: 17px;
+}
+.wp-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+#wallpapers .wp-options button {
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 550;
+  border-radius: 15px;
+}
+.wp-options i {
+  width: 100%;
+  height: clamp(47px, min(19vw, 12dvh), 76px);
+  border-radius: 15px;
+  background: var(--wp-soft);
+}
+.wp-options :is(em, b) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: auto auto 6px 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0b172f69;
+  color: white;
+}
+.wp-options b svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+.wp-options em {
+  inset: 6px 6px auto auto;
+  width: 21px;
+  height: 21px;
+  color: white;
+  background: #2368ed;
+  box-shadow: 0 1px 5px #14254f59;
+}
+.wp-options em svg {
+  width: 16px;
+  stroke-width: 3;
+}
+.wp-options [aria-pressed="false"] em {
+  display: none;
+}
+#wallpapers .wp-options [aria-pressed="true"] {
+  color: var(--wp-accent);
+}
+.wp-options [aria-pressed="true"] i {
+  outline: 2px solid var(--wp-accent);
+  outline-offset: 2px;
+}
+#wallpapers button:focus-visible,
+#backgroundTools button:focus-visible {
+  outline: 2px solid var(--wp-accent, currentColor);
+  outline-offset: 3px;
+}
+#wallpapers .wp-local {
+  margin-top: 10px;
+  gap: 8px;
+}
+#wallpapers .wp-local button {
+  border-radius: 18px;
+  padding: 7px 14px;
+  background: var(--wp-soft);
+}
+#wallpapers p {
+  color: var(--wp-muted);
+  text-align: center;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+@media (max-width: 435px) {
+  #backgroundTools #changeBackground {
+    gap: 4px;
+    padding-inline: 3px 6px;
+  }
+  #changeBackground span {
+    display: none;
+  }
+  #drift {
+    width: 30px;
+  }
+  .wp-options {
+    gap: 9px;
+  }
+}
+@media (max-height: 485px) {
+  #wallpapers {
+    padding-block: 8px;
+    border-radius: 22px;
+  }
+  #wallpapers .wp-heading,
+  #wallpapers .wp-local,
+  #wallpapers p {
+    margin: 4px 0;
+  }
+  .wp-options {
+    row-gap: 4px;
+  }
+  #wallpapers .wp-options button {
+    gap: 2px;
+  }
+  .wp-options i {
+    height: 11dvh;
+    border-radius: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #wallpapers {
+    opacity: 0;
+    scale: 0.93;
+    transition:
+      opacity 0.16s,
+      scale 0.21s cubic-bezier(0.2, 0.78, 0.32, 1.28),
+      display 0.17s allow-discrete,
+      overlay 0.17s allow-discrete;
+  }
+  #wallpapers[open] {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    #wallpapers[open] {
+      opacity: 0;
+      scale: 0.89;
+    }
+  }
+  #wallpapers button {
+    transition: scale 0.23s cubic-bezier(0.21, 0.91, 0.25, 1.25);
+  }
+  #wallpapers button:hover {
+    scale: 1.035;
+  }
+  #wallpapers button:active {
+    scale: 0.95;
+  }
+}
+@media (forced-colors: active) {
+  #wallpapers {
+    border: 1px solid CanvasText;
+  }
+  .wp-options [aria-pressed="true"] i {
+    outline-color: Highlight;
+  }
+}

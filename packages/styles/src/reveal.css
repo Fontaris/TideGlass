@@ -1,0 +1,168 @@
+.tg-lazy {
+  position: relative;
+  width: 100%;
+  min-height: var(--tg-placeholder-height, 90px);
+}
+
+.tg-lazy-surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: inherit;
+  width: 100%;
+  border-radius: 24px;
+  color: var(--lg-foreground);
+  overflow-wrap: anywhere;
+}
+
+.tg-skeleton,
+.tg-failed,
+.tg-content {
+  min-height: inherit;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--tg-reveal-padding, 16px 18px);
+}
+
+.tg-content {
+  align-content: center;
+}
+
+.tg-skeleton {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 10px 14px;
+  align-content: center;
+}
+
+.tg-skeleton .tg-bone {
+  height: 11px;
+  border-radius: 20px;
+  background: currentColor;
+  opacity: 0.32;
+}
+.tg-skeleton .tg-bone-avatar {
+  grid-row: span 2;
+  height: 46px;
+  border-radius: 50%;
+}
+.tg-skeleton .tg-bone-title {
+  width: 63%;
+  align-self: end;
+}
+.tg-skeleton .tg-bone-detail {
+  width: 88%;
+  opacity: 0.18;
+}
+.tg-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 8px 14px;
+  text-align: start;
+  font:
+    550 16px/1.5 system-ui,
+    sans-serif;
+}
+.tg-failed > .lg-button {
+  margin-inline-start: auto;
+}
+
+.tg-result-mark {
+  --lg-glass-zoom: 1.18;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.tg-lazy .tg-result-mark {
+  width: 46px;
+}
+.tg-result-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tg-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(113deg, transparent 22%, currentColor 50%, transparent 72%);
+    opacity: 0.22;
+    animation: tg-shimmer 1.85s ease-in-out infinite;
+  }
+  .tg-result-mark svg {
+    animation: tg-pop 0.45s both;
+  }
+  .tg-result-mark path {
+    stroke-dasharray: 1;
+    animation: tg-check 0.36s 0.07s both;
+  }
+  .tg-lazy-surface[data-state="success"] {
+    animation: tg-reveal-settle 0.48s both;
+  }
+  .tg-lazy-surface[data-state="error"] {
+    animation: tg-reveal-recoil 0.4s both;
+  }
+  .tg-content,
+  .tg-failed,
+  .tg-skeleton {
+    animation: tg-arrive 0.48s cubic-bezier(0.2, 0.88, 0.3, 1) backwards;
+  }
+  @keyframes tg-shimmer {
+    from {
+      transform: translateX(-115%);
+    }
+    to {
+      transform: translateX(115%);
+    }
+  }
+  @keyframes tg-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+      filter: blur(5px);
+    }
+  }
+  @keyframes tg-reveal-settle {
+    32% {
+      scale: 1.018 0.965;
+    }
+    64% {
+      scale: 0.995 1.016;
+    }
+  }
+  @keyframes tg-reveal-recoil {
+    24% {
+      translate: -4px;
+      scale: 0.986 1.025;
+    }
+    51% {
+      translate: 3px;
+      scale: 1.012 0.992;
+    }
+    76% {
+      translate: -1px;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .tg-lazy-surface,
+  .tg-result-mark {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

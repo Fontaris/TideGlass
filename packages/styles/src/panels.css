@@ -1,0 +1,306 @@
+.tg-feature dialog.tg-panel-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-height: calc(100dvh - 28px);
+  width: min(430px, calc(100vw - 28px));
+  max-width: none;
+  height: fit-content;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--lg-foreground);
+  overflow: visible;
+  font: inherit;
+}
+.tg-panel-dialog:not([open]) {
+  display: none;
+}
+.tg-panel-dialog::backdrop {
+  background: rgb(0 3 12 / calc(0.28 * var(--tg-scrim, 1)));
+}
+.tg-panel-dialog[data-leaving] {
+  pointer-events: none;
+}
+.tg-panel-dialog :is(.tg-share-body, .tg-command-body) {
+  overflow: auto;
+  max-height: calc(100dvh - 28px);
+  overscroll-behavior: contain;
+  border-radius: 30px;
+  isolation: isolate;
+}
+.tg-feature dialog.tg-action-panel {
+  margin: auto auto max(14px, env(safe-area-inset-bottom));
+  transform-origin: 50% 100%;
+}
+.tg-share-body {
+  padding: 15px 16px 18px;
+}
+.tg-panel-heading,
+.tg-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tg-panel-heading {
+  justify-content: space-between;
+  padding: 2px 0 10px 10px;
+}
+.tg-panel-heading strong {
+  font-size: 18px;
+  display: block;
+}
+.tg-panel-heading .tg-round,
+.tg-notices-heading .tg-round,
+.tg-notice-row button.tg-round,
+.tg-float-title button.tg-round {
+  width: 36px;
+  height: 36px;
+}
+.tg-feature .tg-plain.tg-round {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+.tg-round .tg-mark {
+  width: 20px;
+  height: 20px;
+}
+.tg-people {
+  display: flex;
+  gap: 5px;
+  overscroll-behavior-x: contain;
+  overflow: auto;
+  padding: 11px 5px 18px;
+}
+.tg-people button.tg-plain {
+  flex: 0 0 78px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+.tg-people .tg-truncate {
+  max-width: 74px;
+}
+.tg-people .tg-person {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+}
+.tg-share-list,
+.tg-command-list {
+  display: grid;
+  padding: 6px;
+  gap: 3px;
+}
+.tg-share-list {
+  border-radius: 22px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.tg-share-list button.tg-plain,
+.tg-command-list [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 17px;
+}
+.tg-share-list button:not(:disabled):hover,
+.tg-command-list [aria-selected="true"] {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+.tg-people button:disabled,
+.tg-share-list button:disabled,
+.tg-command-list [aria-disabled="true"] {
+  opacity: 0.46;
+}
+.tg-feature dialog.tg-palette {
+  width: min(506px, calc(100vw - 28px));
+  margin: min(14dvh, 154px) auto auto;
+}
+.tg-panel-dialog .tg-command-body {
+  max-height: 80dvh;
+  display: flex;
+  flex-direction: column;
+}
+.tg-search-row {
+  padding: 18px 23px 12px;
+}
+.tg-search-row input {
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  min-width: 0;
+  width: 100%;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 17px;
+}
+.tg-search-row input::placeholder {
+  color: inherit;
+  opacity: 0.7;
+}
+.tg-search-row .tg-plain,
+.tg-command-list kbd,
+.tg-palette-open kbd {
+  font:
+    500 12px/1.4 system-ui,
+    sans-serif;
+  opacity: 0.8;
+}
+.tg-command-list {
+  padding: 8px 12px 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.tg-command-list [role="option"] {
+  cursor: pointer;
+}
+.tg-command-list [role="option"] .tg-truncate {
+  flex: 1;
+}
+.tg-command-list [aria-disabled="true"] {
+  cursor: default;
+}
+.tg-no-command {
+  padding: 16px 20px 30px;
+  text-align: center;
+}
+.tg-feature[data-feature="NotificationCenter"] {
+  width: min(365px, 100%);
+}
+.tg-notices-heading {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 16px;
+  margin: 0 4px 12px 9px;
+  font-size: 14px;
+}
+.tg-notices-heading strong {
+  font-size: 19px;
+  margin-inline-end: auto;
+}
+.tg-notice-stack {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 23px;
+  overscroll-behavior: contain;
+  height: calc(77px + var(--tg-visible) * 9px);
+  touch-action: pan-y;
+}
+.tg-notices[data-expanded] .tg-notice-stack {
+  height: clamp(77px, calc(var(--tg-count) * 84px - 7px), min(329px, 62dvh));
+  overflow: auto;
+}
+.tg-notice-layer {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 77px;
+  transform-origin: bottom;
+  transform: translateY(calc(var(--tg-layer) * 9px)) scale(calc(1 - var(--tg-layer) * 0.079));
+}
+.tg-notice-layer:nth-child(n + 4) {
+  opacity: 0;
+  visibility: hidden;
+}
+.tg-notices[data-expanded] .tg-notice-layer {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(calc(var(--tg-index) * 84px));
+}
+.tg-notice-row,
+.tg-notice-empty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px 8px 18px;
+  height: 100%;
+  border-radius: 24px;
+}
+.tg-notice-empty {
+  height: 77px;
+  justify-content: center;
+}
+.tg-notice-row .tg-open-notice {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  user-select: none;
+  touch-action: pan-y;
+}
+.tg-open-notice > span,
+.tg-lock-item > span {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  text-align: start;
+}
+.tg-open-notice small,
+.tg-lock-item small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.tg-notice-row button.tg-round {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.tg-notice-row .tg-round .tg-mark {
+  width: 16px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-notice-stack {
+    transition: height 0.38s var(--tg-fold);
+  }
+  .tg-notice-layer {
+    transition:
+      transform 0.4s var(--tg-settle),
+      opacity 0.24s,
+      visibility 0.35s;
+  }
+  .tg-notice-empty,
+  .tg-notice-row {
+    animation: tg-notice-in 0.38s var(--tg-settle);
+  }
+  @keyframes tg-notice-in {
+    from {
+      opacity: 0;
+      scale: 0.93 0.79;
+    }
+  }
+  .tg-notice-row:not([data-drag]) {
+    transition: transform 0.36s cubic-bezier(0.22, 1.32, 0.25, 1);
+  }
+  .tg-command-list [role="option"] {
+    transition: background-color 0.16s;
+  }
+  .tg-share-list button.tg-plain:active,
+  .tg-people button.tg-plain:active {
+    scale: 0.95;
+  }
+}
+@media not (forced-colors: active) {
+  .tg-feature
+    :is(
+      .tg-command-list,
+      .tg-command-body,
+      .tg-share-body,
+      .tg-people,
+      .tg-notice-stack,
+      .tg-window-body > div,
+      .tg-folding,
+      .tg-lock-feed
+    ) {
+    scrollbar-width: none;
+  }
+}

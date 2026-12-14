@@ -1,0 +1,12 @@
+{
+  "name": "@tideglass/styles",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "fontaris",
+  "private": true,
+  "exports": {
+    "./styles.css": "./src/styles.css",
+    "./inject": "./src/inject.ts"
+  }
+}

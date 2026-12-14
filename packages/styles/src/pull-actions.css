@@ -1,0 +1,205 @@
+.tg-fan {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 25px;
+  isolation: isolate;
+  min-width: min(300px, 75vw);
+}
+.tg-fan button.tg-fan-origin {
+  z-index: 2;
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+}
+.tg-fan-origin .tg-mark {
+  width: 31px;
+  height: 31px;
+}
+.tg-fan[data-open] .tg-fan-origin .tg-mark {
+  rotate: 45deg;
+}
+.tg-fan-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px 5px;
+  flex-wrap: wrap;
+  max-width: min(375px, 82vw);
+}
+.tg-fan-arm {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  width: 66px;
+  visibility: hidden;
+  opacity: 0;
+  transform-origin: 50% var(--tg-origin, 28px);
+  transform: translate(calc(var(--tg-cx, 0px) * var(--tg-direction, 1)), var(--tg-cy, 0px)) scale(0.2);
+  pointer-events: none;
+}
+.tg-fan:dir(rtl) {
+  --tg-direction: -1;
+}
+.tg-fan-arm button.tg-fan-button {
+  padding: 0;
+  height: 56px;
+  width: 56px;
+  border-radius: 50%;
+}
+.tg-fan-arm span {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tg-fan[data-open] .tg-fan-arm {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, var(--tg-arc, 0px)) scale(1);
+}
+.tg-bead-host {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  min-width: 40px;
+}
+.tg-bead-anchor {
+  position: absolute;
+  inset-inline-end: 3px;
+  top: 4px;
+  width: 1px;
+  height: 1px;
+  z-index: 1;
+}
+.tg-bead-link {
+  position: absolute;
+  overflow: visible;
+  fill: color-mix(in srgb, currentColor 29%, transparent);
+  pointer-events: none;
+}
+.tg-bead-anchor button.tg-bead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  width: max-content;
+  height: 33px;
+  min-height: 0;
+  min-width: 33px;
+  border-radius: 50px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tg-bead-anchor[data-stretch] button.tg-bead {
+  cursor: grabbing;
+}
+.tg-bead-anchor[data-break] button.tg-bead {
+  scale: 0.86;
+}
+.tg-feature .tg-pop {
+  position: absolute;
+  pointer-events: none;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  background: radial-gradient(circle at center, transparent 34%, currentColor 43%, transparent 54%);
+  opacity: 0.5;
+}
+.tg-feature .tg-swipe-rail {
+  --tg-drag: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(330px, 100%);
+  min-width: min(310px, 78vw);
+  height: 62px;
+  border-radius: 34px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tg-swipe-rail > [role="status"] {
+  padding-inline: 55px;
+  text-align: center;
+  opacity: clamp(0, 1 - var(--tg-drag) * 4, 1);
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tg-swipe-rail button.tg-swipe-knob {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: calc(6px + (100% - 62px) * var(--tg-drag));
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.tg-swipe-knob:dir(rtl) .tg-mark {
+  scale: -1 1;
+}
+.tg-swipe-rail[data-drag] .tg-swipe-knob {
+  scale: 1.12 0.98;
+  cursor: grabbing;
+}
+.tg-swipe-rail[data-done] > [role="status"] {
+  opacity: clamp(0, var(--tg-drag) * 4 - 3, 1);
+}
+.tg-swipe-rail[data-done] button.tg-swipe-knob {
+  opacity: 1;
+}
+.tg-swipe-rail[data-done] .tg-mark {
+  scale: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-fan-origin .tg-mark {
+    transition: rotate 0.39s var(--tg-settle);
+  }
+  .tg-fan-arm {
+    transition:
+      transform 0.32s var(--tg-fold),
+      opacity 0.22s 0.04s,
+      visibility 0s 0.32s;
+  }
+  .tg-fan[data-open] .tg-fan-arm {
+    transition:
+      transform 0.46s var(--tg-settle) var(--tg-lag, 0ms),
+      opacity 0.17s var(--tg-lag, 0ms);
+  }
+  .tg-bead-anchor button.tg-bead {
+    transition: scale 0.25s var(--tg-settle);
+  }
+  .tg-swipe-rail:not([data-drag]) .tg-swipe-knob {
+    transition: scale 0.31s var(--tg-settle);
+  }
+  .tg-swipe-rail[data-done] .tg-mark {
+    animation: tg-confirm-pop 0.38s var(--tg-settle);
+  }
+}
+@keyframes tg-confirm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  65% {
+    transform: scale(1.17);
+  }
+}

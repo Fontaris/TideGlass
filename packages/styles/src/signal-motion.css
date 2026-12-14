@@ -1,0 +1,198 @@
+@keyframes tg-signal-settle {
+  0% {
+    scale: 1.02 0.92;
+  }
+  42% {
+    scale: 0.975 1.052;
+  }
+  72% {
+    scale: 1.017 0.99;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes tg-deny {
+  0%,
+  100% {
+    translate: 0;
+  }
+  17% {
+    translate: -8%;
+  }
+  39% {
+    translate: 6%;
+  }
+  60% {
+    translate: -4%;
+  }
+  82% {
+    translate: 2%;
+  }
+}
+@keyframes tg-still {
+  from {
+    opacity: 0.22;
+    scale: 0.88;
+  }
+}
+@keyframes tg-ink {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tg-flight {
+  0%,
+  100% {
+    transform: translate(-2px, 2px) rotate(-4deg);
+  }
+  50% {
+    transform: translate(3px, -3px) rotate(4deg);
+  }
+}
+@keyframes tg-wake {
+  0%,
+  100% {
+    opacity: 0.08;
+    scale: 0.81;
+  }
+  45% {
+    opacity: 0.9;
+    scale: 1;
+  }
+}
+@keyframes tg-sent {
+  from {
+    transform: translate(-2px, 2px);
+    opacity: 1;
+  }
+  to {
+    transform: translate(28px, -28px) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes tg-upload-arrow {
+  0% {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  26% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -9px;
+  }
+}
+@keyframes tg-orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes tg-orbit-brake {
+  from {
+    rotate: -65deg;
+  }
+}
+@keyframes tg-pair {
+  from {
+    scale: 0.65;
+    opacity: 0.4;
+  }
+  to {
+    scale: 1.1;
+  }
+}
+@keyframes tg-connect {
+  0% {
+    opacity: 0.12;
+    scale: 0.82;
+  }
+  66%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes tg-wiggle-lock {
+  0%,
+  100% {
+    translate: 0;
+  }
+  42% {
+    translate: 0 -2px;
+  }
+  65% {
+    translate: 0 1px;
+  }
+}
+@keyframes tg-unlock {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+@keyframes tg-sweep-code {
+  from {
+    translate: 0 -18px;
+  }
+  to {
+    translate: 0 18px;
+  }
+}
+@keyframes tg-focus-frame {
+  0% {
+    scale: 1.1;
+  }
+  45% {
+    scale: 0.86;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes tg-bin-drop {
+  0% {
+    transform: translateY(-9px) rotate(15deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: translateY(16px) scale(0.57);
+    opacity: 0;
+  }
+}
+@keyframes tg-close-bin {
+  from {
+    transform: rotate(30deg);
+  }
+}
+@keyframes tg-ring-bell {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  18% {
+    rotate: 20deg;
+  }
+  37% {
+    rotate: -15deg;
+  }
+  55% {
+    rotate: 9deg;
+  }
+  74% {
+    rotate: -5deg;
+  }
+  90% {
+    rotate: 2deg;
+  }
+}

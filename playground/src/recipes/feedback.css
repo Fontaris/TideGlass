@@ -1,0 +1,225 @@
+.tg-flow {
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 32px;
+  background: rgb(var(--tg-wash) / 0.56);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 9px 36px rgba(4, 18, 42, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  width: min(100%, 356px);
+  color: var(--lg-foreground, inherit);
+  font:
+    500 15px/1.45 system-ui,
+    sans-serif;
+  --tg-feedback-size: 78px;
+  --tg-feedback-icon-size: 23px;
+  --tg-burst-size: 114px;
+}
+.tg-flow :is(strong, span) {
+  overflow-wrap: anywhere;
+}
+.tg-flow strong {
+  font-weight: 640;
+}
+.tg-flow > .tg-signal {
+  align-self: center;
+}
+.tg-flow > .lg-input {
+  width: 100%;
+  min-width: 0;
+}
+.tg-flow-row,
+.tg-flow-check,
+.tg-flow-slot,
+.tg-flow-pair,
+.tg-flow-response {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.tg-flow-row {
+  justify-content: space-between;
+  min-height: 32px;
+}
+.tg-flow-row.tg-flow-right {
+  justify-content: flex-end;
+  margin-top: -11px;
+}
+.tg-flow-row strong {
+  max-width: 100%;
+}
+.tg-flow-row button.tg-press-surface {
+  background-color: var(--lg-glass);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.tg-flow-check {
+  font-size: 13px;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 42px;
+  white-space: nowrap;
+}
+.tg-flow-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.tg-flow-check:has(input:disabled) {
+  opacity: 0.83;
+  cursor: default;
+}
+.tg-flow-slot {
+  min-height: 44px;
+  justify-content: center;
+}
+.tg-flow-pair {
+  justify-content: space-evenly;
+  gap: 24px;
+  margin-block: 6px;
+}
+.tg-flow-response {
+  min-height: 56px;
+  flex-wrap: nowrap;
+}
+.tg-flow-response .tg-reaction {
+  flex: none;
+}
+.tg-flow-response .tg-flow-bubble.lg-glass {
+  flex: 0 1 auto;
+  align-self: center;
+}
+.tg-flow-response .tg-reaction button.tg-press-surface {
+  padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.tg-flow .tg-signal-text {
+  font-size: 14px;
+}
+.tg-flow > .tg-flow-row > button:disabled {
+  opacity: 0.63;
+}
+.tg-flow-check input.lg-checkbox:not(:checked) {
+  background-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.tg-flow-bubble.lg-glass {
+  align-self: flex-start;
+  padding: 12px 16px;
+  border-radius: 22px;
+  min-width: 0;
+  max-width: 94%;
+  overflow-wrap: anywhere;
+}
+.tg-flow-bubble.tg-flow-me.lg-glass {
+  align-self: flex-end;
+}
+.tg-flow :is(button, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-flow-bubble {
+    animation: tg-flow-appear 350ms cubic-bezier(0.2, 1.38, 0.46, 1);
+  }
+}
+@keyframes tg-flow-appear {
+  from {
+    opacity: 0.1;
+    translate: 0 6px;
+    scale: 0.93;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+
+.tg-flow-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 24px;
+  font-weight: 580;
+}
+.tg-flow-product small {
+  display: block;
+  font-size: 13px;
+  opacity: 0.88;
+  font-variant-numeric: tabular-nums;
+}
+.tg-flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tg-flow-step .tg-number {
+  min-width: 2ch;
+  text-align: center;
+}
+.tg-flow .tg-flow-step button.tg-press-surface {
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 19px;
+}
+.tg-flow-checkout {
+  position: relative;
+  display: inline-flex;
+}
+.tg-flow-checkout > .tg-burst-host {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+.tg-flow-bag small[role="status"] {
+  font-size: 13px;
+}
+.tg-flow-bag button.tg-press-surface.tg-action {
+  padding: 10px 13px;
+  gap: 6px;
+  min-height: 46px;
+}
+.tg-flow-voice .tg-voice.lg-glass {
+  width: 100%;
+  height: 96px;
+}
+.tg-flow-voice .tg-flow-row:last-child {
+  justify-content: center;
+}
+.tg-flow-map > svg {
+  width: 100%;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border-radius: 22px;
+  fill: currentColor;
+}
+.tg-flow-map > svg path {
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.tg-flow-map .tg-flow-row button.tg-download {
+  padding: 10px;
+  min-height: 54px;
+}
+.tg-flow-map .tg-flow-row:last-child {
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-flow-map > svg path[pathLength] {
+    transition: stroke-dasharray 0.36s ease-out;
+  }
+}

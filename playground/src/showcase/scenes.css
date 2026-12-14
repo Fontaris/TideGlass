@@ -1,0 +1,249 @@
+.water,
+.morning,
+.listening,
+.conversation,
+.trail {
+  width: min(100%, 352px);
+  display: grid;
+  justify-items: center;
+  gap: 17px;
+}
+.water {
+  width: min(100%, 480px);
+  gap: 3px;
+  --tg-ripple-height: clamp(90px, 20dvh, 140px);
+}
+.water .tg-ripple {
+  border-radius: 999px;
+}
+.water .tg-glass-text {
+  font-size: min(16vw, 16dvh, 100px);
+  letter-spacing: -0.065em;
+  font-weight: 700;
+}
+.water .tg-glass-text > .lg-drawn {
+  --strength: min(1, calc(var(--tg-opacity, 0) * 6));
+  filter: brightness(calc(1 - 0.28 * var(--strength)))
+    drop-shadow(0 2px 3px rgb(0 0 0 / calc(0.36 * var(--tg-shadow, 0))));
+}
+[data-theme="dark"] .water .tg-glass-text > .lg-drawn {
+  filter: brightness(calc(1 + 0.6 * var(--strength))) contrast(calc(1 - 0.18 * var(--strength)))
+    drop-shadow(0 2px 4px rgb(0 0 0 / calc(0.55 * var(--tg-shadow, 0))));
+}
+.water .tg-merge {
+  width: min(100%, 390px);
+}
+.water .lg-segmented {
+  --lg-tab-width: min(96px, 26vw);
+  margin-top: 18px;
+}
+.today {
+  font-size: 17px;
+  font-weight: 620;
+}
+.morning {
+  gap: 10px;
+  width: min(100%, 350px);
+}
+.morning .tg-glass-text {
+  font-size: min(36vw, 23dvh, 148px);
+  max-width: 100%;
+}
+.morning-panel {
+  display: grid;
+  place-items: center;
+  min-height: 151px;
+  width: 100%;
+  margin-top: 7px;
+}
+.morning-panel .tg-feature {
+  width: 100%;
+}
+.morning-panel .tg-notices[data-expanded] .tg-notice-stack {
+  max-height: min(245px, max(161px, calc(100dvh - 465px)));
+}
+.recognise {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  --tg-face-size: 94px;
+}
+.settings {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(14px, 4.6vw, 45px);
+  width: min(100%, 410px);
+}
+.light {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  --tg-bright-height: min(223px, 40dvh);
+  --tg-bright-width: clamp(64px, 16vw, 86px);
+}
+.light-text {
+  line-height: 1.15;
+  font-size: 21px;
+  font-weight: 620;
+}
+.adjust {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 30px;
+  width: min(235px, 60vw);
+}
+.adjust .tg-bubble {
+  width: min(248px, 60vw);
+}
+.adjust .tg-surface-content {
+  display: grid;
+  gap: 2px;
+}
+.setting-card {
+  padding: 23px;
+  width: 100%;
+  border-radius: 30px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px 9px;
+}
+.setting-card strong {
+  font-size: 16px;
+}
+.setting-card .lg-slider {
+  grid-column: 1/-1;
+  min-width: 0;
+  width: 100%;
+}
+.setting-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  min-height: 50px;
+}
+.listening {
+  width: min(100%, 322px);
+}
+.listening :is(.tg-player, .tg-volume) {
+  width: 100%;
+}
+.listening .tg-track strong {
+  font-size: 20px;
+}
+.listening-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+  --tg-voice-width: 100%;
+  --tg-voice-height: 55px;
+}
+.conversation {
+  width: min(100%, 365px);
+  gap: 18px;
+}
+.messages {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 198px;
+  gap: 13px;
+}
+.messages .tg-feature {
+  width: 100%;
+}
+.conversation .tg-record-button {
+  min-height: 55px;
+}
+.conversation .tg-recorder {
+  position: relative;
+  gap: 10px;
+}
+.conversation .tg-voice-pop {
+  position: absolute;
+  bottom: calc(100% + 17px);
+}
+.conversation .tg-typing {
+  --tg-typing-width: 78px;
+}
+.trail {
+  --tg-placeholder-height: 180px;
+  gap: 20px;
+}
+.trip-title,
+.landmarks {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.trip-title {
+  font-weight: 560;
+}
+.itinerary strong {
+  font-size: 19px;
+}
+.itinerary svg {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.itinerary circle {
+  fill: currentColor;
+}
+.landmarks {
+  font-size: 14px;
+}
+.trip-state {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 80px;
+}
+.trip-state .tg-feature,
+.transfer {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
+.transfer {
+  gap: 12px;
+  padding-inline: 10px;
+}
+.transfer .trip-title {
+  width: 100%;
+  display: flex;
+}
+.download-value {
+  font-size: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trip-state > *,
+  .recognise,
+  .conversation .tg-typing {
+    animation: surface-arrive 0.45s cubic-bezier(0.19, 1.28, 0.36, 1);
+  }
+  .itinerary path {
+    transition: stroke-dasharray 0.14s linear;
+  }
+  @keyframes surface-arrive {
+    from {
+      opacity: 0;
+      translate: 0 9px;
+      scale: 0.79 0.72;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+.studio-surface {
+  position: relative;
+  isolation: isolate;
+  color-scheme: dark;
+  color: var(--lg-foreground);
+  --studio-veil: rgb(8 18 34 / 0.2);
+  --studio-soft: rgb(239 247 255 / 0.12);
+  --studio-selected: rgb(248 252 255 / 0.23);
+  --studio-rule: rgb(239 247 255 / 0.19);
+  --studio-ink: #e2f8ff;
+  --studio-well: rgb(7 18 33 / 0.35);
+  --studio-focus: #aeedff;
+  --studio-solid: #172334;
+  text-shadow: 0 1px 4px rgb(4 17 34 / 0.2);
+}
+body[data-theme="light"] .studio-surface {
+  color-scheme: light;
+  --studio-veil: rgb(251 253 255 / 0.23);
+  --studio-soft: rgb(24 41 64 / 0.075);
+  --studio-selected: rgb(255 255 255 / 0.56);
+  --studio-rule: rgb(27 44 61 / 0.15);
+  --studio-ink: #122640;
+  --studio-well: rgb(253 254 255 / 0.32);
+  --studio-focus: #1355bd;
+  --studio-solid: #f8faff;
+  text-shadow: none;
+}
+.studio-lens,
+.studio-lens > .lg-glass,
+.studio-lens::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.studio-lens {
+  z-index: -1;
+}
+.studio-lens::after {
+  content: "";
+  background: var(--studio-veil);
+  mask-image: radial-gradient(ellipse 80% 82%, #000 57%, transparent 98%);
+}
+.studio-surface :focus-visible {
+  outline: 2px solid var(--studio-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .studio-lens {
+    background: var(--studio-solid);
+    outline: 1px solid currentColor;
+  }
+  .studio-lens > .lg-glass,
+  .studio-lens::after {
+    display: none;
+  }
+}

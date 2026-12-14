@@ -1,0 +1,157 @@
+@media (min-width: 801px) and (max-width: 1150px) {
+  body.tuning {
+    --nav-width: 72px;
+  }
+  body.tuning #sidebar {
+    padding-inline: 8px;
+  }
+  body.tuning #sidebar :is(.brand > svg, .search, #library button span, #library h2, #library button:after) {
+    display: none;
+  }
+  body.tuning .brand {
+    font-size: 0;
+    padding: 0;
+    gap: 0;
+    margin: 0 auto 8px;
+  }
+  body.tuning .links {
+    grid-template-columns: 1fr;
+  }
+  body.tuning .links > * {
+    font-size: 0;
+    padding: 5px;
+    gap: 0;
+  }
+  body.tuning #library button {
+    padding: 0;
+    justify-content: center;
+    margin: 1px 0;
+  }
+  body.tuning #library section + section {
+    border-top: 1px solid var(--rule);
+    padding-top: 5px;
+    margin-top: 5px;
+  }
+  body.tuning #identifier {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  #sidebar {
+    width: min(268px, 85vw);
+  }
+  #material {
+    width: 100%;
+    max-height: 42%;
+    padding: 8px 14px 10px;
+    align-self: end;
+  }
+  .workspace {
+    flex-direction: column;
+    gap: 6px;
+  }
+  #material h2 {
+    font-size: 14px;
+  }
+  #material .heading {
+    position: absolute;
+    right: 12px;
+    top: 7px;
+  }
+  #material .heading h2 {
+    display: none;
+  }
+  #presets {
+    width: calc(100% - 36px);
+    margin: 0 0 5px;
+  }
+  #appearance {
+    margin: 0 0 5px;
+    font-size: 12px;
+  }
+  #appearance button {
+    padding: 3px 14px;
+  }
+  #ranges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+  }
+  #ranges > div {
+    margin: 0;
+    font-size: 12px;
+    row-gap: 0;
+  }
+  .sample-toggle {
+    margin: 0;
+    font-size: 12px;
+    align-self: center;
+  }
+  #material .dye-row {
+    font-size: 12px;
+    gap: 8px;
+    margin: 4px 0;
+  }
+  #presets button {
+    height: 25px;
+  }
+  #resetMaterial {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+  .tuning .description {
+    display: none;
+  }
+  .tuning .bottom {
+    margin-top: 6px;
+  }
+  .tuning .scene {
+    --tg-bright-height: min(170px, 80cqh);
+    --tg-face-size: min(105px, 35cqh);
+  }
+}
+@media (max-width: 600px) {
+  #tune {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  #tune span {
+    display: none;
+  }
+  .choice button {
+    width: 33px;
+  }
+  .title h1 {
+    font-size: 17px;
+  }
+  header {
+    gap: 6px;
+  }
+}
+@media (max-width: 370px) {
+  #expand,
+  #code,
+  #tune {
+    width: 34px;
+    height: 34px;
+  }
+  .choice button {
+    width: 29px;
+  }
+  .title h1 {
+    font-size: 15px;
+  }
+  header {
+    gap: 4px;
+  }
+}
+@media (max-height: 550px) and (max-width: 800px) {
+  #material {
+    max-height: 48%;
+  }
+  .sample-toggle {
+    position: static;
+    margin-top: 8px;
+  }
+}

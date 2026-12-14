@@ -1,0 +1,85 @@
+#matchCount:not(:empty) {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+  padding: 8px 12px 4px;
+}
+#library button small {
+  display: none;
+}
+#library[data-searching] button {
+  height: auto;
+  min-height: 48px;
+  line-height: 1.25;
+  text-align: start;
+  padding-block: 5px;
+  gap: 10px;
+}
+#library[data-searching] button span {
+  min-width: 0;
+}
+#library[data-searching] button small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 440;
+  margin-top: 2px;
+  color: var(--soft);
+}
+#library button:focus-visible {
+  outline: 2px solid var(--key);
+  outline-offset: -2px;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  #library button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  #library h2 {
+    margin-block-start: 16px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  body.tuning #matchCount {
+    display: none;
+  }
+}
+
+#kinds {
+  display: flex;
+  align-items: center;
+  margin: 6px 4px 2px;
+  border-radius: 14px;
+  background: var(--faint);
+  padding: 3px;
+  gap: 2px;
+}
+#kinds button {
+  flex: 1;
+  gap: 6px;
+  font-size: 13px;
+  min-height: 30px;
+  font-weight: 520;
+  border-radius: 11px;
+  color: var(--sub);
+}
+#kinds span {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+}
+#kinds [aria-pressed="true"] {
+  color: var(--ink);
+}
+@media (max-width: 800px), (pointer: coarse) {
+  #kinds button {
+    min-height: 40px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  body.tuning #kinds {
+    display: none;
+  }
+}

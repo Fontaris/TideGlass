@@ -1,0 +1,211 @@
+.tg-feature:is([data-feature="Magnifier"], [data-feature="ColorPicker"], [data-feature="ImageCompare"]) {
+  width: min(410px, 100%);
+}
+.tg-loupe-field,
+.tg-compare {
+  position: relative;
+  width: 100%;
+  border-radius: 28px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  isolation: isolate;
+}
+.tg-loupe-field {
+  cursor: zoom-in;
+  touch-action: none;
+}
+.tg-picture {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  width: 100%;
+}
+.tg-feature[data-feature="ColorPicker"] .tg-loupe-field {
+  cursor: crosshair;
+}
+.tg-loupe-source,
+.tg-compare {
+  overflow: hidden;
+  aspect-ratio: 1.57;
+}
+.tg-loupe-source {
+  border-radius: inherit;
+}
+.tg-loupe-field img,
+.tg-compare img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tg-loupe-text {
+  width: 100%;
+  height: 100%;
+  padding: 7% 8%;
+  font:
+    560 18px/1.9 system-ui,
+    sans-serif;
+  white-space: pre-wrap;
+  overflow: hidden;
+  background: color-mix(in srgb, Canvas 18%, transparent);
+}
+.tg-picture .tg-loupe {
+  position: absolute;
+  left: var(--tg-lensX, 50%);
+  top: var(--tg-lensY, 50%);
+  z-index: 2;
+  width: min(var(--tg-diameter), 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  scale: 0.34;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow:
+    0 10px 30px #0003,
+    0 3px 9px #0001;
+}
+.tg-loupe-field[aria-pressed="true"] .tg-loupe {
+  opacity: 1;
+  scale: 1;
+}
+.tg-loupe-window {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.tg-loupe-copy {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: var(--tg-w);
+  height: var(--tg-h);
+  transform-origin: 0 0;
+  transform: translate(calc(-1 * var(--tg-originX)), calc(-1 * var(--tg-originY))) scale(var(--tg-zoom));
+}
+.tg-cross,
+.tg-sample-point {
+  position: absolute;
+  left: var(--tg-sampleX);
+  top: var(--tg-sampleY);
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--tg-picked);
+  box-shadow:
+    0 0 0 1.5px #ffffffe0,
+    0 0 0 3px #0007;
+}
+.tg-sample-point {
+  opacity: 0;
+  pointer-events: none;
+  left: var(--tg-x);
+  top: var(--tg-y);
+  width: 7px;
+  height: 7px;
+}
+.tg-loupe-field[aria-pressed="true"] .tg-sample-point {
+  opacity: 1;
+}
+.tg-picked {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 19px;
+  border-radius: 32px;
+  font-size: 14px;
+  letter-spacing: 0.025em;
+}
+.tg-picked .tg-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px #0002;
+}
+.tg-picked .tg-swatch[style*="transparent"] {
+  display: none;
+}
+.tg-compare img {
+  position: absolute;
+  inset: 0;
+}
+.tg-compare .tg-before {
+  clip-path: inset(0 calc(100% - var(--tg-split)) 0 0);
+}
+.tg-compare .tg-photo-label {
+  position: absolute;
+  top: 15px;
+  border-radius: 24px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: white;
+  background-color: #0005;
+  text-shadow: 0 1px 3px #0006;
+}
+.tg-photo-label[data-side="start"] {
+  left: 15px;
+}
+.tg-photo-label[data-side="end"] {
+  right: 15px;
+}
+.tg-compare .tg-compare-line {
+  position: absolute;
+  inset: 0 auto 0 var(--tg-split);
+  width: 1.5px;
+  background: #ffffffae;
+  box-shadow: 0 3px 5px #0003;
+}
+.tg-compare .tg-compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: white;
+  text-shadow: 0 1px 3px #0005;
+}
+.tg-compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.tg-compare:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.tg-compare:has(input:active) .tg-compare-knob {
+  scale: 1.18 1.1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-loupe {
+    transition:
+      scale 0.34s var(--tg-settle),
+      opacity 0.2s;
+  }
+  .tg-loupe-field[aria-pressed="true"] .tg-loupe {
+    transition-duration: 0.42s, 0.15s;
+  }
+  .tg-compare-knob {
+    transition: scale 0.36s cubic-bezier(0.2, 1.6, 0.38, 1);
+  }
+  .tg-compare:not(:has(input:active)) .tg-before {
+    transition: clip-path 0.35s var(--tg-settle);
+  }
+  .tg-compare:not(:has(input:active)) .tg-compare-line {
+    transition: left 0.35s var(--tg-settle);
+  }
+}

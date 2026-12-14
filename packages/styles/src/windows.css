@@ -1,0 +1,236 @@
+.tg-feature[data-feature="FloatingWindow"] {
+  width: min(490px, 100%);
+}
+.tg-float-area {
+  position: relative;
+  width: 100%;
+  height: clamp(195px, 43dvh, 358px);
+}
+.tg-feature .tg-float-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(246px, 94%);
+  border-radius: 26px;
+  transform-origin: top center;
+  overflow: hidden;
+}
+.tg-float-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 11px;
+}
+.tg-float-title button.tg-window-grab {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  min-height: 35px;
+}
+.tg-window-grab .tg-mark {
+  opacity: 0.7;
+  width: 20px;
+}
+.tg-float-area[data-moving] .tg-window-grab {
+  cursor: grabbing;
+}
+.tg-float-area[data-moving] .tg-float-card {
+  scale: 1.035 1.025;
+}
+.tg-window-body {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.tg-window-body > div {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  max-height: clamp(126px, calc(43dvh - 65px), 280px);
+}
+.tg-float-area[data-mini] .tg-window-body {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+.tg-float-area[data-mini] .tg-float-card {
+  border-radius: 32px;
+  width: min(210px, 94%);
+}
+.tg-float-area[data-closed] .tg-float-card {
+  visibility: hidden;
+  scale: 0.47 0.19;
+  opacity: 0;
+}
+.tg-float-area .tg-restore-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+.tg-feature[data-feature="CollapsingHeader"] {
+  width: min(345px, 100%);
+}
+.tg-folding {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  border-radius: 28px;
+}
+.tg-folding .tg-folding-head {
+  position: sticky;
+  top: calc(-62px * var(--tg-folded, 0));
+  z-index: 2;
+  height: 124px;
+  display: grid;
+  align-content: start;
+  border-radius: 28px;
+  padding-inline: 20px 12px;
+}
+.tg-header-line {
+  height: 49px;
+  margin-top: calc(35px + 33px * var(--tg-folded, 0));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.tg-header-line strong {
+  font-size: calc(29px - 11px * var(--tg-folded, 0));
+  font-weight: 670;
+  letter-spacing: -0.03em;
+}
+.tg-folding-head > .tg-soft-text {
+  opacity: calc(0.8 - var(--tg-folded, 0));
+  margin-top: 3px;
+}
+.tg-feature[data-feature="LockScreen"] {
+  width: min(360px, 100%);
+  container-type: inline-size;
+}
+.tg-lockscreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: clamp(392px, 68dvh, 604px);
+  padding-top: 9px;
+}
+.tg-lock-date {
+  font-size: 16px;
+  font-weight: 620;
+}
+.tg-feature .tg-lock-time {
+  font-size: min(42cqw, 19vh, 147px);
+  max-width: 100%;
+  margin-block: 6px 16px;
+  flex: none;
+}
+.tg-lock-feed {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 4px;
+}
+.tg-lock-feed .tg-lock-item,
+.tg-lock-feed .tg-lock-music {
+  flex: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 18px;
+  border-radius: 25px;
+}
+.tg-lock-music {
+  --tg-transport-size: 19px;
+}
+.tg-lock-music > .tg-truncate {
+  flex: 1;
+}
+.tg-lock-actions {
+  margin-top: 6px;
+  display: flex;
+  width: 88%;
+  justify-content: space-between;
+}
+.tg-lock-actions button.tg-round {
+  width: 52px;
+  height: 52px;
+}
+.tg-feature button.tg-unlock {
+  display: grid;
+  place-items: center;
+  padding: 15px 18px;
+  height: 42px;
+  touch-action: none;
+  cursor: grab;
+}
+.tg-unlock span {
+  display: block;
+  width: 113px;
+  height: 5px;
+  border-radius: 10px;
+  background: currentColor;
+}
+.tg-lock-feed,
+.tg-lock-actions,
+.tg-unlock {
+  translate: 0 calc(-32px * var(--tg-swiping, 0));
+}
+.tg-lock-feed,
+.tg-lock-actions {
+  opacity: calc(1 - var(--tg-swiping, 0) * 0.68);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-float-card {
+    transition:
+      opacity 0.2s,
+      width 0.35s var(--tg-fold),
+      border-radius 0.3s,
+      visibility 0.28s,
+      scale 0.35s var(--tg-settle);
+  }
+  .tg-window-body {
+    transition:
+      grid-template-rows 0.37s var(--tg-fold),
+      opacity 0.23s,
+      visibility 0.3s;
+  }
+  .tg-restore-window:not([hidden]) {
+    animation: tg-state-in 0.4s var(--tg-settle);
+  }
+  .tg-feature:not([data-slide]) :is(.tg-lock-feed, .tg-lock-actions, .tg-unlock) {
+    transition:
+      opacity 0.23s,
+      translate 0.42s cubic-bezier(0.16, 1.54, 0.28, 1);
+  }
+  .tg-lock-item,
+  .tg-lock-music {
+    animation: tg-state-in 0.43s var(--tg-settle);
+  }
+}
+@media (max-height: 560px) {
+  .tg-lockscreen {
+    height: max(258px, 80dvh);
+  }
+  .tg-lock-date {
+    font-size: 14px;
+  }
+  .tg-lock-actions button.tg-round {
+    height: 42px;
+    width: 42px;
+  }
+  .tg-feature .tg-lock-time {
+    margin-block: 2px;
+  }
+}

@@ -1,0 +1,157 @@
+.cue-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 96cqw;
+  gap: clamp(10px, 5cqh, 40px);
+  max-height: 98cqh;
+  overflow: auto;
+  padding: 8px;
+}
+.cue-demo .tg-press-surface {
+  font-size: 18px;
+  min-height: 72px;
+  border-radius: 50px;
+  padding: 14px 30px;
+}
+.cue-presets,
+.cue-strength {
+  border-radius: 24px;
+  background: rgb(8 24 48/0.55);
+  backdrop-filter: blur(17px);
+  display: grid;
+  padding: 6px;
+  gap: 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(260px, 95cqw);
+}
+.cue-strength {
+  border-radius: 28px;
+}
+.cue-presets button,
+.cue-strength button {
+  min-height: 42px;
+  color: white;
+  border-radius: 22px;
+  font-size: 14px;
+}
+.cue-presets button[aria-pressed="true"],
+.cue-strength button[aria-pressed="true"] {
+  background: rgb(255 255 255/0.2);
+}
+.cue-presets button:not([aria-pressed="true"]):hover {
+  background: rgb(255 255 255/0.1);
+}
+.number-demo .tg-plaque.number-board {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 122px;
+  padding: 20px 12px;
+  width: min(94cqw, 340px);
+  letter-spacing: 0.01em;
+}
+.number-demo .tg-number {
+  font-size: clamp(30px, 14cqw, 52px);
+  font-weight: 560;
+}
+.number-demo button.tg-press-surface {
+  padding: 12px;
+  min-height: 48px;
+}
+.flight-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: min(90cqw, 370px);
+  height: clamp(164px, 51cqh, 314px);
+}
+.flight-demo #trip-count {
+  width: auto;
+  min-width: 115px;
+  align-self: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+.flight-demo[data-reversed="yes"] {
+  align-items: flex-end;
+}
+.flight-demo[data-reversed="yes"] #trip-count {
+  align-self: flex-start;
+}
+.flight-demo button.tg-press-surface,
+.action-demo .tg-action {
+  border-radius: 32px;
+  min-height: 58px;
+  font-size: 16px;
+  padding-inline: 25px;
+}
+.action-demo .tg-flow-check {
+  background: rgb(10 25 48/0.55);
+  backdrop-filter: blur(15px);
+  border-radius: 22px;
+  color: white;
+  padding: 0 18px;
+}
+@container (height < 347px) {
+  .number-demo .tg-plaque.number-board {
+    min-height: 0;
+    padding: 10px;
+  }
+  .number-demo .tg-number {
+    font-size: 33px;
+  }
+  .number-demo {
+    gap: 10px;
+  }
+}
+
+.signal-body {
+  display: contents;
+}
+.tool-example {
+  width: min(430px, 98cqw);
+  gap: clamp(24px, 7cqh, 50px);
+  padding: 4px 0 26px;
+}
+.tool-example .cue-demo {
+  overflow: visible;
+}
+@container (height >= 430px) {
+  .tool-example {
+    overflow: visible;
+  }
+}
+@container (height < 430px) {
+  .tool-example {
+    gap: 14px;
+    padding-bottom: 8px;
+  }
+  .tool-example .flight-demo {
+    height: clamp(120px, 45cqh, 210px);
+  }
+}
+.signal-flow .tg-flow .tg-flow-step button.tg-press-surface {
+  padding: 0;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 19px;
+}
+
+@container (height < 480px) {
+  .scene-RollingNumber .tool-example {
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+  .number-demo {
+    gap: 12px;
+  }
+  .number-demo .tg-plaque.number-board {
+    min-height: 92px;
+    padding: 11px;
+  }
+  .number-demo .tg-number {
+    font-size: clamp(30px, 11cqw, 42px);
+  }
+}

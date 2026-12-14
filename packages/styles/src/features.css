@@ -1,0 +1,96 @@
+.tg-feature {
+  --tg-settle: cubic-bezier(0.22, 0.97, 0.25, 1.13);
+  --tg-fold: cubic-bezier(0.32, 0.78, 0.28, 1);
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--lg-foreground);
+  font:
+    500 15px/1.42 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+.tg-feature :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+.tg-feature :where(.tg-plain, .tg-press-surface) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.tg-feature button.tg-plain {
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
+.tg-feature :is(.tg-plain, .tg-press-surface):disabled {
+  cursor: default;
+}
+.tg-feature :is(.tg-plain, .tg-press-surface, .tg-key):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.tg-feature [hidden]:not([hidden="until-found"]) {
+  display: none;
+}
+.tg-feature .tg-mark {
+  flex: none;
+  display: block;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.tg-feature .tg-round,
+.tg-feature button.tg-round {
+  border-radius: 100px;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  display: inline-grid;
+  place-items: center;
+}
+.tg-feature .tg-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.tg-feature .tg-soft-text {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.74;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tg-feature .tg-plain {
+    transition:
+      scale 0.24s var(--tg-settle),
+      background-color 0.16s,
+      opacity 0.16s;
+  }
+  .tg-feature .tg-plain:enabled:active {
+    scale: 0.965;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-feature :is(.tg-plain, .tg-mark) {
+    animation: none;
+    transition: none;
+  }
+}
+
+.tg-assist {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

@@ -1,0 +1,100 @@
+.scene .merge-demo {
+  width: min(450px, 90cqw);
+  gap: 24px;
+}
+.scene .alert-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.scene .story-body p {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.scene .story-body .lg-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scene .tg-dock-host {
+  max-width: 100%;
+}
+.scene-TimerDial .tg-clock {
+  --tg-dial-size: min(208px, 40cqh);
+}
+.scene-TimerDial .stack {
+  gap: 16px;
+}
+.scene-RangeSlider output {
+  white-space: pre;
+}
+@container (height < 390px) {
+  .scene-TimerDial .tg-clock {
+    padding: 12px;
+    gap: 10px;
+  }
+  .scene-TimerDial .stack > .inline {
+    display: none;
+  }
+  .scene .merge-demo {
+    width: min(450px, 90cqw, 160cqh);
+    gap: 8px;
+  }
+}
+
+.keyboard-demo {
+  width: min(514px, 92cqw);
+  gap: 16px;
+}
+.keyboard-demo output.typed {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  max-height: 2.8em;
+  overflow: hidden;
+  font-size: 23px;
+  line-height: 1.4;
+}
+.scene-Calendar .tg-calendar {
+  --tg-day-size: clamp(25px, min(9.6cqh, 12cqw), 41px);
+}
+.scene-LoadMore .chapter {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 46px;
+  padding-inline: 12px;
+}
+.scene-LoadMore .chapter small {
+  opacity: 0.68;
+  font-variant-numeric: tabular-nums;
+}
+.scene-LoadMore .tg-more {
+  --tg-list-height: min(52cqh, 225px);
+}
+.ripple-demo {
+  width: 96cqw;
+  --tg-ripple-height: 94cqh;
+}
+.ripple-demo .tg-ripple > span:first-of-type {
+  font-weight: 600;
+  font-size: 19px;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.24);
+}
+@container (height < 400px) {
+  .scene .tg-keyboard {
+    --tg-key-height: clamp(29px, 10cqh, 42px);
+  }
+  .scene .keyboard-demo {
+    gap: 10px;
+  }
+  .scene .tg-calendar {
+    gap: 3px;
+    padding: 8px;
+  }
+  .scene-LoadMore .stack {
+    gap: 10px;
+  }
+}

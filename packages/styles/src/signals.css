@@ -1,0 +1,230 @@
+.tg-signal {
+  --tg-sign-size: var(--tg-feedback-size, 112px);
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.52em;
+  vertical-align: middle;
+  color: inherit;
+  font:
+    500 15px/1.4 system-ui,
+    sans-serif;
+}
+.tg-signal[data-layout="badge"] {
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  color: var(--lg-foreground);
+}
+.tg-signal-disc.lg-glass {
+  width: var(--tg-sign-size);
+  max-width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.tg-signal-text {
+  overflow-wrap: anywhere;
+}
+.tg-signal-art {
+  flex: none;
+  width: var(--tg-feedback-icon-size, 1.38em);
+  height: auto;
+  aspect-ratio: 1;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+  overflow: visible;
+}
+.tg-signal-disc .tg-signal-art {
+  width: 59%;
+  stroke-width: 3.55;
+}
+.tg-signal-art path {
+  transform-origin: center;
+  transform-box: view-box;
+}
+.tg-signal [data-part="outcome"] {
+  stroke-width: 4.5;
+}
+.tg-signal [data-part="point"] {
+  stroke-width: 7;
+}
+.tg-signal [data-part="keyhole"] {
+  stroke-width: 5;
+}
+
+.tg-signal:not([data-state="success"])
+  [data-part]:is(
+    [data-part="sent"],
+    [data-part="saved"],
+    [data-part="synced"],
+    [data-part="valid"],
+    [data-part="scanned"],
+    [data-part="removed"]
+  ),
+.tg-signal:not([data-state="pending"]) [data-part]:is([data-part="wake"], [data-part="line"], [data-part="paper"]),
+.tg-signal:not([data-state="pending"], [data-state="success"]) [data-part="echo"],
+.tg-signal:not([data-state="error"], [data-state="cancelled"])
+  [data-part]:is([data-part="offline"], [data-part="mute"]),
+.tg-signal:not([data-state="idle"], [data-state="pending"])
+  [data-part]:is([data-part="upload"], [data-part="pair"], [data-part="waiting"], [data-part="pattern"]),
+.tg-signal:is([data-state="success"], [data-state="error"], [data-state="cancelled"]) [data-part="plane"],
+.tg-signal:is([data-state="success"], [data-state="cancelled"], [data-state="error"]) [data-part="slats"],
+.tg-signal:is([data-state="error"], [data-state="cancelled"]) [data-part="keyhole"],
+.tg-signal[data-state="error"] [data-part="mute"] {
+  opacity: 0;
+}
+.tg-signal[data-kind="DeleteFeedback"] [data-part="outcome"] {
+  transform: translateY(7px) scale(0.67);
+}
+.tg-signal[data-kind="LockFeedback"] [data-part="outcome"] {
+  transform: translateY(10px) scale(0.64);
+}
+.tg-signal[data-kind="SendFeedback"] [data-part="outcome"] {
+  transform: scale(1.45);
+}
+.tg-signal[data-kind="SaveFeedback"] [data-part="outcome"] {
+  transform: translateY(4px) scale(0.77);
+}
+.tg-signal[data-kind="SyncFeedback"] [data-part="outcome"] {
+  transform: scale(0.65);
+}
+.tg-signal[data-state="success"] [data-part="shackle"] {
+  transform: translate(3px, -1px) rotate(30deg);
+  transform-origin: 20px 29px;
+}
+.tg-signal[data-state="pending"] [data-part="ring"] {
+  stroke-dasharray: 0.66 0.34;
+}
+.tg-signal[data-state="pending"] [data-part="lid"] {
+  transform: rotate(25deg);
+  transform-origin: 51px 19px;
+}
+.tg-signal[data-state="pending"] [data-part="pattern"] {
+  opacity: 0.46;
+}
+.tg-signal[data-state="pending"] [data-part="far"] {
+  opacity: 0.28;
+}
+.tg-signal[data-state="pending"] [data-part="middle"] {
+  opacity: 0.64;
+}
+.tg-signal:is([data-state="error"], [data-state="cancelled"])
+  [data-part]:is([data-part="far"], [data-part="middle"], [data-part="near"], [data-part="bell"]) {
+  opacity: 0.38;
+}
+.tg-signal[data-state="idle"] [data-part="slats"] {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tg-signal[data-state="success"] .tg-signal-disc {
+    animation: tg-signal-settle 0.56s cubic-bezier(0.15, 0.83, 0.24, 1) both;
+  }
+  .tg-signal[data-state="error"] .tg-signal-art {
+    animation: tg-deny 0.4s ease-out both;
+  }
+  .tg-signal[data-state="cancelled"] .tg-signal-art {
+    animation: tg-still 0.28s ease-out both;
+  }
+  .tg-signal[data-state="success"]
+    [data-part]:is(
+      [data-part="sent"],
+      [data-part="saved"],
+      [data-part="synced"],
+      [data-part="valid"],
+      [data-part="scanned"],
+      [data-part="removed"]
+    ),
+  .tg-signal [data-part="outcome"] {
+    stroke-dasharray: 1;
+    animation: tg-ink 0.36s cubic-bezier(0.22, 0.8, 0.25, 1) 0.06s both;
+  }
+  .tg-signal[data-paused][data-state="pending"] :is(.tg-signal-disc, .tg-signal-art, path) {
+    animation-play-state: paused !important;
+  }
+  .tg-signal[data-paused]:not([data-state="pending"]) :is(.tg-signal-disc, .tg-signal-art, path) {
+    animation: none !important;
+  }
+
+  .tg-signal[data-state="pending"] [data-part="plane"] {
+    animation: tg-flight 1.45s ease-in-out infinite;
+  }
+  .tg-signal[data-state="pending"] [data-part="wake"] {
+    animation: tg-wake 0.94s ease-in-out infinite;
+  }
+  .tg-signal[data-state="success"] [data-part="plane"] {
+    animation: tg-sent 0.29s ease-in both;
+  }
+  .tg-signal[data-state="success"] [data-part="sent"] {
+    animation-delay: 0.22s;
+  }
+  .tg-signal[data-state="pending"] [data-part="upload"] {
+    animation: tg-upload-arrow 1.18s ease-in-out infinite;
+  }
+  .tg-signal[data-state="success"] [data-part="cloud"] {
+    animation: tg-settle 0.52s;
+  }
+  .tg-signal[data-state="pending"] [data-part="orbit"] {
+    animation: tg-orbit-spin 1.4s linear infinite;
+  }
+  .tg-signal[data-state="success"] [data-part="orbit"] {
+    animation: tg-orbit-brake 0.44s cubic-bezier(0.28, 1.45, 0.4, 1);
+  }
+  .tg-signal[data-state="pending"] [data-part="pair"] {
+    animation: tg-pair 0.7s ease-in-out infinite alternate;
+  }
+  .tg-signal:is([data-state="pending"], [data-state="success"])
+    [data-part]:is([data-part="near"], [data-part="middle"], [data-part="far"]) {
+    animation: tg-connect 1.27s ease-in-out infinite both;
+  }
+  .tg-signal:is([data-state="pending"], [data-state="success"]) [data-part="middle"] {
+    animation-delay: 0.13s;
+  }
+  .tg-signal:is([data-state="pending"], [data-state="success"]) [data-part="far"] {
+    animation-delay: 0.26s;
+  }
+  .tg-signal[data-kind="NetworkFeedback"][data-state="success"] [data-part] {
+    animation-iteration-count: 1;
+    animation-duration: 0.44s;
+  }
+  .tg-signal[data-state="pending"] [data-part="ring"] {
+    animation: tg-orbit-spin 1s linear infinite;
+  }
+  .tg-signal[data-state="pending"] [data-part="waiting"] {
+    animation: tg-orbit-spin 2.2s linear infinite;
+  }
+  .tg-signal[data-state="pending"] [data-part="shackle"] {
+    animation: tg-wiggle-lock 0.91s ease-in-out infinite;
+  }
+  .tg-signal[data-state="success"] [data-part="shackle"] {
+    animation: tg-unlock 0.55s cubic-bezier(0.19, 1.4, 0.42, 1) both;
+  }
+  .tg-signal[data-state="pending"] [data-part="line"] {
+    animation: tg-sweep-code 1.12s ease-in-out infinite alternate;
+  }
+  .tg-signal[data-state="success"] [data-part="corners"] {
+    animation: tg-focus-frame 0.45s cubic-bezier(0.18, 1.35, 0.54, 1);
+  }
+  .tg-signal[data-state="pending"] [data-part="paper"] {
+    animation: tg-bin-drop 1.36s ease-in infinite;
+  }
+  .tg-signal[data-state="success"] [data-part="lid"] {
+    transform-origin: 51px 19px;
+    animation: tg-close-bin 0.5s cubic-bezier(0.3, 1.52, 0.47, 1);
+  }
+  .tg-signal[data-state="pending"] [data-part="echo"] {
+    animation: tg-wake 1.25s ease-in-out infinite;
+  }
+  .tg-signal[data-state="success"] [data-part="bell"] {
+    transform-origin: 32px 10px;
+    animation: tg-ring-bell 0.84s ease-in-out both;
+  }
+  .tg-signal[data-state="success"] [data-part="echo"] {
+    animation: tg-connect 0.32s ease-in-out 0.15s both;
+  }
+}
