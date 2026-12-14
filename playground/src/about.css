@@ -332,6 +332,23 @@ dd button:hover {
     padding-inline: 12px 6px;
   }
 }
+@media (min-width: 540px) and (max-height: 360px) {
+  main {
+    padding-block: 6px max(8px, env(safe-area-inset-bottom));
+  }
+  article {
+    --space: 12px;
+  }
+  .lead {
+    font-size: min(14px, 2.45vw);
+  }
+  .intro .summary {
+    line-height: 1.45;
+  }
+  .project-links {
+    margin-top: 10px;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   article {
     animation: settle 440ms cubic-bezier(0.22, 0.94, 0.3, 1.18);
