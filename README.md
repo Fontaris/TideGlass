@@ -116,4 +116,4 @@ TideGlass 由 [fontaris](https://github.com/Fontaris) 维护，采用 [MIT 许�
 
 预览站「流光」从 fontaris 提供的 NexIM 备份中移植了 `nexim-site/src/lib/theme.ts` 的 aurora 配色、`src/liquid/field.ts` 的 spectrum 画面与 `src/vendor/lens/internal/renderer.js` 中的背景漂移着色器。保留了 [DayDreamInAReverie 的 MIT 许可](playground/src/NexIM-lens-LICENSE.txt)。「山湖」为此次预览站生成的 AI 风景图。另有 [海岸、沙丘、雾林和夜港](playground/src/backdrops/README.md) 四张 AI 风景图，以及「珊瑚」和「墨蓝」两套动态配色。全部八款背景仅用于[组件预览和动效演示](docs/preview.md#切换背景)，不会进入组件安装包。
 
-React 组件基于 [0kzh/glisse 的 91ea5e9](https://github.com/0kzh/glisse/tree/91ea5e93786588b57c952ba28add1a4192caecc0)，Vue 适配基于 [1010628593/glisse-vue 的 5c3fcfb](https://github.com/1010628593/glisse-vue/tree/5c3fcfbeb518788857aceddb2114215ab748810f)。保留 Kelvin Zhang 的 MIT 声明。
+保留 Kelvin Zhang 的 [MIT 版权及许可声明](LICENSE)。
