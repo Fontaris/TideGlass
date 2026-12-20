@@ -99,12 +99,6 @@ const bend = ref(true);
 
 从 Fontide 0.1.0 迁移时，将包作用域从 `@fontide` 改为 `@tideglass`，背景和折射标记从 `data-fontide-*` 改为 `data-tideglass-*`。透镜 CSS 变量从 `--ft-*` 改为 `--tg-*`。保留原有的 `--lg-*` 变量。检查项目内自定义选择器，更新旧透镜的 `ft-` 类名前缀。旧包和新包不宜同时使用。
 
-## 从 Glisse 迁移
-
-将 React 入口改为 `@tideglass/react`，Vue 入口改为 `@tideglass/vue`，CSS 入口同理。原 `data-glisse-backdrop` 和 `data-glisse-refraction` 改为对应 `data-tideglass-*` 属性。继续支持 `--lg-*` 样式变量。内部仍使用 `lg-*` 类名，建议避免同时加载旧版样式。
-
-React 版沿用回调和 children，Vue 版使用事件和插槽。滑杆对应 value / onValueChange 与 v-model:value，开关对应 checked / onCheckedChange 与 v-model:checked。TideLens 的 label 在两端都是必填项。
-
 ## 维护顺序
 
 新增组件时，在 [catalog.js](../playground/src/catalog.js) 引入组件示例。只有组合部件和辅助函数需要在 [清单脚本](../scripts/inventory.mjs) 的 `families` 中归入所属组。两端构建完成后执行 `npm.cmd run docs:inventory` 更新[清单](inventory.md)。`npm.cmd run verify` 会检查清单是否覆盖两个主入口，核对示例和已生成的清单，并重建组件预览、动效演示和关于页。修改动效后同步核对[动效规范](motion.md)和[交互演示](preview.md#模拟上传)。
