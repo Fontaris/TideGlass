@@ -1,6 +1,6 @@
 # TideGlass 组件与动效手册
 
-[运行组件预览](preview.md#组件预览) · [交互与转场](interactions.md) · [材质设置](material.md) · [控制中心布局与接入](control-center.md) · [本地安装和开发](development.md) · [246 份完整示例](examples.md) · [反馈场景](feedback.md) · [传输队列](transfer.md)
+[运行组件预览](preview.md#组件预览) · [交互与转场](interactions.md) · [材质设置](material.md) · [控制中心布局与接入](control-center.md) · [本地安装和开发](development.md) · [276 份完整示例](examples.md) · [反馈场景](feedback.md) · [传输队列](transfer.md)
 
 [按预览目录查看组件](inventory.md) · [动效参数与验收](motion.md) · [体验上传流程](preview.md#模拟上传)
 
@@ -161,12 +161,29 @@ React 受控值使用 value 和 onValueChange，Vue 使用 v-model:value。LoadM
 
 [新增组件指南](interactions.md)列出水滴操作、图像与定位、手势与转场、窗口与系统四组的主要参数。需要连续拖动、连点打断或键盘替代时，可先做[连续动作](interactions.md#试试这些连续动作)检查。
 
+## 应用级组件
+
+新增组件没有单独的材质系统；布局和控件采用共享样式、玻璃表面及系统减少动效偏好。大数据列表和表格只为容器使用玻璃效果，避免为每一行创建独立的折射层。
+
+| 分组 | 内容与示例 |
+| --- | --- |
+| 基础控件 | [头像、头像组、评分、数值输入、悬浮信息卡片](examples/advanced-controls.md) |
+| 工作区 | [分割面板、页面栈、日期范围、停靠布局](examples/workspace-layout.md) |
+| 结构化数据 | [表格、数据表、树、虚拟列表](examples/data-components.md) |
+| 消息与可视化 | [消息滚动、图表](examples/message-chart.md) |
+
+React 与 Vue 各有独立组件适配，交互逻辑和样式尽量复用。表格和图表由应用传入数据，不代替业务 API、鉴权或持久化服务。
+
 ## 公开导出清单
 
-React 和 Vue 的运行时导出名称一致。共 150 个名称，其中包含组合组件的子部件和 useSidebar，数量不能直接当作独立组件数量。
+React 和 Vue 的运行时导出名称一致。共 165 个名称，其中包含组合组件的子部件和 useSidebar，数量不能直接当作独立组件数量。
 
 | 分组 | 导出 |
 | --- | --- |
+| 新增基础控件 | Avatar、AvatarGroup、Rating、NumberInput、HoverCard |
+| 工作区与导航 | Resizable、NavStack、DateRangePicker、DockLayout |
+| 数据与目录 | Table、DataTable、Tree、VirtualList |
+| 消息与图表 | MessageScroller、Chart |
 | 状态反馈 | SendFeedback、SaveFeedback、SyncFeedback、NetworkFeedback、ValidationFeedback、LockFeedback、ScanFeedback、DeleteFeedback、NotificationFeedback |
 | 动效工具 | MotionCue、RollingNumber、FlyToTarget、ActionButton |
 | 操作与消息 | ReactionButton、HoldToConfirm、DownloadButton、TypingIndicator、VoiceActivity、DropletBurst |
@@ -194,7 +211,7 @@ React 和 Vue 的运行时导出名称一致。共 150 个名称，其中包含�
 
 ## 组件组合示例
 
-1. **先打通一个实际流程。** 用 Button → LiquidLoader → LiquidProgress → 成功反馈或失败重试，验证异步、键盘焦点、重复点击、禁用和取消行为。接入时先从预览站的 123 个交互示例中选择。
+1. **先打通一个实际流程。** 用 Button → LiquidLoader → LiquidProgress → 成功反馈或失败重试，验证异步、键盘焦点、重复点击、禁用和取消行为。接入时先从预览站的 138 个交互示例中选择。
 2. **补齐列表反馈。** 把 Skeleton、EmptyState 和 RetryState 接入同一列表，确认成功、无结果、失败和重试互斥。列表顶部可加入 PullToRefresh，异步任务结束后可用 Toast 反馈结果。
 3. **组合媒体控制。** 用 NowPlaying、Volume 和 Sheet 组织播放面板。需要真实音源时用 MusicPlayer，独立时间轴用 MediaScrubber。
 4. **公开发布前验证真实设备。** 检查触控拖动与页面滚动是否冲突、浅色与深色对比、键盘与读屏、减少动态效果、弱 GPU 设备、多个并发动效以及浏览器差异。当前已验证开发环境与内置浏览器，没有做跨设备认证。

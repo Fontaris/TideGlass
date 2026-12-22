@@ -1,0 +1,278 @@
+/* Profile, rating and numeric controls share TideGlass's global glass material. */
+.tg-avatar.lg-glass {
+  --tg-avatar-size: 44px;
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: var(--tg-avatar-size);
+  height: var(--tg-avatar-size);
+  box-sizing: border-box;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--lg-foreground);
+  font-weight: 700;
+  font-size: calc(var(--tg-avatar-size) * 0.32);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.tg-avatar[data-size="sm"] {
+  --tg-avatar-size: 32px;
+}
+.tg-avatar[data-size="lg"] {
+  --tg-avatar-size: 60px;
+}
+.tg-avatar > img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  visibility: hidden;
+}
+.tg-avatar > img[data-loaded] {
+  visibility: visible;
+}
+.tg-avatar-group {
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  padding: 2px;
+}
+.tg-avatar-group > .tg-avatar + .tg-avatar {
+  margin-inline-start: calc(var(--tg-avatar-size) * -0.25);
+  box-shadow:
+    0 0 0 2px var(--lg-surface),
+    0 2px 8px var(--lg-shadow);
+}
+.tg-rating {
+  --tg-star-size: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  border-radius: 28px;
+  padding: 4px;
+}
+.tg-rating[data-size="sm"] {
+  --tg-star-size: 32px;
+}
+.tg-rating[data-size="lg"] {
+  --tg-star-size: 48px;
+}
+.tg-rating-star {
+  box-sizing: border-box;
+  inline-size: var(--tg-star-size);
+  block-size: var(--tg-star-size);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lg-muted);
+  transition:
+    color 150ms ease,
+    scale 200ms var(--lg-ease),
+    background-color 150ms ease;
+}
+button.tg-rating-star {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.tg-rating-star:not(:disabled):active {
+  scale: 0.87;
+}
+button.tg-rating-star:focus-visible {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}
+.tg-rating-star[data-filled] {
+  color: #b15a00;
+  background-color: color-mix(in srgb, #ffbd58 28%, var(--lg-glass));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tg-rating-star[data-filled] {
+    color: #ffd475;
+  }
+}
+[data-theme="dark"] .tg-rating-star[data-filled] {
+  color: #ffd475;
+}
+[data-theme="light"] .tg-rating-star[data-filled] {
+  color: #b15a00;
+}
+.tg-rating-star > svg {
+  width: 76%;
+  height: 76%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.tg-rating-star[data-filled] > svg {
+  fill: currentColor;
+}
+.tg-rating-star:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.tg-number-input.lg-glass {
+  --tg-number-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-width: 10rem;
+  max-width: 100%;
+  min-height: var(--tg-number-size);
+  padding: 3px;
+  border-radius: calc(var(--tg-number-size) / 2);
+  color: var(--lg-foreground);
+}
+.tg-number-input[data-size="sm"] {
+  --tg-number-size: 38px;
+}
+.tg-number-input[data-size="lg"] {
+  --tg-number-size: 52px;
+}
+.tg-number-input > input {
+  font: inherit;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  width: 5rem;
+  min-width: 2rem;
+  flex: 1;
+  text-align: center;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--tg-number-size) / 3);
+  padding: 6px 2px;
+  box-sizing: border-box;
+}
+.tg-number-input > input::-webkit-inner-spin-button,
+.tg-number-input > input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.tg-number-input > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: calc(var(--tg-number-size) - 6px);
+  block-size: calc(var(--tg-number-size) - 6px);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--lg-within);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    scale 150ms var(--lg-ease);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.tg-number-input > button:not(:disabled):hover {
+  background-color: var(--lg-within-active);
+}
+.tg-number-input > button:not(:disabled):active {
+  scale: 0.9;
+}
+.tg-number-input > button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tg-number-input[data-disabled] {
+  opacity: 0.55;
+}
+.tg-number-input > button > svg {
+  inline-size: 16px;
+  block-size: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.tg-number-input > :is(button, input):focus-visible {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 1px;
+}
+.tg-hover-card {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+}
+.tg-hover-card-trigger {
+  color: var(--lg-foreground);
+  background: var(--lg-glass);
+  border: 1px solid var(--lg-field-outline);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+.tg-hover-card-trigger:focus-visible {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}
+.tg-hover-card-trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.tg-hover-card-body {
+  position: absolute;
+  z-index: 20;
+  inline-size: min(18rem, calc(100vw - 2rem));
+  left: 50%;
+  translate: calc(-50% + var(--tg-hover-shift, 0px));
+  inset-block-start: 100%;
+  padding-block-start: 8px;
+  animation: tg-hover-card-in 170ms var(--lg-ease) both;
+}
+.tg-hover-card[data-side="top"] .tg-hover-card-body:not([data-placement]),
+.tg-hover-card-body[data-placement="top"] {
+  inset-block-start: auto;
+  inset-block-end: 100%;
+  padding-block-start: 0;
+  padding-block-end: 8px;
+}
+.tg-hover-card-panel.lg-glass {
+  padding: 16px;
+  color: var(--lg-foreground);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 25px var(--lg-shadow),
+    0 0 0 1px var(--lg-surface-edge);
+}
+@keyframes tg-hover-card-in {
+  from {
+    transform: translateY(4px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-rating-star,
+  .tg-number-input > button {
+    transition: none;
+  }
+  .tg-rating-star:active,
+  .tg-number-input > button:active {
+    scale: 1;
+  }
+  .tg-hover-card-body {
+    animation: none;
+  }
+}

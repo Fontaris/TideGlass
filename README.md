@@ -19,7 +19,7 @@
 
 ## 组件一览
 
-React 和 Vue 各有 **123 组可操作示例**、**150 个运行时导出**，其中 **48 个组件可从动效入口使用**。点击组件名称查看两套框架的代码。
+React 和 Vue 各有 **138 组可操作示例**、**165 个运行时导出**，其中 **48 个组件可从动效入口使用**。点击组件名称查看两套框架的代码。
 
 | [玻璃按钮 · Button](docs/examples/controls.md#button) | [开关 · Switch](docs/examples/controls.md#switch) |
 | :---: | :---: |
@@ -32,6 +32,12 @@ React 和 Vue 各有 **123 组可操作示例**、**150 个运行时导出**，�
 | ![日期范围选择器](docs/images/segmented-control.jpg) | ![雾林背景上的音乐播放器](docs/images/music-player.jpg) |
 
 还可以试试[液滴分合](docs/examples/liquid.md#liquidmerge)、[悬浮气泡](docs/examples/liquid.md#popover)、[水波折射](docs/examples/fields.md#ripple)、[懒加载](docs/examples/loading.md#lazyreveal)和[控制中心](docs/control-center.md)。加载、上传、保存、重试等状态的接法见[动效反馈](docs/feedback.md)。
+
+## 应用级组件扩展
+
+在原有液态玻璃材质和反馈动效之上，增加可组合的头像、评分、数值输入、悬停卡片、日期范围选择，以及支持桌面与触控的可调分割面板、页面栈、停靠布局、表格、树、虚拟列表、消息列表和轻量 SVG 图表。
+
+新增组件沿用现有 React 与 Vue 双入口，不引入新的第三方运行时依赖。参见[组件扩展指南](docs/components.md#应用级组件)。
 
 ## 安装与使用
 

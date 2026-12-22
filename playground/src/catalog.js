@@ -24,7 +24,16 @@ import { browse } from "./demos/browse.js";
 import { files } from "./demos/files.js";
 import { actions } from "./demos/actions.js";
 
+import { advancedControls } from "./demos/advanced-controls.js";
+import { workspaceLayout } from "./demos/workspace-layout.js";
+import { dataComponents } from "./demos/data-components.js";
+import { messageChart } from "./demos/message-chart.js";
+
 export const groups = [
+  ["新增基础控件", advancedControls, "advanced-controls"],
+  ["工作区与导航", workspaceLayout, "workspace-layout"],
+  ["数据与目录", dataComponents, "data-components"],
+  ["消息与图表", messageChart, "message-chart"],
   ["窗口与系统", panels, "panels"],
   ["手势与转场", feedbackTools, "transitions"],
   ["图像与定位", inspection, "images"],

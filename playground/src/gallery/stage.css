@@ -182,3 +182,29 @@
     font-size: 17px;
   }
 }
+/* Application-level demos need room for real content, not control-sized cards. */
+.scene:is(
+    .scene-Resizable,
+    .scene-NavStack,
+    .scene-Table,
+    .scene-DataTable,
+    .scene-Tree,
+    .scene-VirtualList,
+    .scene-MessageScroller,
+    .scene-Chart
+  )
+  > .stack {
+  width: min(600px, 91cqw);
+  max-width: 91cqw;
+}
+.scene:is(.scene-MessageScroller, .scene-Chart) > .stack > :is(.tg-message-scroller, .tg-metric-chart) {
+  width: 100%;
+}
+.scene-DockLayout > .stack {
+  width: min(860px, 92cqw);
+  max-width: 92cqw;
+}
+.scene-DataTable .tg-data-toolbar input::placeholder {
+  color: currentColor;
+  opacity: 0.74;
+}

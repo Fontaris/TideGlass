@@ -1,0 +1,235 @@
+/* Data surfaces share one glass lens; rows remain lightweight, native DOM. */
+.tg-data-card {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--lg-foreground);
+  border-radius: 24px;
+  padding: 11px;
+  overflow: hidden;
+}
+.tg-data-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 5px 10px;
+  flex-wrap: wrap;
+}
+.tg-data-toolbar label {
+  display: flex;
+  border-radius: 15px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.tg-data-toolbar input {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 35px;
+  width: 100%;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  border: none;
+}
+.tg-data-toolbar input::placeholder {
+  color: currentColor;
+  opacity: 0.74;
+}
+.tg-data-search-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+.tg-data-count {
+  white-space: nowrap;
+  font-size: 13px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+.tg-data-scroll {
+  overflow-x: auto;
+  border-radius: 15px;
+  scrollbar-width: thin;
+}
+.tg-data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: start;
+  font-size: 14px;
+}
+.tg-data-table th {
+  position: relative;
+  text-align: start;
+  font-weight: 600;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.tg-data-table th,
+.tg-data-table td {
+  padding: 9px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.tg-data-table tbody tr:last-child td {
+  border-block-end: none;
+}
+.tg-data-table tbody tr:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.tg-data-sort {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: none;
+  width: 100%;
+  min-height: 30px;
+  text-align: start;
+  padding: 0 7px 0 0;
+  cursor: pointer;
+}
+.tg-data-sort span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tg-data-sort-mark {
+  opacity: 0.65;
+}
+.tg-data-resize {
+  touch-action: none;
+  cursor: col-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 15px;
+}
+.tg-data-resize::after {
+  content: "";
+  width: 2px;
+  height: 55%;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.17;
+}
+.tg-data-resize:hover::after,
+.tg-data-resize:focus-visible::after {
+  opacity: 0.9;
+}
+.tg-data-empty {
+  padding: 20px !important;
+  margin: 0;
+  text-align: center;
+  opacity: 0.7;
+}
+.tg-tree {
+  display: grid;
+  gap: 2px;
+}
+.tg-tree-row {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  min-width: 0;
+  gap: 7px;
+  padding-block: 4px;
+  padding-inline-end: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.16s ease;
+}
+.tg-tree-row:hover,
+.tg-tree-row:focus-visible {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.tg-tree-row[aria-selected="true"] {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font-weight: 600;
+}
+.tg-tree-row[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+.tg-tree-toggle {
+  width: 32px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+.tg-tree-toggle[data-open="true"] {
+  transform: rotate(90deg);
+}
+.tg-tree-icon {
+  opacity: 0.75;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+.tg-tree-label {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
+}
+.tg-virtual-viewport {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 13px;
+}
+.tg-virtual-spacer {
+  position: relative;
+}
+.tg-virtual-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: absolute;
+  inset-inline: 0;
+  box-sizing: border-box;
+  padding: 0 12px;
+  overflow: hidden;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 14px;
+}
+.tg-virtual-row small {
+  opacity: 0.65;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tg-data-toolbar input:focus-visible,
+.tg-data-sort:focus-visible,
+.tg-data-scroll:focus-visible,
+.tg-data-resize:focus-visible,
+.tg-tree-row:focus-visible,
+.tg-virtual-viewport:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-tree-row,
+  .tg-tree-toggle {
+    transition: none;
+  }
+}

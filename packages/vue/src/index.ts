@@ -131,3 +131,36 @@ export {
   LockScreen,
   CommandPalette,
 } from "./components/panels";
+
+export { Avatar, AvatarGroup, Rating, NumberInput, HoverCard, type AvatarItem } from "./components/advanced-controls";
+export {
+  Resizable,
+  NavStack,
+  DateRangePicker,
+  DockLayout,
+  type SplitDirection,
+  type NavPage,
+  type DateRange,
+  type DockArea,
+  type DockLayoutItem,
+  type DockLayoutState,
+} from "./components/workspace-layout";
+export {
+  Table,
+  DataTable,
+  Tree,
+  VirtualList,
+  type DataColumn,
+  type DataCell,
+  type DataRow,
+  type TreeNode,
+  type VirtualListItem,
+} from "./components/data-components";
+export {
+  MessageScroller,
+  Chart,
+  type MessageScrollerProps,
+  type ScrollerMessage,
+  type ChartProps,
+  type ChartPoint,
+} from "./components/message-chart";

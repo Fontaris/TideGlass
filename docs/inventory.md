@@ -2,10 +2,25 @@
 
 [运行预览](preview.md) · [同屏动效演示](preview.md#同屏动效演示) · [动效规范](motion.md) · [组件用法](components.md)
 
-React 和 Vue 各有 150 个运行时导出，按预览目录分为 123 组。点击名称可查看两套框架的代码。
+React 和 Vue 各有 165 个运行时导出，按预览目录分为 138 组。点击名称可查看两套框架的代码。
 
 | 目录 | 名称 | 组件 | 试一试 |
 | --- | --- | --- | --- |
+| 新增基础控件 | [头像](examples/advanced-controls.md#avatar) | Avatar | 切换头像大小和人物，检查无照片时的姓名缩写 |
+| 新增基础控件 | [头像组](examples/advanced-controls.md#avatargroup) | AvatarGroup | 增减展示人数，查看玻璃头像堆叠与溢出计数 |
+| 新增基础控件 | [星级评分](examples/advanced-controls.md#rating) | Rating | 点击或使用方向键评分，观察星星的玻璃按压 |
+| 新增基础控件 | [数值输入](examples/advanced-controls.md#numberinput) | NumberInput | 输入小数、点击加减或按方向键，试试超过上限后的校正 |
+| 新增基础控件 | [悬浮信息卡](examples/advanced-controls.md#hovercard) | HoverCard | 悬停或聚焦联系人显示详情，点击触屏或按 Escape 操作 |
+| 工作区与导航 | [可调分栏](examples/workspace-layout.md#resizable) | Resizable | 拖动中间握柄或按方向键，改变左右栏宽度 |
+| 工作区与导航 | [导航堆栈](examples/workspace-layout.md#navstack) | NavStack | 进入相册或详情后，点击返回逐级导航 |
+| 工作区与导航 | [日期范围](examples/workspace-layout.md#daterangepicker) | DateRangePicker | 选择开始和结束日期，可跨月份并用键盘移动光标 |
+| 工作区与导航 | [停靠工作区](examples/workspace-layout.md#docklayout) | DockLayout | 将手记或相册标签拖到其他区域，也可用下拉选择移动；拖划分隔把手 |
+| 数据与目录 | [玻璃表格](examples/data-components.md#table) | Table | 查看不同景点的评分和区域，窄屏时可横向浏览 |
+| 数据与目录 | [可交互数据表格](examples/data-components.md#datatable) | DataTable | 输入“海岸”筛选结果；点按评分列排序；拖动列边界或聚焦后按方向键调整宽度 |
+| 数据与目录 | [树形目录](examples/data-components.md#tree) | Tree | 展开文件夹、选择景点；使用方向键、Home/End、回车导航 |
+| 数据与目录 | [万条虚拟列表](examples/data-components.md#virtuallist) | VirtualList | 滚动万条记录，只绘制可见范围和少量缓冲项目 |
+| 消息与图表 | [聊天消息滚动](examples/message-chart.md#messagescroller) | MessageScroller | 上滑查看以前的聊天，然后加载历史或添加新消息；返回最新可清除未读 |
+| 消息与图表 | [液态数据图表](examples/message-chart.md#chart) | Chart | 点击任意数据点查看数值；可用方向键切换，试试折线、柱状图和空状态 |
 | 窗口与系统 | [通知中心](examples/panels.md#notificationcenter) | NotificationCenter | 点按展开通知，左右滑动清除单条，或清空整组 |
 | 窗口与系统 | [分享面板](examples/panels.md#sharepanel) | SharePanel | 打开面板，选择联系人或操作后收起 |
 | 窗口与系统 | [悬浮小窗](examples/panels.md#floatingwindow) | FloatingWindow | 按住标题拖动，松手贴边。试试最小化和还原 |

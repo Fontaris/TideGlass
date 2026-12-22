@@ -6,6 +6,10 @@
 
 | 分类 | 组件 |
 | --- | --- |
+| [新增基础控件](examples/advanced-controls.md) | [头像](examples/advanced-controls.md#avatar) · [头像组](examples/advanced-controls.md#avatargroup) · [星级评分](examples/advanced-controls.md#rating) · [数值输入](examples/advanced-controls.md#numberinput) · [悬浮信息卡](examples/advanced-controls.md#hovercard) |
+| [工作区与导航](examples/workspace-layout.md) | [可调分栏](examples/workspace-layout.md#resizable) · [导航堆栈](examples/workspace-layout.md#navstack) · [日期范围](examples/workspace-layout.md#daterangepicker) · [停靠工作区](examples/workspace-layout.md#docklayout) |
+| [数据与目录](examples/data-components.md) | [玻璃表格](examples/data-components.md#table) · [可交互数据表格](examples/data-components.md#datatable) · [树形目录](examples/data-components.md#tree) · [万条虚拟列表](examples/data-components.md#virtuallist) |
+| [消息与图表](examples/message-chart.md) | [聊天消息滚动](examples/message-chart.md#messagescroller) · [液态数据图表](examples/message-chart.md#chart) |
 | [窗口与系统](examples/panels.md) | [通知中心](examples/panels.md#notificationcenter) · [分享面板](examples/panels.md#sharepanel) · [悬浮小窗](examples/panels.md#floatingwindow) · [收缩标题栏](examples/panels.md#collapsingheader) · [玻璃锁屏](examples/panels.md#lockscreen) · [命令面板](examples/panels.md#commandpalette) |
 | [手势与转场](examples/transitions.md) | [按住说话](examples/transitions.md#voicerecorder) · [消息气泡](examples/transitions.md#messagebubble) · [磁吸拖放](examples/transitions.md#magneticdrop) · [液态步骤条](examples/transitions.md#liquidsteps) · [收藏反馈](examples/transitions.md#collectbutton) · [播放图标形变](examples/transitions.md#morphbutton) · [水波转场](examples/transitions.md#rippletransition) · [水滴消散](examples/transitions.md#dissolve) |
 | [图像与定位](examples/images.md) | [水滴放大镜](examples/images.md#magnifier) · [玻璃取色器](examples/images.md#colorpicker) · [图片对比](examples/images.md#imagecompare) · [液态滚动指示器](examples/images.md#scrollindicator) · [快速索引](examples/images.md#indexbar) |

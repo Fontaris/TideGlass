@@ -298,3 +298,56 @@ export {
   CommandPalette,
   type CommandPaletteProps,
 } from "./panels";
+
+export {
+  Avatar,
+  AvatarGroup,
+  Rating,
+  NumberInput,
+  HoverCard,
+  type AvatarItem,
+  type AvatarProps,
+  type AvatarGroupProps,
+  type RatingProps,
+  type NumberInputProps,
+  type HoverCardProps,
+} from "./advanced-controls";
+export {
+  Resizable,
+  NavStack,
+  DateRangePicker,
+  DockLayout,
+  type SplitDirection,
+  type NavPage,
+  type DateRange,
+  type DockArea,
+  type DockLayoutItem,
+  type DockLayoutState,
+  type ResizableProps,
+  type NavStackProps,
+  type DateRangePickerProps,
+  type DockLayoutProps,
+} from "./workspace-layout";
+export {
+  Table,
+  DataTable,
+  Tree,
+  VirtualList,
+  type DataColumn,
+  type DataCell,
+  type DataRow,
+  type TreeNode,
+  type VirtualListItem,
+  type TableProps,
+  type DataTableProps,
+  type TreeProps,
+  type VirtualListProps,
+} from "./data-components";
+export {
+  MessageScroller,
+  Chart,
+  type MessageScrollerProps,
+  type ScrollerMessage,
+  type ChartProps,
+  type ChartPoint,
+} from "./message-chart";
