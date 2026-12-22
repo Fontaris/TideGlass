@@ -185,8 +185,8 @@
   border-radius: 9px;
 }
 .tg-range-calendar .tg-month-days button[data-endpoint] {
-  background: var(--lg-fill);
-  color: white;
+  background: color-mix(in srgb, var(--lg-fill) 30%, white);
+  color: #12263b;
   border-radius: 50%;
   box-shadow: 0 3px 10px color-mix(in srgb, var(--lg-fill) 35%, transparent);
 }
