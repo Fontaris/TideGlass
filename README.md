@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md)
+
 # TideGlass
 
 **React 与 Vue 的液态玻璃组件库** · [v1.0.0](https://github.com/Fontaris/TideGlass/releases/tag/v1.0.0) · [MIT](LICENSE) · [fontaris](https://github.com/Fontaris)
